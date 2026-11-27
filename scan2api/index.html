@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
 <title>Scan2API</title>
 <meta name="description" content="Scan text with your camera and send it to your own API.">
 <link rel="canonical" href="https://nufat.id/scan2api/">
@@ -11,21 +12,13 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header><a class="brand" href="">Scan2API</a><nav aria-label="Menu"><a href="">About</a><a href="docs/">How to</a><a href="support/">Support</a><a href="privacy/">Privacy</a><a href="terms/">Terms</a><a href="delete-data/">Delete data</a></nav><a href="id/" hreflang="id" lang="id">Bahasa Indonesia</a></header>
-<main>
-<h1>Scan2API</h1>
-<p class="lead">Read text from a photo or the camera view, then send the result to an API or webhook address that you choose.</p>
-<h2>What it does</h2>
-<ul>
-<li>Recognizes text from the camera or a picture from your gallery. Recognition runs on your device.</li>
-<li>Sends the scanned text to the REST API or webhook address you enter.</li>
-<li>Exports scanned results to CSV.</li>
-</ul>
-<h2>Your data stays yours</h2>
-<p>The developer does not receive your images, scanned text or API keys. Results go only to the address you set. Details are in the <a href="privacy/">privacy policy</a>.</p>
-<h2>Get started</h2>
-<p>Follow the <a href="docs/">how-to guide</a> to set up your first scan. Need help? See <a href="support/">support</a>.</p>
-</main>
-<footer><a href="privacy/">Privacy</a><a href="terms/">Terms</a><a href="support/">Support</a> <span>&copy; 2026 nufat.id</span></footer>
+<header class="top"><div class="wrap"><a class="brand" href=""><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><path d="M4 12h16"/></svg>Scan2API</a><nav aria-label="Menu"><a href="docs/">How to</a><a href="support/">Support</a><a href="privacy/">Privacy</a><a href="terms/">Terms</a><a href="delete-data/">Delete data</a></nav><a class="lang" href="id/" hreflang="id" lang="id">Bahasa Indonesia</a></div></header>
+<main><section class="hero"><div class="wrap">
+<div><h1>Scan text.<br><mark>Send it to your own API.</mark></h1><p class="lead">Read text from a photo or the camera view, then deliver the result to the REST API or webhook address you choose. Recognition runs on your phone.</p>
+<div class="btns"><a class="btn p" href="docs/">How to use</a><a class="btn s" href="privacy/">Privacy policy</a></div></div>
+<div class="scene" aria-hidden="true"><div class="doc"><i class="row" style="--w:78%;--i:1"></i><i class="row" style="--w:92%;--i:2"></i><i class="row" style="--w:64%;--i:3"></i><i class="row" style="--w:85%;--i:4"></i><i class="row gap" style="--w:100%;--i:0"></i><i class="row" style="--w:88%;--i:5"></i><i class="row" style="--w:52%;--i:6"></i><b class="beam"></b></div><div class="wire"></div><div class="term"><b>POST</b> https://your-server.example/hook<br><i>200 OK</i></div></div>
+</div></section><section class="band"><div class="wrap"><h2>Three steps</h2><ol class="flow"><li><b>Scan</b><span>Point the camera at text, or pick a picture from your gallery.</span></li><li><b>Check</b><span>Review the recognized text and fix anything misread.</span></li><li><b>Send</b><span>Deliver it to your API or webhook, or export to CSV.</span></li></ol></div></section>
+<section class="band"><div class="wrap"><div class="split"><h2>Your data stays yours</h2><div><p>The developer does not receive your images, scanned text or API keys. Results go only to the address you set.</p><p>Read the full details in the <a href="privacy/">privacy policy</a>, or see how to <a href="delete-data/">delete your data</a>.</p></div></div><div class="facts"><div><b>On-device recognition</b><span>Text is read on your phone, not on our servers.</span></div><div><b>Your destination</b><span>You choose where results go. We never see them.</span></div><div><b>No ads, no trackers</b><span>Nothing sold, nothing shared with third parties.</span></div></div></div></section></main>
+<footer class="foot"><div class="wrap"><a href="privacy/">Privacy</a><a href="terms/">Terms</a><a href="support/">Support</a><a href="delete-data/">Delete data</a><span class="copy">&copy; 2026 nufat.id</span></div></footer>
 </body>
 </html>
