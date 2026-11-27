@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /scan2api/
+Allow: /apps/
 Sitemap: https://nufat.id/sitemap.xml
