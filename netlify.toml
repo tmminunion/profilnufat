@@ -1,4 +1,30 @@
-# Netlify configuration file to redirect all requests to the SPA index.html
+# Alamat privasi lama -> lokasi baru (jangan dihapus: dipakai di Play Console)
+[[redirects]]
+  from = "/privacy"
+  to = "/scan2api/privacy/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/privacy/"
+  to = "/scan2api/privacy/"
+  status = 301
+  force = true
+
+# Versi Indonesia memakai halaman privasi multibahasa dengan bahasa terpilih
+[[redirects]]
+  from = "/scan2api/id/privacy"
+  to = "/scan2api/privacy/?lang=id"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/scan2api/id/privacy/"
+  to = "/scan2api/privacy/?lang=id"
+  status = 301
+  force = true
+
+# Portal lama (SPA): hanya untuk alamat yang tidak punya berkas sendiri
 [[redirects]]
   from = "/*"
   to = "/index.html"

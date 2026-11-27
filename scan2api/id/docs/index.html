@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cara memakai Scan2API | Scan2API</title>
+<meta name="description" content="Panduan langkah demi langkah: atur alamat API, pindai teks, kirim hasil, dan ekspor CSV.">
+<link rel="canonical" href="https://nufat.id/scan2api/id/docs/">
+<link rel="alternate" hreflang="en" href="https://nufat.id/scan2api/docs/">
+<link rel="alternate" hreflang="id" href="https://nufat.id/scan2api/id/docs/">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header><a class="brand" href="../../id/">Scan2API</a><nav aria-label="Menu"><a href="../../id/">Tentang</a><a href="../../id/docs/">Panduan</a><a href="../../id/support/">Bantuan</a><a href="../../id/privacy/">Privasi</a><a href="../../id/terms/">Ketentuan</a><a href="../../id/delete-data/">Hapus data</a></nav><a href="../../docs/" hreflang="en" lang="en">English</a></header>
+<main>
+<h1>Cara memakai Scan2API</h1>
+<p class="lead">Atur tujuan, pindai, periksa teks, lalu kirim.</p>
+<h2>Mulai cepat</h2>
+<ol class="steps">
+<li><strong>Pasang dan buka aplikasi.</strong> Izinkan akses kamera saat diminta. Kamera hanya dipakai untuk memindai teks.</li>
+<li><strong>Isi tujuan.</strong> Di pengaturan aplikasi, masukkan alamat REST API atau webhook yang akan menerima hasil. Tambahkan header atau kunci bila server Anda membutuhkannya.</li>
+<li><strong>Pindai.</strong> Arahkan kamera ke teks, atau pilih gambar dari galeri. Aplikasi mengenali teks di perangkat Anda.</li>
+<li><strong>Periksa hasil.</strong> Cek teks yang dikenali dan perbaiki bagian yang salah terbaca.</li>
+<li><strong>Kirim.</strong> Kirim hasil ke tujuan Anda. Server Anda sebaiknya menjawab dengan status sukses (HTTP 2xx).</li>
+<li><strong>Ekspor bila perlu.</strong> Simpan hasil pindai sebagai berkas CSV untuk dibuka di spreadsheet.</li>
+</ol>
+<h2>Tips agar hasil lebih baik</h2>
+<ul>
+<li>Gunakan cahaya merata dan hindari silau pada kertas mengilap.</li>
+<li>Pegang ponsel stabil dan tunggu teks tajam sebelum mengambil gambar.</li>
+<li>Penuhi bingkai dengan teks yang dibutuhkan dan jaga kertas tetap rata.</li>
+<li>Untuk tulisan kecil, dekatkan ponsel, jangan memperbesar secara digital.</li>
+</ul>
+<h2>Jaga keamanan endpoint</h2>
+<ul>
+<li>Pakai alamat <code>https://</code> agar hasil terenkripsi saat dikirim.</li>
+<li>Bila memakai kunci, beri izin seperlunya saja, dan ganti kunci bila diduga bocor.</li>
+<li>Jangan bagikan tangkapan layar halaman pengaturan: bisa memperlihatkan alamat atau kunci Anda.</li>
+</ul>
+<h2>Pemecahan masalah</h2>
+<h3>Teks salah atau kosong</h3>
+<p>Perbaiki pencahayaan, pegang stabil, lalu pindai ulang. Font yang sangat artistik dan tulisan tangan dikenali kurang andal.</p>
+<h3>Pengiriman gagal</h3>
+<p>Pastikan ada koneksi internet, alamat benar dan diawali <code>https://</code>, serta server Anda sedang berjalan.</p>
+<h3>Server menjawab 401 atau 403</h3>
+<p>Server menolak kunci Anda. Periksa nama header dan nilai kunci di pengaturan aplikasi.</p>
+<h3>Masih bermasalah</h3>
+<p>Tulis ke kami lewat <a href="../support/">halaman bantuan</a>. Jangan sertakan kunci API Anda.</p>
+</main>
+<footer><a href="../../id/privacy/">Privasi</a><a href="../../id/terms/">Ketentuan</a><a href="../../id/support/">Bantuan</a> <span>&copy; 2026 nufat.id</span></footer>
+</body>
+</html>

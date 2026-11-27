@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How to use Scan2API | Scan2API</title>
+<meta name="description" content="Step-by-step guide: set up your API address, scan text, send results and export CSV.">
+<link rel="canonical" href="https://nufat.id/scan2api/docs/">
+<link rel="alternate" hreflang="en" href="https://nufat.id/scan2api/docs/">
+<link rel="alternate" hreflang="id" href="https://nufat.id/scan2api/id/docs/">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a class="brand" href="../">Scan2API</a><nav aria-label="Menu"><a href="../">About</a><a href="../docs/">How to</a><a href="../support/">Support</a><a href="../privacy/">Privacy</a><a href="../terms/">Terms</a><a href="../delete-data/">Delete data</a></nav><a href="../id/docs/" hreflang="id" lang="id">Bahasa Indonesia</a></header>
+<main>
+<h1>How to use Scan2API</h1>
+<p class="lead">Set up a destination, scan, check the text, and send it.</p>
+<h2>Quick start</h2>
+<ol class="steps">
+<li><strong>Install and open the app.</strong> Allow camera access when asked. The camera is only used to scan text.</li>
+<li><strong>Enter your destination.</strong> In the app settings, enter the REST API or webhook address that should receive the results. Add a header or key if your server needs one.</li>
+<li><strong>Scan.</strong> Point the camera at the text, or pick a picture from the gallery. The app recognizes the text on your device.</li>
+<li><strong>Check the result.</strong> Look over the recognized text and correct anything that was misread.</li>
+<li><strong>Send.</strong> Send the result to your destination. Your server should answer with a success status (HTTP 2xx).</li>
+<li><strong>Export if needed.</strong> Save your scanned results as a CSV file to open in a spreadsheet.</li>
+</ol>
+<h2>Tips for better scans</h2>
+<ul>
+<li>Use even light and avoid glare on glossy paper.</li>
+<li>Hold the phone steady and wait for the text to be sharp before capturing.</li>
+<li>Fill the frame with the text you need and keep the page flat.</li>
+<li>For small print, move closer instead of zooming digitally.</li>
+</ul>
+<h2>Keep your endpoint safe</h2>
+<ul>
+<li>Use an <code>https://</code> address so results are encrypted in transit.</li>
+<li>If you use a key, give it only the permissions it needs, and rotate it if you think it leaked.</li>
+<li>Do not share screenshots of your settings screen: they may show your address or key.</li>
+</ul>
+<h2>Troubleshooting</h2>
+<h3>The text is wrong or empty</h3>
+<p>Improve the light, hold steady, and rescan. Very stylized fonts and handwriting are recognized less reliably.</p>
+<h3>Sending fails</h3>
+<p>Check that you have an internet connection, that the address is spelled correctly and starts with <code>https://</code>, and that your server is running.</p>
+<h3>The server answers 401 or 403</h3>
+<p>Your server rejected the key. Check the header name and key value in the app settings.</p>
+<h3>Still stuck</h3>
+<p>Write to us from the <a href="../support/">support page</a>. Do not include your API keys.</p>
+</main>
+<footer><a href="../privacy/">Privacy</a><a href="../terms/">Terms</a><a href="../support/">Support</a> <span>&copy; 2026 nufat.id</span></footer>
+</body>
+</html>
