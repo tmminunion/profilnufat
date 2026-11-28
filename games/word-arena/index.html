@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Nufat Word Arena</title>
+<style>
+  *{box-sizing:border-box;user-select:none;-webkit-user-select:none}
+  html,body{margin:0;padding:0;width:100%;height:100%;background:#050714;color:#fff;font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;display:flex;align-items:center;justify-content:center}
+  .wrap{width:100%;max-width:420px;padding:16px;text-align:center}
+  .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+  .ttl{font-size:17px;font-weight:900;color:#34d399}
+  .pill{background:#0e1730;border:1px solid rgba(52,211,153,.4);border-radius:999px;padding:4px 11px;font-size:12px;font-weight:900}
+  .card{background:#0b1228;border:1.5px solid rgba(56,189,248,.3);border-radius:20px;padding:20px 14px;margin-bottom:14px}
+  .word{font-size:28px;font-weight:900;letter-spacing:6px;color:#facc15;margin:10px 0;word-break:break-word}
+  .sub{font-size:12.5px;color:#94a3b8}
+  .kb{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+  .k{min-width:34px;padding:10px 8px;border:none;border-radius:10px;background:#162344;color:#fff;font-size:14px;font-weight:900;cursor:pointer}
+  .k:disabled{opacity:.3;cursor:default}
+  .k.ok{background:#10b981;color:#050714}
+  .k.no{background:#be123c;color:#fff}
+  .row{display:flex;gap:8px;margin-top:12px}
+  .btn{flex:1;padding:12px;border:none;border-radius:12px;font-weight:900;font-size:13.5px;cursor:pointer;background:linear-gradient(90deg,#22d3ee,#3b82f6);color:#050714}
+  .btn.s{background:#1e293b;color:#facc15}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="ttl" id="ttl">WORD ARENA</div>
+    <div class="pill">SKOR <span id="sc">0</span> &middot; ❤️ <span id="hp">6</span></div>
+  </div>
+  <div class="card">
+    <div class="sub" id="hint">Tema: Umum</div>
+    <div class="word" id="wordDisp">_ _ _ _ _</div>
+    <div class="sub" id="msg">Pilih huruf di bawah!</div>
+  </div>
+  <div class="kb" id="kb"></div>
+  <div class="row">
+    <button class="btn s" id="clearBtn" type="button">Reset Kata</button>
+    <button class="btn" id="nextBtn" type="button">Kata Baru</button>
+  </div>
+</div>
+<script>
+(() => {
+  const PACKS = {
+    negara: { t: 'NEGARA', w: ['INDONESIA','JEPANG','KOREA','BRASIL','JERMAN','TURKI','KANADA','MESIR','ITALIA','PRANCIS'] },
+    buah: { t: 'BUAH', w: ['SEMANGKA','MANGGA','DURIAN','APEL','JERUK','NANAS','ANGGUR','MELON','PEPAYA','ALPUKAT'] },
+    hewan: { t: 'HEWAN', w: ['HARIMAU','GAJAH','KOMODO','ELANG','LUMBA','PANDA','ZEBRA','JERAPAH','PENGUIN','CHEETAH'] },
+    profesi: { t: 'PROFESI', w: ['DOKTER','PILOT','INSINYUR','GURU','KOKI','POLISI','ARSITEK','ASTRONOT','PROGRAMER','TEKNISI'] },
+    teknologi: { t: 'TEKNOLOGI', w: ['ROBOT','INTERNET','SERVER','PYTHON','FLUTTER','ANDROID','SENSOR','DATABASE','CLOUD','SATELIT'] },
+    olahraga: { t: 'OLAHRAGA', w: ['SEPAKBOLA','BASKET','BADMINTON','TENIS','RENANG','ATLETIK','TINJU','VOLI','GOLF','KARATE'] },
+    'kota-id': { t: 'KOTA INDONESIA', w: ['JAKARTA','BANDUNG','SURABAYA','BEKASI','YOGYA','SEMARANG','MEDAN','MAKASSAR','MALANG','PALEMBANG'] },
+    kuliner: { t: 'KULINER', w: ['RENDANG','GUDEG','PEMPEK','RAWON','BAKSO','SATE','SOTO','MARTABAK','SIOMAY','NASIUDUK'] },
+    otomotif: { t: 'OTOMOTIF', w: ['MESIN','HYBRID','TURBO','KAIZEN','ANDON','REMABS','BAJA','RODA','STIR','BATERAI'] },
+    antariksa: { t: 'ANTARIKSA', w: ['PLANET','JUPITER','SATURNUS','GALAKSI','METEOR','ROKET','ORBIT','BULAN','MATAHARI','NEBULA'] }
+  };
+  const q = new URLSearchParams(location.search);
+  const mode = q.get('mode') === 'scramble' ? 'scramble' : 'hangman';
+  const packKey = q.get('pack') || 'negara';
+  const pack = PACKS[packKey] || PACKS.negara;
+  const gameId = (mode === 'scramble' ? 'scr-' : 'hng-') + packKey;
+
+  const ttl = document.getElementById('ttl'), scEl = document.getElementById('sc'), hpEl = document.getElementById('hp');
+  const hint = document.getElementById('hint'), wordDisp = document.getElementById('wordDisp'), msg = document.getElementById('msg');
+  const kb = document.getElementById('kb'), clearBtn = document.getElementById('clearBtn'), nextBtn = document.getElementById('nextBtn');
+
+  ttl.textContent = (mode === 'scramble' ? 'SUSUN KATA ' : 'TEBAK KATA ') + pack.t;
+  document.title = ttl.textContent + ' — Nufat Games';
+
+  let score = 0, hp = 6, target = '', guessed = new Set(), built = '', scrambled = [];
+
+  function reportScore() {
+    try { window.NufatGamesBridge?.postMessage(JSON.stringify({ event: 'score', gameId, score })); } catch (_) {}
+  }
+
+  function newWord() {
+    target = pack.w[Math.floor(Math.random() * pack.w.length)];
+    hp = 6; hpEl.textContent = '6';
+    guessed = new Set(); built = '';
+    if (mode === 'scramble') {
+      scrambled = target.split('').sort(() => Math.random() - 0.5);
+      if (scrambled.join('') === target) scrambled.reverse();
+      hint.textContent = `Susun huruf acak tema ${pack.t} (${target.length} huruf)`;
+      msg.textContent = 'Ketuk huruf satu per satu!';
+      clearBtn.style.display = 'block';
+    } else {
+      hint.textContent = `Tebak kata tema ${pack.t} (${target.length} huruf)`;
+      msg.textContent = 'Pilih huruf A–Z sebelum nyawa habis!';
+      clearBtn.style.display = 'none';
+    }
+    render();
+  }
+
+  function render() {
+    kb.innerHTML = '';
+    if (mode === 'scramble') {
+      wordDisp.textContent = built.padEnd(target.length, '_').split('').join(' ');
+      scrambled.forEach((ch, idx) => {
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'k';
+        b.textContent = ch; b.disabled = guessed.has(idx);
+        b.addEventListener('click', () => {
+          guessed.add(idx); built += ch;
+          if (built.length === target.length) {
+            if (built === target) {
+              score += 100; scEl.textContent = String(score); reportScore();
+              msg.textContent = `🏆 Benar! "${target}" (+100)`;
+              setTimeout(newWord, 900);
+            } else {
+              hp--; hpEl.textContent = String(hp);
+              msg.textContent = hp <= 0 ? `Habis! Jawabannya: ${target}` : 'Belum tepat, coba susun ulang!';
+              if (hp <= 0) setTimeout(newWord, 1200);
+              else { guessed.clear(); built = ''; }
+            }
+          }
+          render();
+        });
+        kb.appendChild(b);
+      });
+    } else {
+      const disp = target.split('').map(c => guessed.has(c) ? c : '_').join(' ');
+      wordDisp.textContent = disp;
+      for (const ch of 'ABCDEFGHIJKLMNOPQRSTUVWXYZ') {
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'k';
+        b.textContent = ch;
+        if (guessed.has(ch)) {
+          b.disabled = true;
+          b.classList.add(target.includes(ch) ? 'ok' : 'no');
+        }
+        b.addEventListener('click', () => {
+          if (hp <= 0) return;
+          guessed.add(ch);
+          if (!target.includes(ch)) {
+            hp--; hpEl.textContent = String(hp);
+            if (hp <= 0) { msg.textContent = `💥 Kalah! Jawabannya: ${target}`; }
+          } else if (target.split('').every(c => guessed.has(c))) {
+            score += 100 + hp * 15; scEl.textContent = String(score); reportScore();
+            msg.textContent = `🏆 Hebat! "${target}" (+${100 + hp * 15})`;
+            setTimeout(newWord, 1000);
+          }
+          render();
+        });
+        kb.appendChild(b);
+      }
+    }
+  }
+
+  clearBtn.addEventListener('click', () => { guessed.clear(); built = ''; render(); });
+  nextBtn.addEventListener('click', newWord);
+  newWord();
+})();
+</script>
+</body>
+</html>

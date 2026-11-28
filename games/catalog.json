@@ -1,5 +1,5 @@
 {
-  "version": 6,
+  "version": 7,
   "updated_at": "2026-11-28",
   "games": [
     {
@@ -845,6 +845,566 @@
       "tags": [
         "Refleks",
         "Otak"
+      ],
+      "active": true
+    },
+    {
+      "id": "scr-negara",
+      "title": "SUSUN NEGARA",
+      "genre": "Susun Kata",
+      "description": "Susun huruf acak bertema negara dengan cepat!",
+      "url": "https://nufat.id/games/word-arena/?mode=scramble&pack=negara",
+      "accent": "#3B82F6",
+      "emoji": "🌍",
+      "tags": [
+        "Kata",
+        "Otak"
+      ],
+      "active": true
+    },
+    {
+      "id": "hng-negara",
+      "title": "TEBAK NEGARA",
+      "genre": "Hangman ID",
+      "description": "Tebak kata rahasia bertema negara sebelum nyawa habis!",
+      "url": "https://nufat.id/games/word-arena/?mode=hangman&pack=negara",
+      "accent": "#3B82F6",
+      "emoji": "🌍",
+      "tags": [
+        "Kata",
+        "Tebak"
+      ],
+      "active": true
+    },
+    {
+      "id": "scr-buah",
+      "title": "SUSUN BUAH",
+      "genre": "Susun Kata",
+      "description": "Susun huruf acak bertema buah dengan cepat!",
+      "url": "https://nufat.id/games/word-arena/?mode=scramble&pack=buah",
+      "accent": "#F59E0B",
+      "emoji": "🍍",
+      "tags": [
+        "Kata",
+        "Otak"
+      ],
+      "active": true
+    },
+    {
+      "id": "hng-buah",
+      "title": "TEBAK BUAH",
+      "genre": "Hangman ID",
+      "description": "Tebak kata rahasia bertema buah sebelum nyawa habis!",
+      "url": "https://nufat.id/games/word-arena/?mode=hangman&pack=buah",
+      "accent": "#F59E0B",
+      "emoji": "🍍",
+      "tags": [
+        "Kata",
+        "Tebak"
+      ],
+      "active": true
+    },
+    {
+      "id": "scr-hewan",
+      "title": "SUSUN HEWAN",
+      "genre": "Susun Kata",
+      "description": "Susun huruf acak bertema hewan dengan cepat!",
+      "url": "https://nufat.id/games/word-arena/?mode=scramble&pack=hewan",
+      "accent": "#EA580C",
+      "emoji": "🐯",
+      "tags": [
+        "Kata",
+        "Otak"
+      ],
+      "active": true
+    },
+    {
+      "id": "hng-hewan",
+      "title": "TEBAK HEWAN",
+      "genre": "Hangman ID",
+      "description": "Tebak kata rahasia bertema hewan sebelum nyawa habis!",
+      "url": "https://nufat.id/games/word-arena/?mode=hangman&pack=hewan",
+      "accent": "#EA580C",
+      "emoji": "🐯",
+      "tags": [
+        "Kata",
+        "Tebak"
+      ],
+      "active": true
+    },
+    {
+      "id": "scr-profesi",
+      "title": "SUSUN PROFESI",
+      "genre": "Susun Kata",
+      "description": "Susun huruf acak bertema profesi dengan cepat!",
+      "url": "https://nufat.id/games/word-arena/?mode=scramble&pack=profesi",
+      "accent": "#0EA5E9",
+      "emoji": "👷",
+      "tags": [
+        "Kata",
+        "Otak"
+      ],
+      "active": true
+    },
+    {
+      "id": "hng-profesi",
+      "title": "TEBAK PROFESI",
+      "genre": "Hangman ID",
+      "description": "Tebak kata rahasia bertema profesi sebelum nyawa habis!",
+      "url": "https://nufat.id/games/word-arena/?mode=hangman&pack=profesi",
+      "accent": "#0EA5E9",
+      "emoji": "👷",
+      "tags": [
+        "Kata",
+        "Tebak"
+      ],
+      "active": true
+    },
+    {
+      "id": "scr-teknologi",
+      "title": "SUSUN TEKNOLOGI",
+      "genre": "Susun Kata",
+      "description": "Susun huruf acak bertema teknologi dengan cepat!",
+      "url": "https://nufat.id/games/word-arena/?mode=scramble&pack=teknologi",
+      "accent": "#6366F1",
+      "emoji": "🤖",
+      "tags": [
+        "Kata",
+        "Otak"
+      ],
+      "active": true
+    },
+    {
+      "id": "hng-teknologi",
+      "title": "TEBAK TEKNOLOGI",
+      "genre": "Hangman ID",
+      "description": "Tebak kata rahasia bertema teknologi sebelum nyawa habis!",
+      "url": "https://nufat.id/games/word-arena/?mode=hangman&pack=teknologi",
+      "accent": "#6366F1",
+      "emoji": "🤖",
+      "tags": [
+        "Kata",
+        "Tebak"
+      ],
+      "active": true
+    },
+    {
+      "id": "scr-olahraga",
+      "title": "SUSUN OLAHRAGA",
+      "genre": "Susun Kata",
+      "description": "Susun huruf acak bertema olahraga dengan cepat!",
+      "url": "https://nufat.id/games/word-arena/?mode=scramble&pack=olahraga",
+      "accent": "#10B981",
+      "emoji": "🏅",
+      "tags": [
+        "Kata",
+        "Otak"
+      ],
+      "active": true
+    },
+    {
+      "id": "hng-olahraga",
+      "title": "TEBAK OLAHRAGA",
+      "genre": "Hangman ID",
+      "description": "Tebak kata rahasia bertema olahraga sebelum nyawa habis!",
+      "url": "https://nufat.id/games/word-arena/?mode=hangman&pack=olahraga",
+      "accent": "#10B981",
+      "emoji": "🏅",
+      "tags": [
+        "Kata",
+        "Tebak"
+      ],
+      "active": true
+    },
+    {
+      "id": "scr-kota-id",
+      "title": "SUSUN KOTA ID",
+      "genre": "Susun Kata",
+      "description": "Susun huruf acak bertema kota id dengan cepat!",
+      "url": "https://nufat.id/games/word-arena/?mode=scramble&pack=kota-id",
+      "accent": "#EC4899",
+      "emoji": "🏙️",
+      "tags": [
+        "Kata",
+        "Otak"
+      ],
+      "active": true
+    },
+    {
+      "id": "hng-kota-id",
+      "title": "TEBAK KOTA ID",
+      "genre": "Hangman ID",
+      "description": "Tebak kata rahasia bertema kota id sebelum nyawa habis!",
+      "url": "https://nufat.id/games/word-arena/?mode=hangman&pack=kota-id",
+      "accent": "#EC4899",
+      "emoji": "🏙️",
+      "tags": [
+        "Kata",
+        "Tebak"
+      ],
+      "active": true
+    },
+    {
+      "id": "scr-kuliner",
+      "title": "SUSUN KULINER",
+      "genre": "Susun Kata",
+      "description": "Susun huruf acak bertema kuliner dengan cepat!",
+      "url": "https://nufat.id/games/word-arena/?mode=scramble&pack=kuliner",
+      "accent": "#E11D48",
+      "emoji": "🍲",
+      "tags": [
+        "Kata",
+        "Otak"
+      ],
+      "active": true
+    },
+    {
+      "id": "hng-kuliner",
+      "title": "TEBAK KULINER",
+      "genre": "Hangman ID",
+      "description": "Tebak kata rahasia bertema kuliner sebelum nyawa habis!",
+      "url": "https://nufat.id/games/word-arena/?mode=hangman&pack=kuliner",
+      "accent": "#E11D48",
+      "emoji": "🍲",
+      "tags": [
+        "Kata",
+        "Tebak"
+      ],
+      "active": true
+    },
+    {
+      "id": "scr-otomotif",
+      "title": "SUSUN OTOMOTIF",
+      "genre": "Susun Kata",
+      "description": "Susun huruf acak bertema otomotif dengan cepat!",
+      "url": "https://nufat.id/games/word-arena/?mode=scramble&pack=otomotif",
+      "accent": "#F97316",
+      "emoji": "🔧",
+      "tags": [
+        "Kata",
+        "Otak"
+      ],
+      "active": true
+    },
+    {
+      "id": "hng-otomotif",
+      "title": "TEBAK OTOMOTIF",
+      "genre": "Hangman ID",
+      "description": "Tebak kata rahasia bertema otomotif sebelum nyawa habis!",
+      "url": "https://nufat.id/games/word-arena/?mode=hangman&pack=otomotif",
+      "accent": "#F97316",
+      "emoji": "🔧",
+      "tags": [
+        "Kata",
+        "Tebak"
+      ],
+      "active": true
+    },
+    {
+      "id": "scr-antariksa",
+      "title": "SUSUN ANTARIKSA",
+      "genre": "Susun Kata",
+      "description": "Susun huruf acak bertema antariksa dengan cepat!",
+      "url": "https://nufat.id/games/word-arena/?mode=scramble&pack=antariksa",
+      "accent": "#8B5CF6",
+      "emoji": "🌌",
+      "tags": [
+        "Kata",
+        "Otak"
+      ],
+      "active": true
+    },
+    {
+      "id": "hng-antariksa",
+      "title": "TEBAK ANTARIKSA",
+      "genre": "Hangman ID",
+      "description": "Tebak kata rahasia bertema antariksa sebelum nyawa habis!",
+      "url": "https://nufat.id/games/word-arena/?mode=hangman&pack=antariksa",
+      "accent": "#8B5CF6",
+      "emoji": "🌌",
+      "tags": [
+        "Kata",
+        "Tebak"
+      ],
+      "active": true
+    },
+    {
+      "id": "tangkap-koin",
+      "title": "HUJAN KOIN",
+      "genre": "Catch Arcade",
+      "description": "Tangkap hujan koin emas & hindari bom!",
+      "url": "https://nufat.id/games/arcade-arena/?id=tangkap-koin",
+      "accent": "#FACC15",
+      "emoji": "🪙",
+      "tags": [
+        "Arcade",
+        "Aksi"
+      ],
+      "active": true
+    },
+    {
+      "id": "tangkap-buah",
+      "title": "PANEN BUAH",
+      "genre": "Catch Arcade",
+      "description": "Tangkap buah segar jatuh dari langit!",
+      "url": "https://nufat.id/games/arcade-arena/?id=tangkap-buah",
+      "accent": "#EF4444",
+      "emoji": "🍎",
+      "tags": [
+        "Arcade",
+        "Aksi"
+      ],
+      "active": true
+    },
+    {
+      "id": "tangkap-bintang",
+      "title": "HUJAN BINTANG",
+      "genre": "Catch Arcade",
+      "description": "Kendalikan UFO menangkap bintang jatuh!",
+      "url": "https://nufat.id/games/arcade-arena/?id=tangkap-bintang",
+      "accent": "#38BDF8",
+      "emoji": "⭐",
+      "tags": [
+        "Arcade",
+        "Aksi"
+      ],
+      "active": true
+    },
+    {
+      "id": "tangkap-burger",
+      "title": "CHEF BURGER",
+      "genre": "Catch Arcade",
+      "description": "Tangkap burger lezat sebanyak mungkin!",
+      "url": "https://nufat.id/games/arcade-arena/?id=tangkap-burger",
+      "accent": "#F97316",
+      "emoji": "🍔",
+      "tags": [
+        "Arcade",
+        "Aksi"
+      ],
+      "active": true
+    },
+    {
+      "id": "tangkap-berlian",
+      "title": "PEMBURU BERLIAN",
+      "genre": "Catch Arcade",
+      "description": "Tangkap berlian biru & hindari batu!",
+      "url": "https://nufat.id/games/arcade-arena/?id=tangkap-berlian",
+      "accent": "#22D3EE",
+      "emoji": "💎",
+      "tags": [
+        "Arcade",
+        "Aksi"
+      ],
+      "active": true
+    },
+    {
+      "id": "tembak-balon",
+      "title": "BALON JACKPOT",
+      "genre": "Tap Sniper",
+      "description": "Tap balon terbang secepat mungkin, hindari bom!",
+      "url": "https://nufat.id/games/arcade-arena/?id=tembak-balon",
+      "accent": "#EC4899",
+      "emoji": "🎈",
+      "tags": [
+        "Arcade",
+        "Aksi"
+      ],
+      "active": true
+    },
+    {
+      "id": "tembak-alien",
+      "title": "INVASI ALIEN",
+      "genre": "Tap Sniper",
+      "description": "Hancurkan alien penyerang sebelum kabur!",
+      "url": "https://nufat.id/games/arcade-arena/?id=tembak-alien",
+      "accent": "#A855F7",
+      "emoji": "👾",
+      "tags": [
+        "Arcade",
+        "Aksi"
+      ],
+      "active": true
+    },
+    {
+      "id": "tembak-virus",
+      "title": "PENGHANCUR VIRUS",
+      "genre": "Tap Sniper",
+      "description": "Basmi virus hijau secepat mungkin!",
+      "url": "https://nufat.id/games/arcade-arena/?id=tembak-virus",
+      "accent": "#22C55E",
+      "emoji": "🦠",
+      "tags": [
+        "Arcade",
+        "Aksi"
+      ],
+      "active": true
+    },
+    {
+      "id": "tembak-target",
+      "title": "PANAHAN PRO",
+      "genre": "Tap Sniper",
+      "description": "Ketuk papan target acak untuk akurasi tinggi!",
+      "url": "https://nufat.id/games/arcade-arena/?id=tembak-target",
+      "accent": "#EF4444",
+      "emoji": "🎯",
+      "tags": [
+        "Arcade",
+        "Aksi"
+      ],
+      "active": true
+    },
+    {
+      "id": "tembak-hantu",
+      "title": "PEMBURU HANTU",
+      "genre": "Tap Sniper",
+      "description": "Tangkap hantu neon sebelum menghilang!",
+      "url": "https://nufat.id/games/arcade-arena/?id=tembak-hantu",
+      "accent": "#6366F1",
+      "emoji": "👻",
+      "tags": [
+        "Arcade",
+        "Aksi"
+      ],
+      "active": true
+    },
+    {
+      "id": "balap-neon",
+      "title": "BALAP NEON",
+      "genre": "Lane Dodge",
+      "description": "Geser mobil balap neon hindari barikade!",
+      "url": "https://nufat.id/games/arcade-arena/?id=balap-neon",
+      "accent": "#06B6D4",
+      "emoji": "🏎️",
+      "tags": [
+        "Arcade",
+        "Aksi"
+      ],
+      "active": true
+    },
+    {
+      "id": "perahu-kilat",
+      "title": "PERAHU KILAT",
+      "genre": "Lane Dodge",
+      "description": "Kemudikan perahu cepat hindari karang laut!",
+      "url": "https://nufat.id/games/arcade-arena/?id=perahu-kilat",
+      "accent": "#0EA5E9",
+      "emoji": "🚤",
+      "tags": [
+        "Arcade",
+        "Aksi"
+      ],
+      "active": true
+    },
+    {
+      "id": "roket-mars",
+      "title": "ROKET MARS",
+      "genre": "Lane Dodge",
+      "description": "Arahkan roket ke Mars sambil hindari asteroid!",
+      "url": "https://nufat.id/games/arcade-arena/?id=roket-mars",
+      "accent": "#F59E0B",
+      "emoji": "🚀",
+      "tags": [
+        "Arcade",
+        "Aksi"
+      ],
+      "active": true
+    },
+    {
+      "id": "ninja-lari",
+      "title": "NINJA LARI",
+      "genre": "Lane Dodge",
+      "description": "Geser ninja lincah hindari api & ambil koin!",
+      "url": "https://nufat.id/games/arcade-arena/?id=ninja-lari",
+      "accent": "#10B981",
+      "emoji": "🥷",
+      "tags": [
+        "Arcade",
+        "Aksi"
+      ],
+      "active": true
+    },
+    {
+      "id": "truk-pabrik",
+      "title": "TRUK LOGISTIK",
+      "genre": "Lane Dodge",
+      "description": "Antar paket logistik hindari drum oli!",
+      "url": "https://nufat.id/games/arcade-arena/?id=truk-pabrik",
+      "accent": "#EA580C",
+      "emoji": "🚛",
+      "tags": [
+        "Arcade",
+        "Aksi"
+      ],
+      "active": true
+    },
+    {
+      "id": "ketuk-kilat",
+      "title": "KETUK KILAT 10S",
+      "genre": "Speed Tapper",
+      "description": "Ketuk tombol energi secepat mungkin dalam 10 detik!",
+      "url": "https://nufat.id/games/arcade-arena/?id=ketuk-kilat",
+      "accent": "#FACC15",
+      "emoji": "⚡",
+      "tags": [
+        "Arcade",
+        "Aksi"
+      ],
+      "active": true
+    },
+    {
+      "id": "pompa-balon",
+      "title": "POMPA BALON",
+      "genre": "Speed Tapper",
+      "description": "Tap cepat untuk memompa balon raksasa!",
+      "url": "https://nufat.id/games/arcade-arena/?id=pompa-balon",
+      "accent": "#EC4899",
+      "emoji": "🫧",
+      "tags": [
+        "Arcade",
+        "Aksi"
+      ],
+      "active": true
+    },
+    {
+      "id": "tambang-emas",
+      "title": "TAMBANG EMAS",
+      "genre": "Speed Tapper",
+      "description": "Tap cepat untuk menambang emas sebanyak mungkin!",
+      "url": "https://nufat.id/games/arcade-arena/?id=tambang-emas",
+      "accent": "#D97706",
+      "emoji": "⛏️",
+      "tags": [
+        "Arcade",
+        "Aksi"
+      ],
+      "active": true
+    },
+    {
+      "id": "produksi-turbo",
+      "title": "PRODUKSI TURBO",
+      "genre": "Speed Tapper",
+      "description": "Tap cepat cetak unit produksi maksimal!",
+      "url": "https://nufat.id/games/arcade-arena/?id=produksi-turbo",
+      "accent": "#3B82F6",
+      "emoji": "🏭",
+      "tags": [
+        "Arcade",
+        "Aksi"
+      ],
+      "active": true
+    },
+    {
+      "id": "roket-luncur",
+      "title": "LUNCUR ROKET",
+      "genre": "Speed Tapper",
+      "description": "Tap secepat kilat dorong roket ke orbit!",
+      "url": "https://nufat.id/games/arcade-arena/?id=roket-luncur",
+      "accent": "#F43F5E",
+      "emoji": "🔥",
+      "tags": [
+        "Arcade",
+        "Aksi"
       ],
       "active": true
     }

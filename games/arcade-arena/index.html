@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Nufat Arcade Arena</title>
+<style>
+  *{box-sizing:border-box;user-select:none;-webkit-user-select:none}
+  html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#050714;color:#fff;font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+  canvas{display:block;width:100%;height:100%;touch-action:none}
+  .hud{position:fixed;top:12px;left:0;right:0;display:flex;justify-content:center;gap:12px;pointer-events:none;z-index:5}
+  .pill{background:rgba(10,16,36,.85);border:1px solid rgba(56,189,248,.4);border-radius:999px;padding:5px 14px;font-size:13px;font-weight:900}
+  .ov{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(5,7,20,.78);backdrop-filter:blur(5px);z-index:10;padding:20px}
+  .ov.hidden{display:none}
+  .box{width:100%;max-width:330px;background:#0b1126;border:1.5px solid rgba(56,189,248,.45);border-radius:20px;padding:22px;text-align:center}
+  .box h1{margin:0 0 6px;font-size:24px;color:#22d3ee}
+  .box p{margin:0 0 16px;font-size:13px;color:#94a3b8}
+  .btn{width:100%;padding:13px;border:none;border-radius:14px;font-size:15px;font-weight:900;background:linear-gradient(90deg,#22d3ee,#3b82f6);color:#050714;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="hud">
+  <div class="pill" id="p1">SKOR <span id="sc">0</span></div>
+  <div class="pill" id="p2">⏱ <span id="tm">30</span>s</div>
+</div>
+<canvas id="c"></canvas>
+<div class="ov" id="ov"><div class="box"><div id="ico" style="font-size:42px;margin-bottom:4px">🎮</div><h1 id="ot">ARCADE</h1><p id="od">Mainkan dan raih skor tertinggi!</p><button class="btn" id="playBtn" type="button">MULAI</button></div></div>
+<script>
+(() => {
+  const CFG = {
+    // 5 Catch games
+    'tangkap-koin': { mode:'catch', t:'HUJAN KOIN', ico:'🪙', good:'🪙', bad:'💣', player:'🧺', d:'Geser keranjang untuk menangkap hujan koin emas & hindari bom!' },
+    'tangkap-buah': { mode:'catch', t:'PANEN BUAH', ico:'🍎', good:'🍎', bad:'🐛', player:'🧺', d:'Tangkap buah segar jatuh dari langit & hindari ulat!' },
+    'tangkap-bintang': { mode:'catch', t:'HUJAN BINTANG', ico:'⭐', good:'⭐', bad:'☄️', player:'🛸', d:'Kendalikan UFO untuk menangkap bintang jatuh & hindari meteor!' },
+    'tangkap-burger': { mode:'catch', t:'CHEF BURGER', ico:'🍔', good:'🍔', bad:'🌶️', player:'🍽️', d:'Tangkap burger lezat sebanyak mungkin dalam 30 detik!' },
+    'tangkap-berlian': { mode:'catch', t:'PEMBURU BERLIAN', ico:'💎', good:'💎', bad:'🪨', player:'🛒', d:'Tangkap berlian biru berkilau & hindari batu jatuh!' },
+    // 5 Sniper target games
+    'tembak-balon': { mode:'target', t:'BALON JACKPOT', ico:'🎈', good:'🎈', bad:'💣', d:'Tap balon yang terbang naik secepat mungkin! Jangan tap bom!' },
+    'tembak-alien': { mode:'target', t:'INVASI ALIEN', ico:'👾', good:'👾', bad:'🛰️', d:'Ketuk alien penyerang sebelum kabur, jangan tembak satelit!' },
+    'tembak-virus': { mode:'target', t:'PENGHANCUR VIRUS', ico:'🦠', good:'🦠', bad:'💊', d:'Hancurkan virus hijau dengan cepat, jangan ketuk kapsul sehat!' },
+    'tembak-target': { mode:'target', t:'PANAHAN PRO', ico:'🎯', good:'🎯', bad:'❌', d:'Tap papan target yang muncul acak untuk skor akurasi tinggi!' },
+    'tembak-hantu': { mode:'target', t:'PEMBURU HANTU', ico:'👻', good:'👻', bad:'🎃', d:'Ketuk hantu neon sebelum menghilang dalam 30 detik!' },
+    // 5 Lane-dodge games
+    'balap-neon': { mode:'dodge', t:'BALAP NEON', ico:'🏎️', good:'⚡', bad:'🚧', player:'🏎️', d:'Geser mobil balap neon menghindari barikade & ambil turbo!' },
+    'perahu-kilat': { mode:'dodge', t:'PERAHU KILAT', ico:'🚤', good:'⭐', bad:'🪨', player:'🚤', d:'Kemudikan perahu cepat menghindari karang laut!' },
+    'roket-mars': { mode:'dodge', t:'ROKET MARS', ico:'🚀', good:'🔋', bad:'☄️', player:'🚀', d:'Arahkan roket ke Mars sambil hindari asteroid!' },
+    'ninja-lari': { mode:'dodge', t:'NINJA LARI', ico:'🥷', good:'🪙', bad:'🔥', player:'🥷', d:'Geser ninja lincah menghindari api & kumpulkan koin!' },
+    'truk-pabrik': { mode:'dodge', t:'TRUK LOGISTIK', ico:'🚛', good:'📦', bad:'🛢️', player:'🚛', d:'Antar paket logistik sambil menghindari drum oli di jalur!' },
+    // 5 Speed Tapper games
+    'ketuk-kilat': { mode:'tap', t:'KETUK KILAT 10S', ico:'⚡', d:'Ketuk tombol energi secepat mungkin dalam 10 detik!' },
+    'pompa-balon': { mode:'tap', t:'POMPA BALON', ico:'🎈', d:'Tap cepat untuk memompa balon raksasa dalam 10 detik!' },
+    'tambang-emas': { mode:'tap', t:'TAMBANG EMAS', ico:'⛏️', d:'Tap cepat untuk menambang emas sebanyak mungkin dalam 10 detik!' },
+    'produksi-turbo': { mode:'tap', t:'PRODUKSI TURBO', ico:'🏭', d:'Tap cepat untuk mencetak unit produksi maksimal dalam 10 detik!' },
+    'roket-luncur': { mode:'tap', t:'LUNCUR ROKET', ico:'🚀', d:'Tap secepat kilat untuk dorong roket setinggi mungkin dalam 10 detik!' }
+  };
+
+  const id = new URLSearchParams(location.search).get('id') || 'tangkap-koin';
+  const cfg = CFG[id] || CFG['tangkap-koin'];
+  const c = document.getElementById('c'), ctx = c.getContext('2d');
+  const scEl = document.getElementById('sc'), tmEl = document.getElementById('tm'), ov = document.getElementById('ov'), ico = document.getElementById('ico'), ot = document.getElementById('ot'), od = document.getElementById('od'), playBtn = document.getElementById('playBtn');
+  document.title = cfg.t + ' — Nufat Games';
+  ico.textContent = cfg.ico; ot.textContent = cfg.t; od.textContent = cfg.d;
+
+  let W = 400, H = 700, playing = false, score = 0, timeLeft = cfg.mode === 'tap' ? 10 : 30, px = 200, objs = [], spawnT = 0, tInt = null;
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth; H = window.innerHeight;
+    c.width = W * dpr; c.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    px = Math.max(30, Math.min(W - 30, px));
+  }
+  window.addEventListener('resize', resize); resize();
+
+  function finish() {
+    playing = false; if (tInt) clearInterval(tInt);
+    const fs = Math.floor(score);
+    try { window.NufatGamesBridge?.postMessage(JSON.stringify({ event: 'score', gameId: id, score: fs })); } catch (_) {}
+    ot.textContent = 'SELESAI!'; od.textContent = `Skor akhir: ${fs}`; playBtn.textContent = 'MAIN LAGI';
+    ov.classList.remove('hidden');
+  }
+
+  function start() {
+    playing = true; score = 0; objs = []; spawnT = 0.2; px = W / 2;
+    timeLeft = cfg.mode === 'tap' ? 10 : 30;
+    scEl.textContent = '0'; tmEl.textContent = String(timeLeft); ov.classList.add('hidden');
+    if (tInt) clearInterval(tInt);
+    tInt = setInterval(() => {
+      timeLeft--; tmEl.textContent = String(timeLeft);
+      if (timeLeft <= 0) finish();
+    }, 1000);
+  }
+
+  let last = performance.now();
+  function loop(ts) {
+    const dt = Math.min(0.04, (ts - last) / 1000); last = ts;
+    ctx.fillStyle = '#050714'; ctx.fillRect(0, 0, W, H);
+
+    if (playing) {
+      if (cfg.mode === 'catch' || cfg.mode === 'dodge') {
+        if (cfg.mode === 'dodge') { score += dt * 15; scEl.textContent = String(Math.floor(score)); }
+        spawnT -= dt;
+        if (spawnT <= 0) {
+          const bad = Math.random() < (cfg.mode === 'dodge' ? 0.65 : 0.25);
+          objs.push({ x: 28 + Math.random() * (W - 56), y: -24, vy: 220 + Math.random() * 140, bad });
+          spawnT = cfg.mode === 'dodge' ? 0.42 : 0.48;
+        }
+        const py = H - 84;
+        for (let i = objs.length - 1; i >= 0; i--) {
+          const o = objs[i]; o.y += o.vy * dt;
+          if (o.y > H + 40) { objs.splice(i, 1); continue; }
+          if (Math.hypot(o.x - px, o.y - py) < 36) {
+            if (o.bad) {
+              if (cfg.mode === 'dodge') { finish(); break; }
+              else { score = Math.max(0, score - 25); scEl.textContent = String(Math.floor(score)); }
+            } else {
+              score += 20; scEl.textContent = String(Math.floor(score));
+            }
+            objs.splice(i, 1);
+          }
+        }
+      } else if (cfg.mode === 'target') {
+        spawnT -= dt;
+        if (spawnT <= 0) {
+          const bad = Math.random() < 0.22;
+          objs.push({ x: 40 + Math.random() * (W - 80), y: 90 + Math.random() * (H - 180), life: 1.35, bad });
+          spawnT = 0.52;
+        }
+        for (let i = objs.length - 1; i >= 0; i--) { objs[i].life -= dt; if (objs[i].life <= 0) objs.splice(i, 1); }
+      }
+    }
+
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    if (cfg.mode === 'tap') {
+      const r = 74 + Math.min(40, (score % 120) * 0.2);
+      ctx.fillStyle = '#0e1b3a'; ctx.beginPath(); ctx.arc(W/2, H/2, r, 0, Math.PI*2); ctx.fill();
+      ctx.strokeStyle = '#22d3ee'; ctx.lineWidth = 4; ctx.stroke();
+      ctx.font = '56px sans-serif'; ctx.fillText(cfg.ico, W/2, H/2);
+      ctx.font = '900 14px sans-serif'; ctx.fillStyle = '#facc15'; ctx.fillText('TAP CEPAT!', W/2, H/2 + r + 26);
+    } else {
+      ctx.font = '34px sans-serif';
+      for (const o of objs) ctx.fillText(o.bad ? cfg.bad : cfg.good, o.x, o.y);
+      if (cfg.player) { ctx.font = '42px sans-serif'; ctx.fillText(cfg.player, px, H - 84); }
+    }
+    requestAnimationFrame(loop);
+  }
+
+  c.addEventListener('pointerdown', e => {
+    if (!playing) return;
+    if (cfg.mode === 'tap') {
+      score += 10; scEl.textContent = String(score);
+    } else if (cfg.mode === 'target') {
+      for (let i = objs.length - 1; i >= 0; i--) {
+        if (Math.hypot(objs[i].x - e.clientX, objs[i].y - e.clientY) < 40) {
+          score = Math.max(0, score + (objs[i].bad ? -25 : 20));
+          scEl.textContent = String(score); objs.splice(i, 1); break;
+        }
+      }
+    } else {
+      px = Math.max(30, Math.min(W - 30, e.clientX));
+    }
+  });
+  c.addEventListener('pointermove', e => {
+    if (!playing || (cfg.mode !== 'catch' && cfg.mode !== 'dodge')) return;
+    if (e.buttons || e.pointerType === 'touch') px = Math.max(30, Math.min(W - 30, e.clientX));
+  });
+  playBtn.addEventListener('click', start);
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
