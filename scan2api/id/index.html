@@ -4,21 +4,159 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
-<title>Scan2API</title>
-<meta name="description" content="Pindai teks dengan kamera dan kirim ke API milik Anda sendiri.">
+<title>Scan2API — Pindai Teks OCR ke REST API &amp; Webhook Anda</title>
+<meta name="description" content="Pindai teks dengan kamera atau galeri di perangkat Anda, periksa hasilnya, lalu kirim langsung ke REST API, webhook, atau ekspor CSV. Tanpa iklan dan pelacak.">
 <link rel="canonical" href="https://nufat.id/scan2api/id/">
 <link rel="alternate" hreflang="en" href="https://nufat.id/scan2api/">
 <link rel="alternate" hreflang="id" href="https://nufat.id/scan2api/id/">
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header class="top"><div class="wrap"><a class="brand" href="../id/"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><path d="M4 12h16"/></svg>Scan2API</a><nav aria-label="Menu"><a href="../id/docs/">Panduan</a><a href="../id/support/">Bantuan</a><a href="../id/privacy/">Privasi</a><a href="../id/terms/">Ketentuan</a><a href="../id/delete-data/">Hapus data</a></nav><a class="lang" href="../" hreflang="en" lang="en">English</a></div></header>
-<main><section class="hero"><div class="wrap">
-<div><h1>Pindai teks.<br><mark>Kirim ke API Anda sendiri.</mark></h1><p class="lead">Baca teks dari foto atau tampilan kamera, lalu kirim hasilnya ke alamat REST API atau webhook pilihan Anda. Pengenalan berjalan di ponsel Anda.</p>
-<div class="btns"><a class="btn p" href="docs/">Cara memakai</a><a class="btn s" href="privacy/">Kebijakan privasi</a></div></div>
-<div class="scene" aria-hidden="true"><div class="doc"><i class="row" style="--w:78%;--i:1"></i><i class="row" style="--w:92%;--i:2"></i><i class="row" style="--w:64%;--i:3"></i><i class="row" style="--w:85%;--i:4"></i><i class="row gap" style="--w:100%;--i:0"></i><i class="row" style="--w:88%;--i:5"></i><i class="row" style="--w:52%;--i:6"></i><b class="beam"></b></div><div class="wire"></div><div class="term"><b>POST</b> https://server-anda.example/hook<br><i>200 OK</i></div></div>
-</div></section><section class="band"><div class="wrap"><h2>Tiga langkah</h2><ol class="flow"><li><b>Pindai</b><span>Arahkan kamera ke teks, atau pilih gambar dari galeri.</span></li><li><b>Periksa</b><span>Cek teks yang dikenali dan perbaiki yang salah terbaca.</span></li><li><b>Kirim</b><span>Kirim ke API atau webhook Anda, atau ekspor ke CSV.</span></li></ol></div></section>
-<section class="band"><div class="wrap"><div class="split"><h2>Data tetap milik Anda</h2><div><p>Pengembang tidak menerima gambar, teks hasil pindai, maupun kunci API Anda. Hasil hanya dikirim ke alamat yang Anda atur.</p><p>Baca rinciannya di <a href="privacy/">kebijakan privasi</a>, atau lihat cara <a href="delete-data/">menghapus data Anda</a>.</p></div></div><div class="facts"><div><b>Pengenalan di perangkat</b><span>Teks dibaca di ponsel Anda, bukan di server kami.</span></div><div><b>Tujuan Anda sendiri</b><span>Anda yang memilih ke mana hasil dikirim. Kami tidak pernah melihatnya.</span></div><div><b>Tanpa iklan dan pelacak</b><span>Tidak ada data yang dijual atau dibagikan ke pihak ketiga.</span></div></div></div></section></main>
-<footer class="foot"><div class="wrap"><a href="../id/privacy/">Privasi</a><a href="../id/terms/">Ketentuan</a><a href="../id/support/">Bantuan</a><a href="../id/delete-data/">Hapus data</a><span class="copy">&copy; 2026 nufat.id</span></div></footer>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/scan2api/id/">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><path d="M4 12h16"/></svg>
+      Scan2API
+    </a>
+    <nav aria-label="Menu">
+      <a href="/apps/id/">Semua Aplikasi</a>
+      <a href="docs/">Panduan</a>
+      <a href="support/">Bantuan</a>
+      <a href="privacy/">Privasi</a>
+      <a href="terms/">Ketentuan</a>
+      <a href="delete-data/">Hapus data</a>
+    </nav>
+    <a class="lang" href="../" hreflang="en" lang="en">English</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">Utilitas Android &middot; Siap Google Play</span>
+        <h1>Pindai teks.<br><mark>Kirim ke API Anda sendiri.</mark></h1>
+        <p class="lead">Baca teks dari foto atau tampilan kamera dengan OCR cepat di perangkat, periksa hasilnya, lalu kirim langsung ke REST API, webhook, atau ekspor ke CSV.</p>
+        <div class="chips">
+          <span class="chip ok">OCR di Perangkat</span>
+          <span class="chip">REST API &amp; Webhook</span>
+          <span class="chip">Ekspor CSV</span>
+          <span class="chip">Tanpa Iklan &amp; Pelacak</span>
+        </div>
+        <div class="btns">
+          <a class="btn p" href="docs/">Cara memakai</a>
+          <a class="btn s" href="privacy/">Kebijakan privasi</a>
+          <a class="btn s" href="support/">Bantuan</a>
+        </div>
+      </div>
+
+      <div class="scene" aria-hidden="true">
+        <div class="doc">
+          <i class="row" style="--w:78%;--i:1"></i>
+          <i class="row" style="--w:92%;--i:2"></i>
+          <i class="row" style="--w:64%;--i:3"></i>
+          <i class="row" style="--w:85%;--i:4"></i>
+          <i class="row gap" style="--w:100%;--i:0"></i>
+          <i class="row" style="--w:88%;--i:5"></i>
+          <i class="row" style="--w:52%;--i:6"></i>
+          <b class="beam"></b>
+        </div>
+        <div class="wire"></div>
+        <div class="term"><b>POST</b> https://server-anda.example/hook<br><i>200 OK</i> &middot; {"status":"received"}</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2>Fitur utama</h2>
+      <p class="sub">Dirancang untuk operator lapangan, developer, dan tim yang butuh hasil OCR rapi langsung terkirim ke backend sendiri.</p>
+      <div class="grid-3">
+        <div class="card">
+          <div class="ico" aria-hidden="true">OCR</div>
+          <h3>OCR Kamera &amp; Galeri</h3>
+          <p>Tangkap teks langsung dari kamera atau pilih gambar dari galeri. Pengenalan teks berjalan lokal di perangkat Android Anda.</p>
+        </div>
+        <div class="card">
+          <div class="ico" aria-hidden="true">API</div>
+          <h3>REST API &amp; Webhook Kustom</h3>
+          <p>Hubungkan Scan2API ke endpoint HTTPS pilihan Anda lengkap dengan header kustom atau kunci API yang tersimpan aman di perangkat.</p>
+        </div>
+        <div class="card">
+          <div class="ico" aria-hidden="true">EDT</div>
+          <h3>Periksa Sebelum Kirim</h3>
+          <p>Tinjau dan sunting hasil pengenalan teks langsung di layar sebelum dikirim ke server tujuan.</p>
+        </div>
+        <div class="card">
+          <div class="ico" aria-hidden="true">CSV</div>
+          <h3>Ekspor CSV Sekali Ketuk</h3>
+          <p>Simpan riwayat hasil pindai sebagai berkas CSV siap buka di Excel, Google Sheets, atau laporan internal.</p>
+        </div>
+        <div class="card">
+          <div class="ico" aria-hidden="true">PRV</div>
+          <h3>Tanpa Iklan &amp; Pelacak</h3>
+          <p>Bebas SDK iklan, bebas analitik pihak ketiga, dan tidak menjual data. Hasil pindai hanya dikirim ke tujuan yang Anda atur.</p>
+        </div>
+        <div class="card">
+          <div class="ico" aria-hidden="true">DEL</div>
+          <h3>Kendali Penuh Data Lokal</h3>
+          <p>Riwayat dan pengaturan tersimpan di ponsel Anda dan dapat dihapus kapan saja dari dalam aplikasi maupun pengaturan Android.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2>Tiga langkah mudah</h2>
+      <ol class="flow">
+        <li><b>Pindai</b><span>Arahkan kamera ke teks cetak, label, atau dokumen—atau pilih foto dari galeri.</span></li>
+        <li><b>Periksa</b><span>Cek teks hasil OCR di perangkat dan perbaiki bila ada karakter yang kurang tepat.</span></li>
+        <li><b>Kirim</b><span>Kirim langsung ke REST API atau webhook Anda lewat HTTPS, atau ekspor ke CSV.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="split">
+        <div>
+          <h2>Keamanan data &amp; privasi</h2>
+          <p>Selaras dengan standar Data Safety Google Play. Data Anda sepenuhnya tetap milik Anda.</p>
+        </div>
+        <div>
+          <p>Pengembang tidak menerima, menyimpan, atau melihat gambar, teks hasil pindai, maupun kunci API Anda. Hasil hanya dikirim ke alamat tujuan yang Anda tentukan sendiri.</p>
+          <p>Baca <a href="privacy/">kebijakan privasi 15 bahasa</a> atau lihat <a href="delete-data/">panduan penghapusan data</a>.</p>
+        </div>
+      </div>
+      <div class="safety-grid">
+        <div class="safety-item">
+          <b>Tidak dibagikan ke pihak ketiga</b>
+          <span>Kami tidak pernah menjual atau membagikan data pengguna ke jaringan iklan maupun analitik.</span>
+        </div>
+        <div class="safety-item">
+          <b>Diproses di perangkat</b>
+          <span>OCR berjalan lokal di ponsel Anda; gambar tidak pernah diunggah ke server pengembang.</span>
+        </div>
+        <div class="safety-item">
+          <b>Terenkripsi saat dikirim</b>
+          <span>Gunakan alamat <code>https://</code> agar setiap payload terenkripsi saat transit.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <a href="/apps/id/">Semua Aplikasi</a>
+    <a href="docs/">Panduan</a>
+    <a href="privacy/">Privasi</a>
+    <a href="terms/">Ketentuan</a>
+    <a href="support/">Bantuan</a>
+    <a href="delete-data/">Hapus data</a>
+    <span class="copy">&copy; 2026 nufat.id</span>
+  </div>
+</footer>
 </body>
 </html>

@@ -11,6 +11,25 @@
   status = 301
   force = true
 
+# Alias /app -> /apps/ agar URL pendek tetap terbuka rapi
+[[redirects]]
+  from = "/app"
+  to = "/apps/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/app/"
+  to = "/apps/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/app/*"
+  to = "/apps/:splat"
+  status = 301
+  force = true
+
 # Versi Indonesia memakai halaman privasi multibahasa dengan bahasa terpilih
 [[redirects]]
   from = "/scan2api/id/privacy"

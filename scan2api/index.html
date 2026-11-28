@@ -4,21 +4,159 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
-<title>Scan2API</title>
-<meta name="description" content="Scan text with your camera and send it to your own API.">
+<title>Scan2API — On-Device OCR to Your REST API or Webhook</title>
+<meta name="description" content="Scan text with your camera or gallery, review it on-device, and send it directly to your own REST API, webhook, or CSV. No ads, no trackers.">
 <link rel="canonical" href="https://nufat.id/scan2api/">
 <link rel="alternate" hreflang="en" href="https://nufat.id/scan2api/">
 <link rel="alternate" hreflang="id" href="https://nufat.id/scan2api/id/">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="top"><div class="wrap"><a class="brand" href=""><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><path d="M4 12h16"/></svg>Scan2API</a><nav aria-label="Menu"><a href="docs/">How to</a><a href="support/">Support</a><a href="privacy/">Privacy</a><a href="terms/">Terms</a><a href="delete-data/">Delete data</a></nav><a class="lang" href="id/" hreflang="id" lang="id">Bahasa Indonesia</a></div></header>
-<main><section class="hero"><div class="wrap">
-<div><h1>Scan text.<br><mark>Send it to your own API.</mark></h1><p class="lead">Read text from a photo or the camera view, then deliver the result to the REST API or webhook address you choose. Recognition runs on your phone.</p>
-<div class="btns"><a class="btn p" href="docs/">How to use</a><a class="btn s" href="privacy/">Privacy policy</a></div></div>
-<div class="scene" aria-hidden="true"><div class="doc"><i class="row" style="--w:78%;--i:1"></i><i class="row" style="--w:92%;--i:2"></i><i class="row" style="--w:64%;--i:3"></i><i class="row" style="--w:85%;--i:4"></i><i class="row gap" style="--w:100%;--i:0"></i><i class="row" style="--w:88%;--i:5"></i><i class="row" style="--w:52%;--i:6"></i><b class="beam"></b></div><div class="wire"></div><div class="term"><b>POST</b> https://your-server.example/hook<br><i>200 OK</i></div></div>
-</div></section><section class="band"><div class="wrap"><h2>Three steps</h2><ol class="flow"><li><b>Scan</b><span>Point the camera at text, or pick a picture from your gallery.</span></li><li><b>Check</b><span>Review the recognized text and fix anything misread.</span></li><li><b>Send</b><span>Deliver it to your API or webhook, or export to CSV.</span></li></ol></div></section>
-<section class="band"><div class="wrap"><div class="split"><h2>Your data stays yours</h2><div><p>The developer does not receive your images, scanned text or API keys. Results go only to the address you set.</p><p>Read the full details in the <a href="privacy/">privacy policy</a>, or see how to <a href="delete-data/">delete your data</a>.</p></div></div><div class="facts"><div><b>On-device recognition</b><span>Text is read on your phone, not on our servers.</span></div><div><b>Your destination</b><span>You choose where results go. We never see them.</span></div><div><b>No ads, no trackers</b><span>Nothing sold, nothing shared with third parties.</span></div></div></div></section></main>
-<footer class="foot"><div class="wrap"><a href="privacy/">Privacy</a><a href="terms/">Terms</a><a href="support/">Support</a><a href="delete-data/">Delete data</a><span class="copy">&copy; 2026 nufat.id</span></div></footer>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/scan2api/">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><path d="M4 12h16"/></svg>
+      Scan2API
+    </a>
+    <nav aria-label="Menu">
+      <a href="/apps/">All Apps</a>
+      <a href="docs/">How to</a>
+      <a href="support/">Support</a>
+      <a href="privacy/">Privacy</a>
+      <a href="terms/">Terms</a>
+      <a href="delete-data/">Delete data</a>
+    </nav>
+    <a class="lang" href="id/" hreflang="id" lang="id">Bahasa Indonesia</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">Android Utility &middot; Google Play Ready</span>
+        <h1>Scan text.<br><mark>Send it to your own API.</mark></h1>
+        <p class="lead">Read text from a photo or live camera view with fast on-device OCR, review it, and deliver the result straight to your REST API, webhook, or CSV.</p>
+        <div class="chips">
+          <span class="chip ok">On-Device OCR</span>
+          <span class="chip">REST API &amp; Webhook</span>
+          <span class="chip">CSV Export</span>
+          <span class="chip">No Ads &middot; No Trackers</span>
+        </div>
+        <div class="btns">
+          <a class="btn p" href="docs/">How to use</a>
+          <a class="btn s" href="privacy/">Privacy policy</a>
+          <a class="btn s" href="support/">Support</a>
+        </div>
+      </div>
+
+      <div class="scene" aria-hidden="true">
+        <div class="doc">
+          <i class="row" style="--w:78%;--i:1"></i>
+          <i class="row" style="--w:92%;--i:2"></i>
+          <i class="row" style="--w:64%;--i:3"></i>
+          <i class="row" style="--w:85%;--i:4"></i>
+          <i class="row gap" style="--w:100%;--i:0"></i>
+          <i class="row" style="--w:88%;--i:5"></i>
+          <i class="row" style="--w:52%;--i:6"></i>
+          <b class="beam"></b>
+        </div>
+        <div class="wire"></div>
+        <div class="term"><b>POST</b> https://your-server.example/hook<br><i>200 OK</i> &middot; {"status":"received"}</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2>Key features</h2>
+      <p class="sub">Built for operators, developers, and teams who want clean OCR output sent directly to their own backend.</p>
+      <div class="grid-3">
+        <div class="card">
+          <div class="ico" aria-hidden="true">OCR</div>
+          <h3>Camera &amp; Gallery OCR</h3>
+          <p>Capture text directly from the camera or import images from your gallery. Recognition runs locally on your Android device.</p>
+        </div>
+        <div class="card">
+          <div class="ico" aria-hidden="true">API</div>
+          <h3>Custom REST &amp; Webhook</h3>
+          <p>Point Scan2API to any HTTPS endpoint with custom headers or API keys stored safely on your device.</p>
+        </div>
+        <div class="card">
+          <div class="ico" aria-hidden="true">EDT</div>
+          <h3>Review Before Sending</h3>
+          <p>Inspect and fix recognized text right on screen before triggering delivery to your server.</p>
+        </div>
+        <div class="card">
+          <div class="ico" aria-hidden="true">CSV</div>
+          <h3>One-Tap CSV Export</h3>
+          <p>Save your scanned history as a clean CSV file ready for Excel, Google Sheets, or internal reporting.</p>
+        </div>
+        <div class="card">
+          <div class="ico" aria-hidden="true">PRV</div>
+          <h3>Zero Ads, Zero Trackers</h3>
+          <p>No ad SDKs, no third-party analytics, and no data brokers. Your scans go only to the destination you configure.</p>
+        </div>
+        <div class="card">
+          <div class="ico" aria-hidden="true">DEL</div>
+          <h3>Full Data Control</h3>
+          <p>History and settings stay on your phone and can be wiped anytime in-app or via Android settings.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2>Three simple steps</h2>
+      <ol class="flow">
+        <li><b>Scan</b><span>Point the camera at printed text, labels, or documents—or pick an image from your gallery.</span></li>
+        <li><b>Check</b><span>Review the on-device OCR output and edit any character before sending.</span></li>
+        <li><b>Send</b><span>Deliver straight to your REST API or webhook over HTTPS, or export to CSV.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="split">
+        <div>
+          <h2>Data safety &amp; privacy</h2>
+          <p>Aligned with Google Play Data Safety standards. Your data stays under your control.</p>
+        </div>
+        <div>
+          <p>The developer does not receive, store, or inspect your images, scanned text, or API keys. Results are transmitted solely to the endpoint you configure.</p>
+          <p>Read the <a href="privacy/">15-language privacy policy</a> or review our <a href="delete-data/">data deletion instructions</a>.</p>
+        </div>
+      </div>
+      <div class="safety-grid">
+        <div class="safety-item">
+          <b>No data shared with third parties</b>
+          <span>We never sell or share user data with advertisers or analytics networks.</span>
+        </div>
+        <div class="safety-item">
+          <b>Processed on-device</b>
+          <span>OCR runs locally on your phone; images are never uploaded to developer servers.</span>
+        </div>
+        <div class="safety-item">
+          <b>Encrypted in transit</b>
+          <span>Use <code>https://</code> endpoints to keep every payload encrypted end-to-end.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <a href="/apps/">All Apps</a>
+    <a href="docs/">How to</a>
+    <a href="privacy/">Privacy</a>
+    <a href="terms/">Terms</a>
+    <a href="support/">Support</a>
+    <a href="delete-data/">Delete data</a>
+    <span class="copy">&copy; 2026 nufat.id</span>
+  </div>
+</footer>
 </body>
 </html>
