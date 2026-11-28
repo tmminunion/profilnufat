@@ -1,15 +1,65 @@
 {
-  "version": 1,
+  "version": 2,
   "updated_at": "2026-11-28",
   "games": [
     {
       "id": "neon-stack",
       "title": "NEON STACK",
-      "genre": "Precision Tower Arcade",
+      "genre": "Tower Arcade",
       "description": "Tap tepat waktu untuk menumpuk blok neon setinggi mungkin. Perfect combo memperlebar blok & skor berlipat!",
       "url": "https://nufat.id/games/neon-stack/",
       "accent": "#C084FC",
       "tags": ["WebView", "1-Tap", "Combo"],
+      "active": true
+    },
+    {
+      "id": "2048-neon",
+      "title": "2048 NEON",
+      "genre": "Puzzle Angka",
+      "description": "Geser papan untuk menggabungkan angka neon hingga menembus 2048 dan cetak skor tertinggi!",
+      "url": "https://nufat.id/games/2048-neon/",
+      "accent": "#22D3EE",
+      "tags": ["WebView", "Puzzle", "Otak"],
+      "active": true
+    },
+    {
+      "id": "brick-breaker",
+      "title": "BRICK BREAKER",
+      "genre": "Retro Arcade",
+      "description": "Geser paddle neon untuk memantulkan bola dan hancurkan seluruh barisan blok lintas level!",
+      "url": "https://nufat.id/games/brick-breaker/",
+      "accent": "#3B82F6",
+      "tags": ["WebView", "Arcade", "Level"],
+      "active": true
+    },
+    {
+      "id": "snake-neon",
+      "title": "SNAKE NEON",
+      "genre": "Klasik Arcade",
+      "description": "Kendalikan ular neon dengan swipe atau D-pad, makan energi emas dan tumbuh sepanjang mungkin!",
+      "url": "https://nufat.id/games/snake-neon/",
+      "accent": "#10B981",
+      "tags": ["WebView", "Klasik", "Refleks"],
+      "active": true
+    },
+    {
+      "id": "flappy-drone",
+      "title": "FLAPPY DRONE",
+      "genre": "Tap-Fly Arcade",
+      "description": "Tap layar untuk menerbangkan drone melewati celah laser neon yang makin cepat!",
+      "url": "https://nufat.id/games/flappy-drone/",
+      "accent": "#EC4899",
+      "tags": ["WebView", "1-Tap", "Skor"],
+      "active": true
+    },
+    {
+      "id": "memory-match",
+      "title": "MEMORY MATCH",
+      "genre": "Asah Ingatan",
+      "description": "Temukan 8 pasang ikon neon dengan langkah sesedikit mungkin untuk meraih skor sempurna!",
+      "url": "https://nufat.id/games/memory-match/",
+      "accent": "#F59E0B",
+      "tags": ["WebView", "Puzzle", "Santai"],
       "active": true
     }
   ]

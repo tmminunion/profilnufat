@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Memory Match — Nufat Games</title>
+<style>
+  *{box-sizing:border-box;user-select:none;-webkit-user-select:none}
+  html,body{margin:0;padding:0;width:100%;height:100%;background:#050714;color:#fff;font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .wrap{width:100%;max-width:390px;padding:16px}
+  .top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+  h1{margin:0;font-size:22px;font-weight:900;color:#38bdf8}
+  .pill{background:#0e1730;border:1px solid rgba(56,189,248,.35);border-radius:999px;padding:5px 12px;font-size:12px;font-weight:800}
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  .card{aspect-ratio:1;border-radius:14px;border:1.5px solid rgba(56,189,248,.35);background:#0f1b38;display:grid;place-items:center;font-size:32px;cursor:pointer;transition:transform .15s,background .15s}
+  .card.open{background:#1d2d52;border-color:#facc15;transform:scale(1.03)}
+  .card.done{background:rgba(16,185,129,.22);border-color:#34d399;cursor:default}
+  .bar{margin-top:14px;display:flex;justify-content:space-between;align-items:center}
+  .btn{padding:10px 16px;border:none;border-radius:12px;font-weight:900;background:#38bdf8;color:#050714;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <h1>MEMORY MATCH</h1>
+    <div class="pill">Langkah: <span id="mv">0</span> &middot; <span id="st">0/8</span></div>
+  </div>
+  <div class="grid" id="grid"></div>
+  <div class="bar">
+    <span id="msg" style="font-size:12.5px;color:#94a3b8">Temukan 8 pasang ikon neon!</span>
+    <button class="btn" id="resetBtn" type="button">Acak Ulang</button>
+  </div>
+</div>
+<script>
+(() => {
+  const icons = ['🚀','⚡','🤖','🎯','💎','🔥','🛸','🎮'];
+  const grid = document.getElementById('grid'), mvEl = document.getElementById('mv'), stEl = document.getElementById('st'), msgEl = document.getElementById('msg');
+  let deck = [], open = [], matched = 0, moves = 0, lock = false;
+
+  function start() {
+    deck = [...icons, ...icons].sort(() => Math.random() - 0.5);
+    open = []; matched = 0; moves = 0; lock = false;
+    mvEl.textContent = '0'; stEl.textContent = '0/8'; msgEl.textContent = 'Temukan 8 pasang ikon neon!';
+    grid.innerHTML = '';
+    deck.forEach((ico, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button'; btn.className = 'card'; btn.textContent = '✦';
+      btn.addEventListener('click', () => flip(btn, idx, ico));
+      grid.appendChild(btn);
+    });
+  }
+
+  function flip(btn, idx, ico) {
+    if (lock || btn.classList.contains('open') || btn.classList.contains('done')) return;
+    btn.classList.add('open'); btn.textContent = ico;
+    open.push({ btn, idx, ico });
+    if (open.length === 2) {
+      moves++; mvEl.textContent = String(moves);
+      const [a, b] = open;
+      if (a.ico === b.ico) {
+        a.btn.classList.remove('open'); b.btn.classList.remove('open');
+        a.btn.classList.add('done'); b.btn.classList.add('done');
+        open = []; matched++; stEl.textContent = `${matched}/8`;
+        if (matched === 8) {
+          const score = Math.max(100, 1000 - moves * 25);
+          msgEl.textContent = `Menang! Skor ${score} (${moves} langkah)`;
+          try { window.NufatGamesBridge?.postMessage(JSON.stringify({ event: 'score', gameId: 'memory-match', score })); } catch (_) {}
+        }
+      } else {
+        lock = true;
+        setTimeout(() => {
+          a.btn.classList.remove('open'); b.btn.classList.remove('open');
+          a.btn.textContent = '✦'; b.btn.textContent = '✦';
+          open = []; lock = false;
+        }, 620);
+      }
+    }
+  }
+
+  document.getElementById('resetBtn').addEventListener('click', start);
+  start();
+})();
+</script>
+</body>
+</html>

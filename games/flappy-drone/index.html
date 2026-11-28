@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Flappy Drone — Nufat Games</title>
+<style>
+  *{box-sizing:border-box;user-select:none;-webkit-user-select:none}
+  html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#050714;color:#fff;font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+  canvas{display:block;width:100%;height:100%;touch-action:manipulation}
+  .hud{position:fixed;top:16px;left:0;right:0;text-align:center;font-size:34px;font-weight:900;color:#22d3ee;text-shadow:0 0 18px rgba(34,211,238,.6);pointer-events:none;z-index:5}
+  .ov{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(5,7,20,.76);backdrop-filter:blur(6px);z-index:10;padding:20px}
+  .ov.hidden{display:none}
+  .box{width:100%;max-width:330px;background:#0b1126;border:1.5px solid rgba(236,72,153,.5);border-radius:20px;padding:22px;text-align:center}
+  .box h1{margin:0 0 6px;font-size:26px;color:#f472b6}
+  .box p{margin:0 0 16px;font-size:13px;color:#94a3b8}
+  .btn{width:100%;padding:13px;border:none;border-radius:14px;font-size:15px;font-weight:900;background:linear-gradient(90deg,#ec4899,#f97316);color:#fff;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="hud" id="sc">0</div>
+<canvas id="c"></canvas>
+<div class="ov" id="ov">
+  <div class="box">
+    <h1 id="ot">FLAPPY DRONE</h1>
+    <p id="od">Tap layar untuk menerbangkan drone neon melewati celah laser!</p>
+    <button class="btn" id="playBtn" type="button">TERBANG</button>
+  </div>
+</div>
+<script>
+(() => {
+  const c = document.getElementById('c'), ctx = c.getContext('2d');
+  const scEl = document.getElementById('sc'), ov = document.getElementById('ov'), ot = document.getElementById('ot'), od = document.getElementById('od'), playBtn = document.getElementById('playBtn');
+  let W = 400, H = 700, playing = false, score = 0, best = 0;
+  try { best = parseInt(localStorage.getItem('nufat_flappy_best') || '0', 10) || 0; } catch (_) {}
+
+  const drone = { x: 100, y: 260, vy: 0, r: 16 };
+  let pipes = [], spawnT = 0;
+
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth; H = window.innerHeight;
+    c.width = W * dpr; c.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    drone.x = Math.max(70, Math.min(120, W * 0.26));
+  }
+  window.addEventListener('resize', resize); resize();
+
+  function start() {
+    playing = true; score = 0; pipes = []; spawnT = 0.6;
+    drone.y = H * 0.45; drone.vy = -240;
+    scEl.textContent = '0'; ov.classList.add('hidden');
+  }
+
+  function flap() { if (playing) drone.vy = -340; }
+
+  function die() {
+    playing = false;
+    if (score > best) { best = score; try { localStorage.setItem('nufat_flappy_best', String(best)); } catch (_) {} }
+    try { window.NufatGamesBridge?.postMessage(JSON.stringify({ event: 'score', gameId: 'flappy-drone', score })); } catch (_) {}
+    ot.textContent = 'DRONE JATUH!'; od.textContent = `Skor: ${score} • Rekor: ${best}`; playBtn.textContent = 'MAIN LAGI';
+    ov.classList.remove('hidden');
+  }
+
+  let last = performance.now();
+  function loop(ts) {
+    const dt = Math.min(0.04, (ts - last) / 1000); last = ts;
+    if (playing) {
+      drone.vy += 980 * dt; drone.y += drone.vy * dt;
+      if (drone.y < drone.r || drone.y > H - drone.r) die();
+      spawnT -= dt;
+      if (spawnT <= 0) {
+        const gap = Math.max(132, 168 - score * 1.2);
+        const topH = 70 + Math.random() * (H - gap - 150);
+        pipes.push({ x: W + 40, w: 54, top: topH, gap, passed: false });
+        spawnT = 1.55;
+      }
+      for (let i = pipes.length - 1; i >= 0; i--) {
+        const p = pipes[i]; p.x -= (190 + Math.min(90, score * 2)) * dt;
+        if (!p.passed && p.x + p.w < drone.x) { p.passed = true; score++; scEl.textContent = String(score); }
+        if (p.x + p.w < -20) { pipes.splice(i, 1); continue; }
+        if (drone.x + drone.r - 3 > p.x && drone.x - drone.r + 3 < p.x + p.w) {
+          if (drone.y - drone.r + 3 < p.top || drone.y + drone.r - 3 > p.top + p.gap) die();
+        }
+      }
+    }
+
+    const g = ctx.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, '#050714'); g.addColorStop(1, '#140c2b');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+
+    for (const p of pipes) {
+      ctx.fillStyle = '#ec4899';
+      ctx.fillRect(p.x, 0, p.w, p.top);
+      ctx.fillRect(p.x, p.top + p.gap, p.w, H - p.top - p.gap);
+      ctx.fillStyle = 'rgba(255,255,255,.22)';
+      ctx.fillRect(p.x + 6, 0, 6, p.top);
+      ctx.fillRect(p.x + 6, p.top + p.gap, 6, H);
+    }
+
+    ctx.fillStyle = '#22d3ee';
+    ctx.beginPath(); ctx.arc(drone.x, drone.y, drone.r, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#facc15';
+    ctx.beginPath(); ctx.arc(drone.x + 5, drone.y - 3, 5, 0, Math.PI * 2); ctx.fill();
+    requestAnimationFrame(loop);
+  }
+
+  c.addEventListener('pointerdown', e => { e.preventDefault(); flap(); });
+  window.addEventListener('keydown', e => { if (e.code === 'Space') { e.preventDefault(); playing ? flap() : start(); } });
+  playBtn.addEventListener('click', start);
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>2048 Neon — Nufat Games</title>
+<style>
+  *{box-sizing:border-box;user-select:none;-webkit-user-select:none}
+  html,body{margin:0;padding:0;width:100%;height:100%;background:#050714;color:#f8fafc;font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;touch-action:none}
+  .wrap{width:100%;max-width:390px;padding:16px}
+  .top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+  h1{margin:0;font-size:28px;font-weight:900;background:linear-gradient(90deg,#22d3ee,#facc15);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+  .pills{display:flex;gap:8px}
+  .pill{background:#0e1730;border:1px solid rgba(34,211,238,.35);border-radius:12px;padding:6px 12px;text-align:center}
+  .pill small{display:block;font-size:9px;color:#94a3b8;font-weight:800}
+  .pill b{font-size:15px;color:#22d3ee}
+  .board{position:relative;width:100%;aspect-ratio:1;background:#0c1428;border-radius:18px;padding:10px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;border:1.5px solid rgba(56,189,248,.28);box-shadow:0 20px 50px rgba(0,0,0,.55)}
+  .cell{border-radius:12px;background:rgba(255,255,255,.05);display:grid;place-items:center;font-weight:900;font-size:26px;transition:transform .09s}
+  .bar{display:flex;justify-content:space-between;align-items:center;margin-top:14px;gap:10px}
+  .hint{font-size:12px;color:#94a3b8}
+  .btn{padding:10px 16px;border:none;border-radius:12px;font-weight:900;font-size:13px;cursor:pointer;background:linear-gradient(90deg,#22d3ee,#3b82f6);color:#050714}
+  .over{position:absolute;inset:0;background:rgba(5,7,20,.82);border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;backdrop-filter:blur(4px)}
+  .over.hidden{display:none}
+  .over h2{margin:0;font-size:26px;color:#facc15}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <h1>2048 NEON</h1>
+    <div class="pills">
+      <div class="pill"><small>SKOR</small><b id="score">0</b></div>
+      <div class="pill"><small>BEST</small><b id="best">0</b></div>
+    </div>
+  </div>
+  <div class="board" id="board">
+    <div class="over hidden" id="over">
+      <h2 id="overTitle">GAME OVER</h2>
+      <div id="overSub" style="color:#cbd5e1;font-size:13px"></div>
+      <button class="btn" id="retryBtn" type="button">MAIN LAGI</button>
+    </div>
+  </div>
+  <div class="bar">
+    <span class="hint">Geser (Swipe) atau Panah untuk gabung angka</span>
+    <button class="btn" id="newBtn" type="button">Ulang</button>
+  </div>
+</div>
+<script>
+(() => {
+  const boardEl = document.getElementById('board');
+  const scoreEl = document.getElementById('score');
+  const bestEl = document.getElementById('best');
+  const overEl = document.getElementById('over');
+  const overSub = document.getElementById('overSub');
+  const colors = {
+    0:['rgba(255,255,255,.05)','#fff'],2:['#1e293b','#e2e8f0'],4:['#1e3a5f','#38bdf8'],
+    8:['#0e7490','#ecfeff'],16:['#2563eb','#fff'],32:['#7c3aed','#fff'],64:['#c026d3','#fff'],
+    128:['#ea580c','#fff'],256:['#d97706','#fff'],512:['#eab308','#050714'],1024:['#10b981','#050714'],2048:['#22d3ee','#050714']
+  };
+  let grid = [], score = 0, best = 0;
+  try { best = parseInt(localStorage.getItem('nufat_2048_best') || '0', 10) || 0; } catch (_) {}
+  bestEl.textContent = best;
+
+  const cells = [];
+  for (let i = 0; i < 16; i++) {
+    const d = document.createElement('div');
+    d.className = 'cell';
+    boardEl.insertBefore(d, overEl);
+    cells.push(d);
+  }
+
+  function addTile() {
+    const empty = [];
+    for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) if (!grid[r][c]) empty.push([r, c]);
+    if (!empty.length) return;
+    const [r, c] = empty[Math.floor(Math.random() * empty.length)];
+    grid[r][c] = Math.random() < 0.9 ? 2 : 4;
+  }
+
+  function render() {
+    for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) {
+      const v = grid[r][c];
+      const el = cells[r * 4 + c];
+      const [bg, fg] = colors[v] || ['#f43f5e', '#fff'];
+      el.style.background = bg;
+      el.style.color = fg;
+      el.style.fontSize = v >= 1024 ? '20px' : (v >= 128 ? '23px' : '26px');
+      el.textContent = v ? v : '';
+    }
+    scoreEl.textContent = score;
+    if (score > best) {
+      best = score; bestEl.textContent = best;
+      try { localStorage.setItem('nufat_2048_best', String(best)); } catch (_) {}
+      try { window.NufatGamesBridge?.postMessage(JSON.stringify({ event: 'score', gameId: '2048-neon', score: best })); } catch (_) {}
+    }
+  }
+
+  function slideLine(line) {
+    const arr = line.filter(v => v);
+    for (let i = 0; i < arr.length - 1; i++) {
+      if (arr[i] === arr[i + 1]) {
+        arr[i] *= 2; score += arr[i]; arr.splice(i + 1, 1);
+      }
+    }
+    while (arr.length < 4) arr.push(0);
+    return arr;
+  }
+
+  function canMove() {
+    for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) {
+      if (!grid[r][c]) return true;
+      if (c < 3 && grid[r][c] === grid[r][c + 1]) return true;
+      if (r < 3 && grid[r][c] === grid[r + 1][c]) return true;
+    }
+    return false;
+  }
+
+  function move(dir) {
+    const prev = JSON.stringify(grid);
+    if (dir === 'L') {
+      for (let r = 0; r < 4; r++) grid[r] = slideLine(grid[r]);
+    } else if (dir === 'R') {
+      for (let r = 0; r < 4; r++) grid[r] = slideLine([...grid[r]].reverse()).reverse();
+    } else if (dir === 'U') {
+      for (let c = 0; c < 4; c++) {
+        const col = slideLine([grid[0][c], grid[1][c], grid[2][c], grid[3][c]]);
+        for (let r = 0; r < 4; r++) grid[r][c] = col[r];
+      }
+    } else if (dir === 'D') {
+      for (let c = 0; c < 4; c++) {
+        const col = slideLine([grid[3][c], grid[2][c], grid[1][c], grid[0][c]]).reverse();
+        for (let r = 0; r < 4; r++) grid[r][c] = col[r];
+      }
+    }
+    if (JSON.stringify(grid) !== prev) {
+      addTile();
+      render();
+      if (!canMove()) {
+        overSub.textContent = `Skor akhir: ${score}`;
+        overEl.classList.remove('hidden');
+      }
+    }
+  }
+
+  function start() {
+    grid = Array.from({ length: 4 }, () => [0, 0, 0, 0]);
+    score = 0; overEl.classList.add('hidden');
+    addTile(); addTile(); render();
+  }
+
+  let sx = 0, sy = 0;
+  boardEl.addEventListener('pointerdown', e => { sx = e.clientX; sy = e.clientY; });
+  boardEl.addEventListener('pointerup', e => {
+    const dx = e.clientX - sx, dy = e.clientY - sy;
+    if (Math.max(Math.abs(dx), Math.abs(dy)) < 24) return;
+    if (Math.abs(dx) > Math.abs(dy)) move(dx > 0 ? 'R' : 'L');
+    else move(dy > 0 ? 'D' : 'U');
+  });
+  window.addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft') move('L');
+    else if (e.key === 'ArrowRight') move('R');
+    else if (e.key === 'ArrowUp') move('U');
+    else if (e.key === 'ArrowDown') move('D');
+  });
+  document.getElementById('newBtn').addEventListener('click', start);
+  document.getElementById('retryBtn').addEventListener('click', start);
+  start();
+})();
+</script>
+</body>
+</html>
