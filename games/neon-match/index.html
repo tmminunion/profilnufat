@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>NEON MATCH — Nufat Games</title>
+<style>
+  :root {
+    --bg: #050714;
+    --bg2: #0d0d1a;
+    --panel: #0e1328;
+    --border: rgba(148, 163, 184, 0.2);
+    --c1: #ff2d78;
+    --c2: #00f5ff;
+    --c3: #ffe600;
+    --c4: #7b2fff;
+    --c5: #00ff88;
+    --c6: #ff7b00;
+    --text: #e0e0ff;
+    --dim: #7c84a8;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
+
+  html, body {
+    width: 100%;
+    min-height: 100dvh;
+    background: var(--bg);
+    color: var(--text);
+    font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0, 245, 255, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 245, 255, 0.03) 1px, transparent 1px);
+    background-size: 36px 36px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(ellipse at 20% 45%, rgba(123, 47, 255, 0.10) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 55%, rgba(0, 245, 255, 0.08) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .wrapper {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 430px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 11px;
+    padding: 10px 12px 14px;
+  }
+
+  /* STATS BAR */
+  .stats {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+
+  .stat-box {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 7px 10px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .stat-box::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--c4), var(--c2));
+  }
+
+  .stat-label {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    color: var(--dim);
+    text-transform: uppercase;
+  }
+
+  .stat-value {
+    font-size: 20px;
+    font-weight: 900;
+    color: var(--c2);
+    text-shadow: 0 0 12px rgba(0, 245, 255, 0.5);
+    font-variant-numeric: tabular-nums;
+    margin-top: 2px;
+  }
+
+  .stat-value.pop { animation: popAnim 0.35s ease; }
+
+  @keyframes popAnim {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.25); color: var(--c1); }
+    100% { transform: scale(1); }
+  }
+
+  .moves-value { color: var(--c3); text-shadow: 0 0 12px rgba(255, 230, 0, 0.45); }
+  .level-value { color: var(--c5); text-shadow: 0 0 12px rgba(0, 255, 136, 0.45); }
+
+  /* PROGRESS BAR */
+  .progress-wrap { width: 100%; }
+
+  .progress-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    color: var(--dim);
+    margin-bottom: 5px;
+    text-transform: uppercase;
+  }
+
+  .progress-bar {
+    height: 7px;
+    background: rgba(255, 255, 255, 0.07);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--c4), var(--c2), var(--c5));
+    box-shadow: 0 0 10px rgba(0, 245, 255, 0.55);
+    transition: width 0.4s ease;
+  }
+
+  /* BOARD */
+  .board-container {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1;
+    background: var(--panel);
+    border: 1.5px solid var(--border);
+    border-radius: 16px;
+    padding: 8px;
+    box-shadow:
+      0 0 36px rgba(0, 245, 255, 0.09),
+      0 0 70px rgba(123, 47, 255, 0.08),
+      inset 0 0 24px rgba(0, 0, 0, 0.55);
+    touch-action: none;
+  }
+
+  #gameBoard {
+    width: 100%;
+    height: 100%;
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    grid-template-rows: repeat(8, 1fr);
+    gap: 4px;
+    cursor: pointer;
+  }
+
+  /* GEMS */
+  .gem {
+    width: 100%;
+    height: 100%;
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: clamp(16px, 5vw, 23px);
+    position: relative;
+    transition: transform 0.14s ease, box-shadow 0.14s ease;
+    cursor: pointer;
+    border: 1px solid transparent;
+    animation: gemIn 0.26s ease backwards;
+  }
+
+  @keyframes gemIn {
+    from { transform: scale(0.4) rotate(-14deg); opacity: 0; }
+    to { transform: scale(1) rotate(0deg); opacity: 1; }
+  }
+
+  .gem.selected {
+    transform: scale(1.1);
+    border-color: #fff;
+    box-shadow: 0 0 0 2px #fff, 0 0 18px #fff;
+    z-index: 10;
+    animation: selectedPulse 0.55s ease infinite alternate;
+  }
+
+  @keyframes selectedPulse {
+    from { box-shadow: 0 0 0 2px #fff, 0 0 12px rgba(255, 255, 255, 0.65); }
+    to { box-shadow: 0 0 0 3px #fff, 0 0 24px rgba(255, 255, 255, 1); }
+  }
+
+  .gem.matched { animation: matchExplode 0.34s ease forwards; }
+
+  @keyframes matchExplode {
+    0% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.38); opacity: 0.85; }
+    100% { transform: scale(0); opacity: 0; }
+  }
+
+  .gem.shake { animation: shakeAnim 0.25s ease; }
+
+  @keyframes shakeAnim {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-4px); }
+    75% { transform: translateX(4px); }
+  }
+
+  .gem-0 { background: linear-gradient(135deg, #4b0028, #ff2d78); border-color: rgba(255, 45, 120, 0.45); box-shadow: 0 0 10px rgba(255, 45, 120, 0.28); }
+  .gem-1 { background: linear-gradient(135deg, #003e4d, #00f5ff); border-color: rgba(0, 245, 255, 0.45); box-shadow: 0 0 10px rgba(0, 245, 255, 0.28); }
+  .gem-2 { background: linear-gradient(135deg, #4a3c00, #ffe600); border-color: rgba(255, 230, 0, 0.45); box-shadow: 0 0 10px rgba(255, 230, 0, 0.28); }
+  .gem-3 { background: linear-gradient(135deg, #250f4d, #7b2fff); border-color: rgba(123, 47, 255, 0.45); box-shadow: 0 0 10px rgba(123, 47, 255, 0.28); }
+  .gem-4 { background: linear-gradient(135deg, #004424, #00ff88); border-color: rgba(0, 255, 136, 0.45); box-shadow: 0 0 10px rgba(0, 255, 136, 0.28); }
+  .gem-5 { background: linear-gradient(135deg, #4d2600, #ff7b00); border-color: rgba(255, 123, 0, 0.45); box-shadow: 0 0 10px rgba(255, 123, 0, 0.28); }
+
+  /* COMBO */
+  .combo-display {
+    position: fixed;
+    top: 46%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 40px;
+    font-weight: 900;
+    letter-spacing: 0.08em;
+    pointer-events: none;
+    z-index: 100;
+    opacity: 0;
+    text-shadow: 0 0 26px currentColor;
+  }
+
+  .combo-display.show { animation: comboAnim 0.78s ease forwards; }
+
+  @keyframes comboAnim {
+    0% { opacity: 0; transform: translate(-50%, -50%) scale(0.5); }
+    30% { opacity: 1; transform: translate(-50%, -50%) scale(1.18); }
+    65% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+    100% { opacity: 0; transform: translate(-50%, -68%) scale(0.85); }
+  }
+
+  /* FLOATING SCORE */
+  .float-score {
+    position: absolute;
+    font-weight: 900;
+    font-size: 16px;
+    color: var(--c3);
+    text-shadow: 0 0 12px rgba(255, 230, 0, 0.8);
+    pointer-events: none;
+    z-index: 50;
+    animation: floatUp 0.75s ease forwards;
+  }
+
+  @keyframes floatUp {
+    0% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+    100% { opacity: 0; transform: translate(-50%, -52px) scale(1.25); }
+  }
+
+  /* BUTTONS */
+  .btn-row {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .btn {
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 0.14em;
+    padding: 11px 16px;
+    border-radius: 12px;
+    cursor: pointer;
+    text-transform: uppercase;
+    border: 1.5px solid;
+    background: rgba(255, 255, 255, 0.03);
+    transition: all 0.18s;
+  }
+  .btn:active { transform: scale(0.96); }
+
+  .btn-primary {
+    border-color: var(--c2);
+    color: var(--c2);
+    box-shadow: 0 0 14px rgba(0, 245, 255, 0.18);
+  }
+
+  .btn-secondary {
+    border-color: var(--c4);
+    color: #c4b5fd;
+    box-shadow: 0 0 14px rgba(123, 47, 255, 0.18);
+  }
+
+  .btn-solid {
+    border: none;
+    background: linear-gradient(90deg, var(--c1), var(--c4), var(--c2));
+    color: #fff;
+    padding: 13px 28px;
+    border-radius: 14px;
+    font-size: 14px;
+    font-weight: 900;
+    letter-spacing: 0.12em;
+    cursor: pointer;
+    box-shadow: 0 8px 26px rgba(0, 245, 255, 0.28);
+  }
+
+  .hint-text {
+    font-size: 11px;
+    color: var(--dim);
+    text-align: center;
+    line-height: 1.45;
+  }
+
+  /* OVERLAY */
+  .overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(5, 7, 20, 0.90);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 200;
+    gap: 16px;
+    padding: 24px;
+    backdrop-filter: blur(8px);
+  }
+
+  .overlay.hidden { display: none; }
+
+  .overlay-title {
+    font-size: clamp(32px, 9vw, 48px);
+    font-weight: 900;
+    letter-spacing: 0.14em;
+    text-align: center;
+    line-height: 1.08;
+  }
+
+  .overlay-sub {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.22em;
+    color: var(--dim);
+    text-align: center;
+  }
+
+  .overlay-score {
+    font-size: 42px;
+    font-weight: 900;
+    color: var(--c3);
+    text-shadow: 0 0 22px rgba(255, 230, 0, 0.6);
+  }
+
+  #particles {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 30;
+  }
+</style>
+</head>
+<body>
+
+<canvas id="particles"></canvas>
+
+<!-- OVERLAY START -->
+<div class="overlay" id="startOverlay">
+  <div class="overlay-title" style="background: linear-gradient(90deg,#ff2d78,#00f5ff,#7b2fff); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;">
+    NEON<br>MATCH
+  </div>
+  <div class="overlay-sub">DARK PUZZLE · MATCH-3</div>
+  <div class="hint-text" style="max-width:300px;">Geser atau ketuk 2 gem berdekatan untuk menyusun 3+ gem sewarna. Capai target skor sebelum langkah habis!</div>
+  <button type="button" class="btn-solid" onclick="startGame()">▶ MULAI MAIN</button>
+</div>
+
+<!-- OVERLAY GAME OVER -->
+<div class="overlay hidden" id="gameoverOverlay">
+  <div class="overlay-title" style="color: var(--c1); text-shadow: 0 0 28px rgba(255,45,120,0.65);">GAME<br>OVER</div>
+  <div class="overlay-sub">SKOR AKHIR</div>
+  <div class="overlay-score" id="finalScore">0</div>
+  <button type="button" class="btn-solid" onclick="restartGame()">↺ MAIN LAGI</button>
+</div>
+
+<!-- OVERLAY LEVEL UP -->
+<div class="overlay hidden" id="levelOverlay">
+  <div class="overlay-title" style="color: var(--c5); text-shadow: 0 0 28px rgba(0,255,136,0.65);">LEVEL<br>UP!</div>
+  <div class="overlay-sub" id="levelUpSub">LEVEL 2</div>
+  <button type="button" class="btn-solid" onclick="nextLevel()">▶ LANJUT LEVEL</button>
+</div>
+
+<!-- COMBO DISPLAY -->
+<div class="combo-display" id="comboDisplay"></div>
+
+<div class="wrapper">
+  <div class="stats">
+    <div class="stat-box">
+      <div class="stat-label">Score</div>
+      <div class="stat-value" id="scoreVal">0</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-label">Moves</div>
+      <div class="stat-value moves-value" id="movesVal">30</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-label">Level</div>
+      <div class="stat-value level-value" id="levelVal">1</div>
+    </div>
+  </div>
+
+  <div class="progress-wrap">
+    <div class="progress-label">
+      <span>TARGET LEVEL</span>
+      <span id="progressLabel">0 / 500</span>
+    </div>
+    <div class="progress-bar">
+      <div class="progress-fill" id="progressFill" style="width:0%"></div>
+    </div>
+  </div>
+
+  <div class="board-container" id="boardContainer">
+    <div id="gameBoard"></div>
+  </div>
+
+  <div class="btn-row">
+    <button type="button" class="btn btn-secondary" onclick="shuffleBoard()">⟳ SHUFFLE</button>
+    <button type="button" class="btn btn-primary" onclick="restartGame()">↺ RESTART</button>
+  </div>
+
+  <div class="hint-text">Ketuk atau geser gem ke tetangga untuk menukar • Combo berantai = skor berlipat!</div>
+</div>
+
+<script>
+const COLS = 8, ROWS = 8;
+const GEMS = ['💎', '🔮', '⚡', '🌀', '🍀', '🔥'];
+const gemColors = ['#ff2d78', '#00f5ff', '#ffe600', '#7b2fff', '#00ff88', '#ff7b00'];
+
+let board = [];
+let selected = null;
+let score = 0;
+let moves = 30;
+let level = 1;
+let target = 500;
+let isAnimating = false;
+let combo = 0;
+let touchStart = null;
+
+// Particles
+const canvas = document.getElementById('particles');
+const ctx = canvas.getContext('2d');
+function resizeCanvas() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+resizeCanvas();
+window.addEventListener('resize', resizeCanvas);
+
+const particles = [];
+function spawnParticles(x, y, color, count = 8) {
+  for (let i = 0; i < count; i++) {
+    const angle = (Math.PI * 2 * i) / count + Math.random() * 0.5;
+    const speed = 1.6 + Math.random() * 3.2;
+    particles.push({
+      x, y,
+      vx: Math.cos(angle) * speed,
+      vy: Math.sin(angle) * speed - 1.8,
+      life: 1,
+      decay: 0.028 + Math.random() * 0.02,
+      color,
+      size: 2.8 + Math.random() * 3.8
+    });
+  }
+}
+
+function animateParticles() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  for (let i = particles.length - 1; i >= 0; i--) {
+    const p = particles[i];
+    p.x += p.vx;
+    p.y += p.vy;
+    p.vy += 0.1;
+    p.life -= p.decay;
+    if (p.life <= 0) { particles.splice(i, 1); continue; }
+    ctx.save();
+    ctx.globalAlpha = p.life;
+    ctx.fillStyle = p.color;
+    ctx.shadowBlur = 10;
+    ctx.shadowColor = p.color;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.size * p.life, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+  requestAnimationFrame(animateParticles);
+}
+animateParticles();
+
+function postBridgeScore(val) {
+  try {
+    window.NufatGamesBridge?.postMessage(JSON.stringify({
+      event: 'score',
+      gameId: 'neon-match',
+      score: val
+    }));
+  } catch (_) {}
+}
+
+function randomGem(r, c) {
+  let gem;
+  do {
+    gem = Math.floor(Math.random() * 6);
+  } while (
+    (c >= 2 && board[r][c - 1] === gem && board[r][c - 2] === gem) ||
+    (r >= 2 && board[r - 1][c] === gem && board[r - 2][c] === gem)
+  );
+  return gem;
+}
+
+function createBoard() {
+  board = [];
+  for (let r = 0; r < ROWS; r++) {
+    board[r] = [];
+    for (let c = 0; c < COLS; c++) {
+      board[r][c] = randomGem(r, c);
+    }
+  }
+}
+
+function renderBoard(animate = false) {
+  const gb = document.getElementById('gameBoard');
+  gb.innerHTML = '';
+  for (let r = 0; r < ROWS; r++) {
+    for (let c = 0; c < COLS; c++) {
+      const gem = document.createElement('div');
+      gem.className = `gem gem-${board[r][c]}`;
+      gem.dataset.row = r;
+      gem.dataset.col = c;
+      gem.textContent = GEMS[board[r][c]];
+      if (animate) gem.style.animationDelay = `${(r * COLS + c) * 0.006}s`;
+      else gem.style.animation = 'none';
+
+      gem.addEventListener('click', () => handleClick(r, c));
+      gem.addEventListener('pointerdown', e => {
+        if (isAnimating || moves <= 0) return;
+        touchStart = { r, c, x: e.clientX, y: e.clientY };
+      });
+      gem.addEventListener('pointerup', e => {
+        if (!touchStart || isAnimating || moves <= 0) return;
+        const dx = e.clientX - touchStart.x;
+        const dy = e.clientY - touchStart.y;
+        const start = touchStart;
+        touchStart = null;
+        if (Math.max(Math.abs(dx), Math.abs(dy)) < 18) return;
+        let nr = start.r, nc = start.c;
+        if (Math.abs(dx) > Math.abs(dy)) nc += dx > 0 ? 1 : -1;
+        else nr += dy > 0 ? 1 : -1;
+        if (nr >= 0 && nr < ROWS && nc >= 0 && nc < COLS) {
+          if (selected) {
+            getGemEl(selected.r, selected.c)?.classList.remove('selected');
+            selected = null;
+          }
+          swapGems(start.r, start.c, nr, nc);
+        }
+      });
+
+      gb.appendChild(gem);
+    }
+  }
+}
+
+function getGemEl(r, c) {
+  return document.querySelector(`[data-row="${r}"][data-col="${c}"]`);
+}
+
+function handleClick(r, c) {
+  if (isAnimating || moves <= 0) return;
+
+  if (selected === null) {
+    selected = { r, c };
+    getGemEl(r, c)?.classList.add('selected');
+  } else if (selected.r === r && selected.c === c) {
+    getGemEl(r, c)?.classList.remove('selected');
+    selected = null;
+  } else {
+    const dr = Math.abs(selected.r - r);
+    const dc = Math.abs(selected.c - c);
+    if ((dr === 1 && dc === 0) || (dr === 0 && dc === 1)) {
+      getGemEl(selected.r, selected.c)?.classList.remove('selected');
+      swapGems(selected.r, selected.c, r, c);
+      selected = null;
+    } else {
+      getGemEl(selected.r, selected.c)?.classList.remove('selected');
+      selected = { r, c };
+      getGemEl(r, c)?.classList.add('selected');
+    }
+  }
+}
+
+function swapGems(r1, c1, r2, c2) {
+  [board[r1][c1], board[r2][c2]] = [board[r2][c2], board[r1][c1]];
+
+  const matches = findMatches();
+  if (matches.length === 0) {
+    [board[r1][c1], board[r2][c2]] = [board[r2][c2], board[r1][c1]];
+    const g1 = getGemEl(r1, c1);
+    const g2 = getGemEl(r2, c2);
+    [g1, g2].forEach(g => {
+      if (!g) return;
+      g.classList.remove('shake');
+      void g.offsetWidth;
+      g.classList.add('shake');
+    });
+    return;
+  }
+
+  moves--;
+  updateMovesUI();
+  combo = 0;
+  isAnimating = true;
+  renderBoard(false);
+  setTimeout(processMatches, 90);
+}
+
+function findMatches() {
+  const matched = new Set();
+
+  for (let r = 0; r < ROWS; r++) {
+    for (let c = 0; c < COLS - 2; c++) {
+      const g = board[r][c];
+      if (g !== -1 && g === board[r][c + 1] && g === board[r][c + 2]) {
+        let len = 3;
+        while (c + len < COLS && board[r][c + len] === g) len++;
+        for (let i = 0; i < len; i++) matched.add(`${r},${c + i}`);
+      }
+    }
+  }
+
+  for (let c = 0; c < COLS; c++) {
+    for (let r = 0; r < ROWS - 2; r++) {
+      const g = board[r][c];
+      if (g !== -1 && g === board[r + 1][c] && g === board[r + 2][c]) {
+        let len = 3;
+        while (r + len < ROWS && board[r + len][c] === g) len++;
+        for (let i = 0; i < len; i++) matched.add(`${r + i},${c}`);
+      }
+    }
+  }
+
+  return [...matched].map(s => s.split(',').map(Number));
+}
+
+function processMatches() {
+  const matches = findMatches();
+  if (matches.length === 0) {
+    isAnimating = false;
+    if (score >= target) showLevelUp();
+    else if (moves <= 0) showGameOver();
+    return;
+  }
+
+  combo++;
+  const pts = matches.length * 50 * combo;
+  if (combo >= 2) showCombo(combo);
+
+  matches.forEach(([r, c]) => {
+    const gemEl = getGemEl(r, c);
+    if (gemEl) {
+      const rect = gemEl.getBoundingClientRect();
+      spawnParticles(rect.left + rect.width / 2, rect.top + rect.height / 2, gemColors[board[r][c]], 9);
+      gemEl.classList.add('matched');
+    }
+    board[r][c] = -1;
+  });
+
+  addScore(pts, matches);
+
+  setTimeout(() => {
+    dropGems();
+    fillBoard();
+    renderBoard(false);
+    setTimeout(processMatches, 220);
+  }, 340);
+}
+
+function dropGems() {
+  for (let c = 0; c < COLS; c++) {
+    let empty = ROWS - 1;
+    for (let r = ROWS - 1; r >= 0; r--) {
+      if (board[r][c] !== -1) {
+        board[empty][c] = board[r][c];
+        if (empty !== r) board[r][c] = -1;
+        empty--;
+      }
+    }
+    for (let r = empty; r >= 0; r--) board[r][c] = -1;
+  }
+}
+
+function fillBoard() {
+  for (let r = 0; r < ROWS; r++) {
+    for (let c = 0; c < COLS; c++) {
+      if (board[r][c] === -1) board[r][c] = Math.floor(Math.random() * 6);
+    }
+  }
+}
+
+function addScore(pts, matches) {
+  score += pts;
+  const sv = document.getElementById('scoreVal');
+  sv.textContent = score.toLocaleString('id-ID');
+  sv.classList.remove('pop');
+  void sv.offsetWidth;
+  sv.classList.add('pop');
+  updateProgressUI();
+  postBridgeScore(score);
+
+  if (matches.length > 0) {
+    const [r, c] = matches[Math.floor(matches.length / 2)];
+    const gemEl = getGemEl(r, c);
+    const container = document.getElementById('boardContainer');
+    if (gemEl && container) {
+      const rect = gemEl.getBoundingClientRect();
+      const bRect = container.getBoundingClientRect();
+      const fs = document.createElement('div');
+      fs.className = 'float-score';
+      fs.style.left = `${rect.left - bRect.left + rect.width / 2}px`;
+      fs.style.top = `${rect.top - bRect.top + rect.height / 2}px`;
+      fs.textContent = `+${pts}`;
+      container.appendChild(fs);
+      setTimeout(() => fs.remove(), 780);
+    }
+  }
+}
+
+function updateMovesUI() {
+  document.getElementById('movesVal').textContent = moves;
+}
+
+function updateProgressUI() {
+  const pct = Math.min(100, Math.round((score / target) * 100));
+  document.getElementById('progressFill').style.width = `${pct}%`;
+  document.getElementById('progressLabel').textContent = `${score.toLocaleString('id-ID')} / ${target.toLocaleString('id-ID')}`;
+}
+
+function showCombo(n) {
+  const cd = document.getElementById('comboDisplay');
+  cd.textContent = `${n}× COMBO!`;
+  cd.style.color = n >= 4 ? '#ff2d78' : n === 3 ? '#ffe600' : '#00f5ff';
+  cd.classList.remove('show');
+  void cd.offsetWidth;
+  cd.classList.add('show');
+}
+
+function showLevelUp() {
+  postBridgeScore(score);
+  document.getElementById('levelUpSub').textContent = `SIAP MENUJU LEVEL ${level + 1} · TARGET ${(target + 650).toLocaleString('id-ID')}`;
+  document.getElementById('levelOverlay').classList.remove('hidden');
+}
+
+function nextLevel() {
+  document.getElementById('levelOverlay').classList.add('hidden');
+  level++;
+  target += 650;
+  moves = Math.max(18, 30 - Math.min(10, level - 1));
+  document.getElementById('levelVal').textContent = level;
+  updateMovesUI();
+  updateProgressUI();
+  selected = null;
+  createBoard();
+  renderBoard(true);
+}
+
+function showGameOver() {
+  postBridgeScore(score);
+  document.getElementById('finalScore').textContent = score.toLocaleString('id-ID');
+  document.getElementById('gameoverOverlay').classList.remove('hidden');
+}
+
+function shuffleBoard() {
+  if (isAnimating) return;
+  selected = null;
+  createBoard();
+  renderBoard(true);
+}
+
+function startGame() {
+  document.getElementById('startOverlay').classList.add('hidden');
+  restartGame();
+}
+
+function restartGame() {
+  document.getElementById('gameoverOverlay').classList.add('hidden');
+  document.getElementById('levelOverlay').classList.add('hidden');
+  score = 0;
+  moves = 30;
+  level = 1;
+  target = 500;
+  selected = null;
+  isAnimating = false;
+  combo = 0;
+  document.getElementById('scoreVal').textContent = '0';
+  document.getElementById('levelVal').textContent = '1';
+  updateMovesUI();
+  updateProgressUI();
+  createBoard();
+  renderBoard(true);
+}
+
+createBoard();
+renderBoard(true);
+</script>
+</body>
+</html>

@@ -1,7 +1,23 @@
 {
-  "version": 8,
+  "version": 9,
   "updated_at": "2026-11-28",
   "games": [
+    {
+      "id": "neon-match",
+      "title": "NEON MATCH",
+      "genre": "Puzzle Match-3",
+      "description": "Tukar atau geser 2 gem neon untuk menyusun 3+ kombinasi berantai, kejar combo berlipat, dan taklukkan tiap level!",
+      "url": "https://nufat.id/games/neon-match/",
+      "accent": "#FF2D78",
+      "tags": [
+        "WebView",
+        "Puzzle",
+        "Match-3",
+        "Combo"
+      ],
+      "active": true,
+      "emoji": "💎"
+    },
     {
       "id": "sos-ai",
       "title": "SOS AI",
