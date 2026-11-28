@@ -3,74 +3,86 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>NEON MATCH — Nufat Games</title>
+<title>NEON MATCH — Modern Puzzle</title>
 <style>
+  @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap');
+
   :root {
-    --bg: #050714;
-    --bg2: #0d0d1a;
-    --panel: #0e1328;
-    --border: rgba(148, 163, 184, 0.2);
-    --c1: #ff2d78;
-    --c2: #00f5ff;
-    --c3: #ffe600;
-    --c4: #7b2fff;
-    --c5: #00ff88;
-    --c6: #ff7b00;
-    --text: #e0e0ff;
-    --dim: #7c84a8;
+    --bg: #070814;
+    --panel: rgba(16, 18, 38, 0.88);
+    --border: rgba(120, 145, 255, 0.18);
+    --cyan: #00f5ff;
+    --pink: #ff2d78;
+    --gold: #ffd43b;
+    --green: #00ff9d;
+    --purple: #9d4edd;
+    --text: #eef2ff;
+    --muted: #7c85b3;
   }
 
-  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
-  html, body {
-    width: 100%;
-    min-height: 100dvh;
-    background: var(--bg);
+  body {
+    background: radial-gradient(circle at 20% 15%, rgba(157, 78, 221, 0.22), transparent 45%),
+                radial-gradient(circle at 85% 80%, rgba(0, 245, 255, 0.16), transparent 48%),
+                var(--bg);
     color: var(--text);
-    font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    min-height: 100dvh;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     overflow: hidden;
-    position: relative;
+    user-select: none;
   }
 
-  body::before {
-    content: '';
+  #particles {
     position: fixed;
     inset: 0;
-    background-image:
-      linear-gradient(rgba(0, 245, 255, 0.03) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(0, 245, 255, 0.03) 1px, transparent 1px);
-    background-size: 36px 36px;
     pointer-events: none;
-    z-index: 0;
+    z-index: 20;
   }
 
-  body::after {
-    content: '';
-    position: fixed;
-    inset: 0;
-    background: radial-gradient(ellipse at 20% 45%, rgba(123, 47, 255, 0.10) 0%, transparent 60%),
-                radial-gradient(ellipse at 80% 55%, rgba(0, 245, 255, 0.08) 0%, transparent 60%);
-    pointer-events: none;
-    z-index: 0;
-  }
-
-  .wrapper {
+  .app {
     position: relative;
-    z-index: 1;
-    width: 100%;
-    max-width: 430px;
+    z-index: 2;
+    width: min(100vw, 440px);
+    padding: 12px 14px 16px;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 11px;
-    padding: 10px 12px 14px;
+    gap: 12px;
   }
 
-  /* STATS BAR */
+  .topbar {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .brand {
+    font-family: 'Orbitron', monospace;
+    font-weight: 900;
+    font-size: 20px;
+    letter-spacing: 2px;
+    background: linear-gradient(90deg, var(--pink), var(--cyan));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .icon-btn {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-radius: 10px;
+    padding: 7px 11px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
   .stats {
     width: 100%;
     display: grid;
@@ -78,207 +90,134 @@
     gap: 8px;
   }
 
-  .stat-box {
+  .stat {
     background: var(--panel);
     border: 1px solid var(--border);
-    border-radius: 11px;
-    padding: 7px 10px;
+    border-radius: 12px;
+    padding: 8px 10px;
     text-align: center;
-    position: relative;
-    overflow: hidden;
+    backdrop-filter: blur(8px);
   }
 
-  .stat-box::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0; right: 0;
-    height: 2px;
-    background: linear-gradient(90deg, var(--c4), var(--c2));
-  }
-
-  .stat-label {
+  .stat-lbl {
     font-size: 10px;
-    font-weight: 800;
-    letter-spacing: 0.14em;
-    color: var(--dim);
+    letter-spacing: 1.5px;
+    color: var(--muted);
     text-transform: uppercase;
+    font-weight: 700;
   }
 
-  .stat-value {
-    font-size: 20px;
-    font-weight: 900;
-    color: var(--c2);
-    text-shadow: 0 0 12px rgba(0, 245, 255, 0.5);
-    font-variant-numeric: tabular-nums;
+  .stat-val {
+    font-family: 'Orbitron', monospace;
+    font-size: 19px;
+    font-weight: 800;
     margin-top: 2px;
+    color: var(--cyan);
   }
 
-  .stat-value.pop { animation: popAnim 0.35s ease; }
+  .stat-val.moves { color: var(--gold); }
+  .stat-val.level { color: var(--green); }
 
-  @keyframes popAnim {
-    0% { transform: scale(1); }
-    50% { transform: scale(1.25); color: var(--c1); }
-    100% { transform: scale(1); }
+  .progress-wrap {
+    width: 100%;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 8px 12px;
   }
 
-  .moves-value { color: var(--c3); text-shadow: 0 0 12px rgba(255, 230, 0, 0.45); }
-  .level-value { color: var(--c5); text-shadow: 0 0 12px rgba(0, 255, 136, 0.45); }
-
-  /* PROGRESS BAR */
-  .progress-wrap { width: 100%; }
-
-  .progress-label {
+  .progress-head {
     display: flex;
     justify-content: space-between;
-    font-size: 10.5px;
-    font-weight: 800;
-    letter-spacing: 0.1em;
-    color: var(--dim);
-    margin-bottom: 5px;
-    text-transform: uppercase;
+    font-size: 11px;
+    color: var(--muted);
+    font-weight: 700;
+    margin-bottom: 6px;
   }
 
-  .progress-bar {
+  .progress-track {
     height: 7px;
-    background: rgba(255, 255, 255, 0.07);
-    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 99px;
     overflow: hidden;
   }
 
   .progress-fill {
     height: 100%;
-    border-radius: 999px;
-    background: linear-gradient(90deg, var(--c4), var(--c2), var(--c5));
-    box-shadow: 0 0 10px rgba(0, 245, 255, 0.55);
-    transition: width 0.4s ease;
+    width: 0%;
+    border-radius: 99px;
+    background: linear-gradient(90deg, var(--purple), var(--cyan));
+    transition: width 0.35s ease;
   }
 
-  /* BOARD */
-  .board-container {
+  .board-shell {
     position: relative;
     width: 100%;
-    aspect-ratio: 1;
-    background: var(--panel);
+    aspect-ratio: 1 / 1;
+    background: rgba(11, 13, 28, 0.94);
     border: 1.5px solid var(--border);
-    border-radius: 16px;
+    border-radius: 18px;
     padding: 8px;
-    box-shadow:
-      0 0 36px rgba(0, 245, 255, 0.09),
-      0 0 70px rgba(123, 47, 255, 0.08),
-      inset 0 0 24px rgba(0, 0, 0, 0.55);
-    touch-action: none;
+    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55), inset 0 0 24px rgba(0, 245, 255, 0.06);
   }
 
-  #gameBoard {
+  #board {
     width: 100%;
     height: 100%;
     display: grid;
     grid-template-columns: repeat(8, 1fr);
     grid-template-rows: repeat(8, 1fr);
-    gap: 4px;
-    cursor: pointer;
+    gap: 5px;
+    touch-action: none;
   }
 
-  /* GEMS */
-  .gem {
-    width: 100%;
-    height: 100%;
-    border-radius: 9px;
+  .cell {
+    position: relative;
+    border-radius: 11px;
+    background: rgba(255, 255, 255, 0.03);
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: clamp(16px, 5vw, 23px);
-    position: relative;
-    transition: transform 0.14s ease, box-shadow 0.14s ease;
     cursor: pointer;
-    border: 1px solid transparent;
-    animation: gemIn 0.26s ease backwards;
+    transition: transform 0.14s ease, box-shadow 0.14s ease, opacity 0.2s ease;
   }
 
-  @keyframes gemIn {
-    from { transform: scale(0.4) rotate(-14deg); opacity: 0; }
-    to { transform: scale(1) rotate(0deg); opacity: 1; }
-  }
-
-  .gem.selected {
+  .cell.selected {
     transform: scale(1.1);
-    border-color: #fff;
-    box-shadow: 0 0 0 2px #fff, 0 0 18px #fff;
-    z-index: 10;
-    animation: selectedPulse 0.55s ease infinite alternate;
+    box-shadow: 0 0 0 2px #fff, 0 0 16px rgba(255, 255, 255, 0.8);
+    z-index: 5;
   }
 
-  @keyframes selectedPulse {
-    from { box-shadow: 0 0 0 2px #fff, 0 0 12px rgba(255, 255, 255, 0.65); }
-    to { box-shadow: 0 0 0 3px #fff, 0 0 24px rgba(255, 255, 255, 1); }
-  }
-
-  .gem.matched { animation: matchExplode 0.34s ease forwards; }
-
-  @keyframes matchExplode {
-    0% { transform: scale(1); opacity: 1; }
-    50% { transform: scale(1.38); opacity: 0.85; }
-    100% { transform: scale(0); opacity: 0; }
-  }
-
-  .gem.shake { animation: shakeAnim 0.25s ease; }
-
-  @keyframes shakeAnim {
-    0%, 100% { transform: translateX(0); }
-    25% { transform: translateX(-4px); }
-    75% { transform: translateX(4px); }
-  }
-
-  .gem-0 { background: linear-gradient(135deg, #4b0028, #ff2d78); border-color: rgba(255, 45, 120, 0.45); box-shadow: 0 0 10px rgba(255, 45, 120, 0.28); }
-  .gem-1 { background: linear-gradient(135deg, #003e4d, #00f5ff); border-color: rgba(0, 245, 255, 0.45); box-shadow: 0 0 10px rgba(0, 245, 255, 0.28); }
-  .gem-2 { background: linear-gradient(135deg, #4a3c00, #ffe600); border-color: rgba(255, 230, 0, 0.45); box-shadow: 0 0 10px rgba(255, 230, 0, 0.28); }
-  .gem-3 { background: linear-gradient(135deg, #250f4d, #7b2fff); border-color: rgba(123, 47, 255, 0.45); box-shadow: 0 0 10px rgba(123, 47, 255, 0.28); }
-  .gem-4 { background: linear-gradient(135deg, #004424, #00ff88); border-color: rgba(0, 255, 136, 0.45); box-shadow: 0 0 10px rgba(0, 255, 136, 0.28); }
-  .gem-5 { background: linear-gradient(135deg, #4d2600, #ff7b00); border-color: rgba(255, 123, 0, 0.45); box-shadow: 0 0 10px rgba(255, 123, 0, 0.28); }
-
-  /* COMBO */
-  .combo-display {
-    position: fixed;
-    top: 46%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    font-size: 40px;
-    font-weight: 900;
-    letter-spacing: 0.08em;
-    pointer-events: none;
-    z-index: 100;
+  .cell.matched {
+    transform: scale(1.25);
     opacity: 0;
-    text-shadow: 0 0 26px currentColor;
   }
 
-  .combo-display.show { animation: comboAnim 0.78s ease forwards; }
-
-  @keyframes comboAnim {
-    0% { opacity: 0; transform: translate(-50%, -50%) scale(0.5); }
-    30% { opacity: 1; transform: translate(-50%, -50%) scale(1.18); }
-    65% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
-    100% { opacity: 0; transform: translate(-50%, -68%) scale(0.85); }
-  }
-
-  /* FLOATING SCORE */
-  .float-score {
-    position: absolute;
-    font-weight: 900;
-    font-size: 16px;
-    color: var(--c3);
-    text-shadow: 0 0 12px rgba(255, 230, 0, 0.8);
+  .gem-svg {
+    width: 84%;
+    height: 84%;
+    filter: drop-shadow(0 4px 8px rgba(0,0,0,0.45));
     pointer-events: none;
-    z-index: 50;
-    animation: floatUp 0.75s ease forwards;
   }
 
-  @keyframes floatUp {
-    0% { opacity: 1; transform: translate(-50%, 0) scale(1); }
-    100% { opacity: 0; transform: translate(-50%, -52px) scale(1.25); }
+  .special-ring {
+    position: absolute;
+    inset: 2px;
+    border-radius: 10px;
+    border: 2px dashed rgba(255, 255, 255, 0.9);
+    pointer-events: none;
+    animation: spinSlow 4s linear infinite;
   }
 
-  /* BUTTONS */
-  .btn-row {
+  .special-bomb {
+    box-shadow: inset 0 0 14px rgba(255, 255, 255, 0.65), 0 0 14px rgba(255, 212, 59, 0.7);
+  }
+
+  @keyframes spinSlow {
+    to { transform: rotate(360deg); }
+  }
+
+  .controls {
     width: 100%;
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -286,520 +225,506 @@
   }
 
   .btn {
-    font-size: 12px;
-    font-weight: 900;
-    letter-spacing: 0.14em;
-    padding: 11px 16px;
-    border-radius: 12px;
-    cursor: pointer;
-    text-transform: uppercase;
-    border: 1.5px solid;
-    background: rgba(255, 255, 255, 0.03);
-    transition: all 0.18s;
-  }
-  .btn:active { transform: scale(0.96); }
-
-  .btn-primary {
-    border-color: var(--c2);
-    color: var(--c2);
-    box-shadow: 0 0 14px rgba(0, 245, 255, 0.18);
-  }
-
-  .btn-secondary {
-    border-color: var(--c4);
-    color: #c4b5fd;
-    box-shadow: 0 0 14px rgba(123, 47, 255, 0.18);
-  }
-
-  .btn-solid {
-    border: none;
-    background: linear-gradient(90deg, var(--c1), var(--c4), var(--c2));
-    color: #fff;
-    padding: 13px 28px;
-    border-radius: 14px;
-    font-size: 14px;
-    font-weight: 900;
-    letter-spacing: 0.12em;
-    cursor: pointer;
-    box-shadow: 0 8px 26px rgba(0, 245, 255, 0.28);
-  }
-
-  .hint-text {
+    font-family: 'Orbitron', monospace;
     font-size: 11px;
-    color: var(--dim);
-    text-align: center;
-    line-height: 1.45;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    padding: 11px 12px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--panel);
+    color: var(--text);
+    cursor: pointer;
   }
 
-  /* OVERLAY */
+  .btn.primary {
+    background: linear-gradient(135deg, #00c2ff, #7b2fff);
+    border-color: transparent;
+    color: #fff;
+  }
+
+  .combo-toast {
+    position: fixed;
+    top: 45%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.7);
+    font-family: 'Orbitron', monospace;
+    font-size: 32px;
+    font-weight: 900;
+    color: var(--gold);
+    text-shadow: 0 0 22px rgba(255, 212, 59, 0.8);
+    pointer-events: none;
+    opacity: 0;
+    z-index: 30;
+  }
+
+  .combo-toast.show {
+    animation: comboPop 0.85s ease forwards;
+  }
+
+  @keyframes comboPop {
+    0% { opacity: 0; transform: translate(-50%, -50%) scale(0.6); }
+    25% { opacity: 1; transform: translate(-50%, -50%) scale(1.15); }
+    100% { opacity: 0; transform: translate(-50%, -85%) scale(0.95); }
+  }
+
   .overlay {
     position: fixed;
     inset: 0;
-    background: rgba(5, 7, 20, 0.90);
+    background: rgba(7, 8, 20, 0.92);
+    backdrop-filter: blur(8px);
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    z-index: 200;
-    gap: 16px;
+    gap: 14px;
     padding: 24px;
-    backdrop-filter: blur(8px);
+    z-index: 40;
+    text-align: center;
   }
 
   .overlay.hidden { display: none; }
-
-  .overlay-title {
-    font-size: clamp(32px, 9vw, 48px);
+  .overlay h2 {
+    font-family: 'Orbitron', monospace;
+    font-size: 30px;
     font-weight: 900;
-    letter-spacing: 0.14em;
-    text-align: center;
-    line-height: 1.08;
+    background: linear-gradient(90deg, var(--pink), var(--cyan));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
   }
-
-  .overlay-sub {
-    font-size: 12px;
-    font-weight: 800;
-    letter-spacing: 0.22em;
-    color: var(--dim);
-    text-align: center;
-  }
-
-  .overlay-score {
-    font-size: 42px;
+  .overlay p { font-size: 13px; color: var(--muted); max-width: 300px; line-height: 1.5; }
+  .overlay .big-score {
+    font-family: 'Orbitron', monospace;
+    font-size: 36px;
     font-weight: 900;
-    color: var(--c3);
-    text-shadow: 0 0 22px rgba(255, 230, 0, 0.6);
-  }
-
-  #particles {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 30;
+    color: var(--gold);
   }
 </style>
 </head>
 <body>
-
 <canvas id="particles"></canvas>
+<div class="combo-toast" id="comboToast"></div>
 
-<!-- OVERLAY START -->
 <div class="overlay" id="startOverlay">
-  <div class="overlay-title" style="background: linear-gradient(90deg,#ff2d78,#00f5ff,#7b2fff); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;">
-    NEON<br>MATCH
-  </div>
-  <div class="overlay-sub">DARK PUZZLE · MATCH-3</div>
-  <div class="hint-text" style="max-width:300px;">Geser atau ketuk 2 gem berdekatan untuk menyusun 3+ gem sewarna. Capai target skor sebelum langkah habis!</div>
-  <button type="button" class="btn-solid" onclick="startGame()">▶ MULAI MAIN</button>
+  <h2>NEON MATCH</h2>
+  <p>Geser (swipe) atau tap 2 permata berdekatan. Match 4 menghasilkan <b>Line Blaster</b>, Match 5 menghasilkan <b>Color Bomb</b>!</p>
+  <button class="btn primary" style="padding:14px 34px;font-size:13px" onclick="startGame()">MULAI MAIN</button>
 </div>
 
-<!-- OVERLAY GAME OVER -->
-<div class="overlay hidden" id="gameoverOverlay">
-  <div class="overlay-title" style="color: var(--c1); text-shadow: 0 0 28px rgba(255,45,120,0.65);">GAME<br>OVER</div>
-  <div class="overlay-sub">SKOR AKHIR</div>
-  <div class="overlay-score" id="finalScore">0</div>
-  <button type="button" class="btn-solid" onclick="restartGame()">↺ MAIN LAGI</button>
-</div>
-
-<!-- OVERLAY LEVEL UP -->
 <div class="overlay hidden" id="levelOverlay">
-  <div class="overlay-title" style="color: var(--c5); text-shadow: 0 0 28px rgba(0,255,136,0.65);">LEVEL<br>UP!</div>
-  <div class="overlay-sub" id="levelUpSub">LEVEL 2</div>
-  <button type="button" class="btn-solid" onclick="nextLevel()">▶ LANJUT LEVEL</button>
+  <h2>LEVEL SELESAI!</h2>
+  <p id="levelText">Lanjut ke Level 2 dengan bonus +15 langkah!</p>
+  <button class="btn primary" style="padding:14px 34px;font-size:13px" onclick="nextLevel()">LANJUT LEVEL</button>
 </div>
 
-<!-- COMBO DISPLAY -->
-<div class="combo-display" id="comboDisplay"></div>
+<div class="overlay hidden" id="gameOverOverlay">
+  <h2>GAME OVER</h2>
+  <div class="big-score" id="finalScore">0</div>
+  <p id="bestScoreText">Skor Terbaik: 0</p>
+  <button class="btn primary" style="padding:14px 34px;font-size:13px" onclick="restartGame()">MAIN LAGI</button>
+</div>
 
-<div class="wrapper">
+<div class="app">
+  <div class="topbar">
+    <div class="brand">NEON MATCH</div>
+    <button class="icon-btn" id="soundBtn" onclick="toggleSound()">🔊 SFX</button>
+  </div>
+
   <div class="stats">
-    <div class="stat-box">
-      <div class="stat-label">Score</div>
-      <div class="stat-value" id="scoreVal">0</div>
-    </div>
-    <div class="stat-box">
-      <div class="stat-label">Moves</div>
-      <div class="stat-value moves-value" id="movesVal">30</div>
-    </div>
-    <div class="stat-box">
-      <div class="stat-label">Level</div>
-      <div class="stat-value level-value" id="levelVal">1</div>
-    </div>
+    <div class="stat"><div class="stat-lbl">Skor</div><div class="stat-val" id="scoreVal">0</div></div>
+    <div class="stat"><div class="stat-lbl">Langkah</div><div class="stat-val moves" id="movesVal">28</div></div>
+    <div class="stat"><div class="stat-lbl">Level</div><div class="stat-val level" id="levelVal">1</div></div>
   </div>
 
   <div class="progress-wrap">
-    <div class="progress-label">
-      <span>TARGET LEVEL</span>
-      <span id="progressLabel">0 / 500</span>
-    </div>
-    <div class="progress-bar">
-      <div class="progress-fill" id="progressFill" style="width:0%"></div>
-    </div>
+    <div class="progress-head"><span>TARGET LEVEL</span><span id="targetLbl">0 / 600</span></div>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
   </div>
 
-  <div class="board-container" id="boardContainer">
-    <div id="gameBoard"></div>
+  <div class="board-shell">
+    <div id="board"></div>
   </div>
 
-  <div class="btn-row">
-    <button type="button" class="btn btn-secondary" onclick="shuffleBoard()">⟳ SHUFFLE</button>
-    <button type="button" class="btn btn-primary" onclick="restartGame()">↺ RESTART</button>
+  <div class="controls">
+    <button class="btn" onclick="shuffleBoard()">ACAK PAPAN</button>
+    <button class="btn primary" onclick="restartGame()">ULANGI</button>
   </div>
-
-  <div class="hint-text">Ketuk atau geser gem ke tetangga untuk menukar • Combo berantai = skor berlipat!</div>
 </div>
 
 <script>
-const COLS = 8, ROWS = 8;
-const GEMS = ['💎', '🔮', '⚡', '🌀', '🍀', '🔥'];
-const gemColors = ['#ff2d78', '#00f5ff', '#ffe600', '#7b2fff', '#00ff88', '#ff7b00'];
+const ROWS = 8, COLS = 8;
+const GEM_PALETTES = [
+  { a: '#ff4d8d', b: '#99003d', glow: '#ff2d78', shape: 'diamond' },
+  { a: '#38f9ff', b: '#006d8f', glow: '#00f5ff', shape: 'hex' },
+  { a: '#ffe066', b: '#c27800', glow: '#ffd43b', shape: 'star' },
+  { a: '#c77dff', b: '#4c1d95', glow: '#9d4edd', shape: 'orb' },
+  { a: '#4ade80', b: '#065f46', glow: '#00ff9d', shape: 'leaf' },
+  { a: '#fb923c', b: '#9a3412', glow: '#ff7b00', shape: 'flame' },
+];
 
-let board = [];
+let board = []; // { type, special: null | 'row' | 'col' | 'bomb' }
 let selected = null;
-let score = 0;
-let moves = 30;
-let level = 1;
-let target = 500;
-let isAnimating = false;
-let combo = 0;
-let touchStart = null;
+let dragStart = null;
+let score = 0, moves = 28, level = 1, target = 600, combo = 0, busy = false;
+let soundOn = true;
+let audioCtx = null;
+let bestScore = Number(localStorage.getItem('nufat_neon_match_best') || 0);
 
-// Particles
-const canvas = document.getElementById('particles');
-const ctx = canvas.getContext('2d');
-function resizeCanvas() {
-  canvas.width = window.innerWidth;
-  canvas.height = window.innerHeight;
+function playTone(freq, dur = 0.08, type = 'sine', vol = 0.08) {
+  if (!soundOn) return;
+  try {
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+    gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + dur);
+  } catch (_) {}
 }
-resizeCanvas();
-window.addEventListener('resize', resizeCanvas);
 
-const particles = [];
-function spawnParticles(x, y, color, count = 8) {
-  for (let i = 0; i < count; i++) {
-    const angle = (Math.PI * 2 * i) / count + Math.random() * 0.5;
-    const speed = 1.6 + Math.random() * 3.2;
-    particles.push({
-      x, y,
-      vx: Math.cos(angle) * speed,
-      vy: Math.sin(angle) * speed - 1.8,
-      life: 1,
-      decay: 0.028 + Math.random() * 0.02,
-      color,
-      size: 2.8 + Math.random() * 3.8
-    });
+function toggleSound() {
+  soundOn = !soundOn;
+  document.getElementById('soundBtn').textContent = soundOn ? '🔊 SFX' : '🔇 MUTE';
+}
+
+function reportScore(val) {
+  if (val > bestScore) {
+    bestScore = val;
+    localStorage.setItem('nufat_neon_match_best', String(bestScore));
   }
-}
-
-function animateParticles() {
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-  for (let i = particles.length - 1; i >= 0; i--) {
-    const p = particles[i];
-    p.x += p.vx;
-    p.y += p.vy;
-    p.vy += 0.1;
-    p.life -= p.decay;
-    if (p.life <= 0) { particles.splice(i, 1); continue; }
-    ctx.save();
-    ctx.globalAlpha = p.life;
-    ctx.fillStyle = p.color;
-    ctx.shadowBlur = 10;
-    ctx.shadowColor = p.color;
-    ctx.beginPath();
-    ctx.arc(p.x, p.y, p.size * p.life, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.restore();
-  }
-  requestAnimationFrame(animateParticles);
-}
-animateParticles();
-
-function postBridgeScore(val) {
   try {
     window.NufatGamesBridge?.postMessage(JSON.stringify({
       event: 'score',
       gameId: 'neon-match',
-      score: val
+      score: val,
     }));
   } catch (_) {}
 }
 
-function randomGem(r, c) {
-  let gem;
-  do {
-    gem = Math.floor(Math.random() * 6);
-  } while (
-    (c >= 2 && board[r][c - 1] === gem && board[r][c - 2] === gem) ||
-    (r >= 2 && board[r - 1][c] === gem && board[r - 2][c] === gem)
-  );
-  return gem;
+// Particles
+const pCanvas = document.getElementById('particles');
+const pCtx = pCanvas.getContext('2d');
+const particles = [];
+function resizeParticles() { pCanvas.width = innerWidth; pCanvas.height = innerHeight; }
+addEventListener('resize', resizeParticles); resizeParticles();
+
+function spawnBurst(x, y, color, count = 10) {
+  for (let i = 0; i < count; i++) {
+    const a = (Math.PI * 2 * i) / count + Math.random() * 0.4;
+    const s = 1.5 + Math.random() * 3.5;
+    particles.push({ x, y, vx: Math.cos(a)*s, vy: Math.sin(a)*s, life: 1, color, r: 2.5 + Math.random()*3 });
+  }
+}
+
+(function loopParticles() {
+  pCtx.clearRect(0, 0, pCanvas.width, pCanvas.height);
+  for (let i = particles.length - 1; i >= 0; i--) {
+    const p = particles[i];
+    p.x += p.vx; p.y += p.vy; p.vy += 0.08; p.life -= 0.03;
+    if (p.life <= 0) { particles.splice(i, 1); continue; }
+    pCtx.globalAlpha = p.life;
+    pCtx.fillStyle = p.color;
+    pCtx.beginPath();
+    pCtx.arc(p.x, p.y, p.r * p.life, 0, Math.PI * 2);
+    pCtx.fill();
+  }
+  pCtx.globalAlpha = 1;
+  requestAnimationFrame(loopParticles);
+})();
+
+function gemSvg(type, special) {
+  if (special === 'bomb') {
+    return `<svg class="gem-svg" viewBox="0 0 64 64"><defs><radialGradient id="bgBomb" cx="35%" cy="30%"><stop offset="0%" stop-color="#fff"/><stop offset="45%" stop-color="#ffd43b"/><stop offset="100%" stop-color="#ff2d78"/></radialGradient></defs><circle cx="32" cy="32" r="24" fill="url(#bgBomb)" stroke="#fff" stroke-width="2.5"/><path d="M32 12 L37 27 L52 32 L37 37 L32 52 L27 37 L12 32 L27 27 Z" fill="#fff" opacity="0.9"/></svg>`;
+  }
+  const p = GEM_PALETTES[type];
+  const gid = `g${type}`;
+  let path = '';
+  if (p.shape === 'diamond') path = `<polygon points="32,6 56,26 32,58 8,26" fill="url(#${gid})" stroke="rgba(255,255,255,0.6)" stroke-width="2"/><polygon points="32,6 44,26 32,42 20,26" fill="rgba(255,255,255,0.28)"/>`;
+  else if (p.shape === 'hex') path = `<polygon points="32,6 54,19 54,45 32,58 10,45 10,19" fill="url(#${gid})" stroke="rgba(255,255,255,0.55)" stroke-width="2"/><polygon points="32,14 45,22 45,38 32,46 19,38 19,22" fill="rgba(255,255,255,0.2)"/>`;
+  else if (p.shape === 'star') path = `<polygon points="32,6 39,23 58,24 43,36 48,55 32,45 16,55 21,36 6,24 25,23" fill="url(#${gid})" stroke="rgba(255,255,255,0.6)" stroke-width="2"/>`;
+  else if (p.shape === 'orb') path = `<circle cx="32" cy="32" r="23" fill="url(#${gid})" stroke="rgba(255,255,255,0.55)" stroke-width="2"/><ellipse cx="24" cy="22" rx="8" ry="5" transform="rotate(-25 24 22)" fill="rgba(255,255,255,0.45)"/>`;
+  else if (p.shape === 'leaf') path = `<path d="M32 6 C50 14 54 36 32 58 C10 36 14 14 32 6 Z" fill="url(#${gid})" stroke="rgba(255,255,255,0.55)" stroke-width="2"/><path d="M32 14 L32 50" stroke="rgba(255,255,255,0.45)" stroke-width="2.5" stroke-linecap="round"/>`;
+  else path = `<path d="M34 6 C46 18 54 30 46 46 C40 56 24 58 18 46 C12 34 20 20 26 14 C26 22 32 24 34 6 Z" fill="url(#${gid})" stroke="rgba(255,255,255,0.55)" stroke-width="2"/>`;
+
+  return `<svg class="gem-svg" viewBox="0 0 64 64"><defs><linearGradient id="${gid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${p.a}"/><stop offset="100%" stop-color="${p.b}"/></linearGradient></defs>${path}</svg>`;
 }
 
 function createBoard() {
-  board = [];
+  board = Array.from({ length: ROWS }, () => Array(COLS).fill(null));
   for (let r = 0; r < ROWS; r++) {
-    board[r] = [];
     for (let c = 0; c < COLS; c++) {
-      board[r][c] = randomGem(r, c);
+      let t;
+      do {
+        t = Math.floor(Math.random() * GEM_PALETTES.length);
+      } while (
+        (c >= 2 && board[r][c-1].type === t && board[r][c-2].type === t) ||
+        (r >= 2 && board[r-1][c].type === t && board[r-2][c].type === t)
+      );
+      board[r][c] = { type: t, special: null };
     }
   }
 }
 
-function renderBoard(animate = false) {
-  const gb = document.getElementById('gameBoard');
-  gb.innerHTML = '';
+function renderBoard() {
+  const el = document.getElementById('board');
+  el.innerHTML = '';
   for (let r = 0; r < ROWS; r++) {
     for (let c = 0; c < COLS; c++) {
-      const gem = document.createElement('div');
-      gem.className = `gem gem-${board[r][c]}`;
-      gem.dataset.row = r;
-      gem.dataset.col = c;
-      gem.textContent = GEMS[board[r][c]];
-      if (animate) gem.style.animationDelay = `${(r * COLS + c) * 0.006}s`;
-      else gem.style.animation = 'none';
+      const cellData = board[r][c];
+      const cell = document.createElement('div');
+      cell.className = 'cell';
+      if (cellData.special === 'bomb') cell.classList.add('special-bomb');
+      cell.dataset.r = r;
+      cell.dataset.c = c;
+      if (selected && selected.r === r && selected.c === c) cell.classList.add('selected');
+      cell.innerHTML = gemSvg(cellData.type, cellData.special) +
+        ((cellData.special === 'row' || cellData.special === 'col') ? '<div class="special-ring"></div>' : '');
 
-      gem.addEventListener('click', () => handleClick(r, c));
-      gem.addEventListener('pointerdown', e => {
-        if (isAnimating || moves <= 0) return;
-        touchStart = { r, c, x: e.clientX, y: e.clientY };
-      });
-      gem.addEventListener('pointerup', e => {
-        if (!touchStart || isAnimating || moves <= 0) return;
-        const dx = e.clientX - touchStart.x;
-        const dy = e.clientY - touchStart.y;
-        const start = touchStart;
-        touchStart = null;
-        if (Math.max(Math.abs(dx), Math.abs(dy)) < 18) return;
-        let nr = start.r, nc = start.c;
-        if (Math.abs(dx) > Math.abs(dy)) nc += dx > 0 ? 1 : -1;
-        else nr += dy > 0 ? 1 : -1;
-        if (nr >= 0 && nr < ROWS && nc >= 0 && nc < COLS) {
-          if (selected) {
-            getGemEl(selected.r, selected.c)?.classList.remove('selected');
-            selected = null;
-          }
-          swapGems(start.r, start.c, nr, nc);
-        }
-      });
-
-      gb.appendChild(gem);
+      cell.addEventListener('pointerdown', (e) => onPointerDown(r, c, e));
+      el.appendChild(cell);
     }
   }
 }
 
-function getGemEl(r, c) {
-  return document.querySelector(`[data-row="${r}"][data-col="${c}"]`);
+function onPointerDown(r, c, e) {
+  if (busy || moves <= 0) return;
+  dragStart = { r, c, x: e.clientX, y: e.clientY };
+
+  const onMove = (ev) => {
+    if (!dragStart) return;
+    const dx = ev.clientX - dragStart.x;
+    const dy = ev.clientY - dragStart.y;
+    if (Math.hypot(dx, dy) > 18) {
+      let nr = dragStart.r, nc = dragStart.c;
+      if (Math.abs(dx) > Math.abs(dy)) nc += dx > 0 ? 1 : -1;
+      else nr += dy > 0 ? 1 : -1;
+      cleanup();
+      if (nr >= 0 && nr < ROWS && nc >= 0 && nc < COLS) {
+        selected = null;
+        trySwap(r, c, nr, nc);
+      }
+    }
+  };
+
+  const onUp = () => {
+    if (!dragStart) return;
+    cleanup();
+    handleTap(r, c);
+  };
+
+  const cleanup = () => {
+    dragStart = null;
+    removeEventListener('pointermove', onMove);
+    removeEventListener('pointerup', onUp);
+    removeEventListener('pointercancel', onUp);
+  };
+
+  addEventListener('pointermove', onMove);
+  addEventListener('pointerup', onUp);
+  addEventListener('pointercancel', onUp);
 }
 
-function handleClick(r, c) {
-  if (isAnimating || moves <= 0) return;
-
-  if (selected === null) {
+function handleTap(r, c) {
+  if (!selected) {
     selected = { r, c };
-    getGemEl(r, c)?.classList.add('selected');
-  } else if (selected.r === r && selected.c === c) {
-    getGemEl(r, c)?.classList.remove('selected');
+    playTone(480, 0.05);
+    renderBoard();
+    return;
+  }
+  const dr = Math.abs(selected.r - r);
+  const dc = Math.abs(selected.c - c);
+  if ((dr === 1 && dc === 0) || (dr === 0 && dc === 1)) {
+    const prev = selected;
     selected = null;
+    trySwap(prev.r, prev.c, r, c);
   } else {
-    const dr = Math.abs(selected.r - r);
-    const dc = Math.abs(selected.c - c);
-    if ((dr === 1 && dc === 0) || (dr === 0 && dc === 1)) {
-      getGemEl(selected.r, selected.c)?.classList.remove('selected');
-      swapGems(selected.r, selected.c, r, c);
-      selected = null;
-    } else {
-      getGemEl(selected.r, selected.c)?.classList.remove('selected');
-      selected = { r, c };
-      getGemEl(r, c)?.classList.add('selected');
-    }
+    selected = (selected.r === r && selected.c === c) ? null : { r, c };
+    renderBoard();
   }
 }
 
-function swapGems(r1, c1, r2, c2) {
-  [board[r1][c1], board[r2][c2]] = [board[r2][c2], board[r1][c1]];
+function findMatchGroups() {
+  const groups = [];
+  for (let r = 0; r < ROWS; r++) {
+    let c = 0;
+    while (c < COLS) {
+      const t = board[r][c]?.type;
+      if (t == null) { c++; continue; }
+      let len = 1;
+      while (c + len < COLS && board[r][c + len]?.type === t) len++;
+      if (len >= 3) groups.push({ dir: 'h', cells: Array.from({ length: len }, (_, i) => [r, c + i]), type: t });
+      c += len;
+    }
+  }
+  for (let c = 0; c < COLS; c++) {
+    let r = 0;
+    while (r < ROWS) {
+      const t = board[r][c]?.type;
+      if (t == null) { r++; continue; }
+      let len = 1;
+      while (r + len < ROWS && board[r + len][c]?.type === t) len++;
+      if (len >= 3) groups.push({ dir: 'v', cells: Array.from({ length: len }, (_, i) => [r + i, c]), type: t });
+      r += len;
+    }
+  }
+  return groups;
+}
 
-  const matches = findMatches();
-  if (matches.length === 0) {
-    [board[r1][c1], board[r2][c2]] = [board[r2][c2], board[r1][c1]];
-    const g1 = getGemEl(r1, c1);
-    const g2 = getGemEl(r2, c2);
-    [g1, g2].forEach(g => {
-      if (!g) return;
-      g.classList.remove('shake');
-      void g.offsetWidth;
-      g.classList.add('shake');
-    });
+function trySwap(r1, c1, r2, c2) {
+  busy = true;
+  const a = board[r1][c1], b = board[r2][c2];
+  board[r1][c1] = b; board[r2][c2] = a;
+
+  // Bomb interaction
+  if (a.special === 'bomb' || b.special === 'bomb') {
+    moves--;
+    updateUI();
+    combo = 0;
+    const targetType = a.special === 'bomb' ? b.type : a.type;
+    const clearSet = new Set([`${r1},${c1}`, `${r2},${c2}`]);
+    for (let r = 0; r < ROWS; r++)
+      for (let c = 0; c < COLS; c++)
+        if (board[r][c].type === targetType) clearSet.add(`${r},${c}`);
+    renderBoard();
+    setTimeout(() => clearMatchedSet(clearSet, []), 120);
+    return;
+  }
+
+  const groups = findMatchGroups();
+  if (groups.length === 0) {
+    board[r1][c1] = a; board[r2][c2] = b;
+    playTone(190, 0.1, 'sawtooth', 0.06);
+    busy = false;
+    renderBoard();
     return;
   }
 
   moves--;
-  updateMovesUI();
   combo = 0;
-  isAnimating = true;
-  renderBoard(false);
-  setTimeout(processMatches, 90);
+  updateUI();
+  renderBoard();
+  setTimeout(() => resolveCascade({ r: r2, c: c2 }), 110);
 }
 
-function findMatches() {
-  const matched = new Set();
-
-  for (let r = 0; r < ROWS; r++) {
-    for (let c = 0; c < COLS - 2; c++) {
-      const g = board[r][c];
-      if (g !== -1 && g === board[r][c + 1] && g === board[r][c + 2]) {
-        let len = 3;
-        while (c + len < COLS && board[r][c + len] === g) len++;
-        for (let i = 0; i < len; i++) matched.add(`${r},${c + i}`);
-      }
-    }
-  }
-
-  for (let c = 0; c < COLS; c++) {
-    for (let r = 0; r < ROWS - 2; r++) {
-      const g = board[r][c];
-      if (g !== -1 && g === board[r + 1][c] && g === board[r + 2][c]) {
-        let len = 3;
-        while (r + len < ROWS && board[r + len][c] === g) len++;
-        for (let i = 0; i < len; i++) matched.add(`${r + i},${c}`);
-      }
-    }
-  }
-
-  return [...matched].map(s => s.split(',').map(Number));
-}
-
-function processMatches() {
-  const matches = findMatches();
-  if (matches.length === 0) {
-    isAnimating = false;
+function resolveCascade(pivot = null) {
+  const groups = findMatchGroups();
+  if (groups.length === 0) {
+    busy = false;
+    reportScore(score);
     if (score >= target) showLevelUp();
     else if (moves <= 0) showGameOver();
     return;
   }
 
-  combo++;
-  const pts = matches.length * 50 * combo;
-  if (combo >= 2) showCombo(combo);
-
-  matches.forEach(([r, c]) => {
-    const gemEl = getGemEl(r, c);
-    if (gemEl) {
-      const rect = gemEl.getBoundingClientRect();
-      spawnParticles(rect.left + rect.width / 2, rect.top + rect.height / 2, gemColors[board[r][c]], 9);
-      gemEl.classList.add('matched');
+  const clearSet = new Set();
+  const spawns = [];
+  for (const g of groups) {
+    g.cells.forEach(([r, c]) => clearSet.add(`${r},${c}`));
+    if (g.cells.length >= 5) {
+      const [sr, sc] = g.cells[Math.floor(g.cells.length / 2)];
+      spawns.push({ r: sr, c: sc, type: g.type, special: 'bomb' });
+    } else if (g.cells.length === 4) {
+      const [sr, sc] = pivot && g.cells.some(([r, c]) => r === pivot.r && c === pivot.c)
+        ? [pivot.r, pivot.c]
+        : g.cells[1];
+      spawns.push({ r: sr, c: sc, type: g.type, special: g.dir === 'h' ? 'col' : 'row' });
     }
-    board[r][c] = -1;
-  });
-
-  addScore(pts, matches);
-
-  setTimeout(() => {
-    dropGems();
-    fillBoard();
-    renderBoard(false);
-    setTimeout(processMatches, 220);
-  }, 340);
+  }
+  clearMatchedSet(clearSet, spawns);
 }
 
-function dropGems() {
-  for (let c = 0; c < COLS; c++) {
-    let empty = ROWS - 1;
-    for (let r = ROWS - 1; r >= 0; r--) {
-      if (board[r][c] !== -1) {
-        board[empty][c] = board[r][c];
-        if (empty !== r) board[r][c] = -1;
-        empty--;
+function clearMatchedSet(clearSet, spawns) {
+  combo++;
+  if (combo >= 2) showCombo(combo);
+  playTone(340 + combo * 90, 0.12, 'triangle', 0.09);
+
+  // Trigger line blasters inside clearSet
+  const queue = [...clearSet];
+  while (queue.length) {
+    const key = queue.shift();
+    const [r, c] = key.split(',').map(Number);
+    const cell = board[r][c];
+    if (!cell) continue;
+    if (cell.special === 'row') {
+      for (let cc = 0; cc < COLS; cc++) {
+        const k = `${r},${cc}`;
+        if (!clearSet.has(k)) { clearSet.add(k); queue.push(k); }
+      }
+    } else if (cell.special === 'col') {
+      for (let rr = 0; rr < ROWS; rr++) {
+        const k = `${rr},${c}`;
+        if (!clearSet.has(k)) { clearSet.add(k); queue.push(k); }
       }
     }
-    for (let r = empty; r >= 0; r--) board[r][c] = -1;
   }
-}
 
-function fillBoard() {
-  for (let r = 0; r < ROWS; r++) {
-    for (let c = 0; c < COLS; c++) {
-      if (board[r][c] === -1) board[r][c] = Math.floor(Math.random() * 6);
-    }
-  }
-}
-
-function addScore(pts, matches) {
+  const pts = clearSet.size * 50 * combo;
   score += pts;
-  const sv = document.getElementById('scoreVal');
-  sv.textContent = score.toLocaleString('id-ID');
-  sv.classList.remove('pop');
-  void sv.offsetWidth;
-  sv.classList.add('pop');
-  updateProgressUI();
-  postBridgeScore(score);
 
-  if (matches.length > 0) {
-    const [r, c] = matches[Math.floor(matches.length / 2)];
-    const gemEl = getGemEl(r, c);
-    const container = document.getElementById('boardContainer');
-    if (gemEl && container) {
-      const rect = gemEl.getBoundingClientRect();
-      const bRect = container.getBoundingClientRect();
-      const fs = document.createElement('div');
-      fs.className = 'float-score';
-      fs.style.left = `${rect.left - bRect.left + rect.width / 2}px`;
-      fs.style.top = `${rect.top - bRect.top + rect.height / 2}px`;
-      fs.textContent = `+${pts}`;
-      container.appendChild(fs);
-      setTimeout(() => fs.remove(), 780);
+  clearSet.forEach((key) => {
+    const [r, c] = key.split(',').map(Number);
+    const el = document.querySelector(`[data-r="${r}"][data-c="${c}"]`);
+    if (el) {
+      const rect = el.getBoundingClientRect();
+      const color = GEM_PALETTES[board[r][c].type]?.glow || '#ffd43b';
+      spawnBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, color, 8);
+      el.classList.add('matched');
     }
-  }
+    board[r][c] = null;
+  });
+
+  spawns.forEach((sp) => {
+    board[sp.r][sp.c] = { type: sp.type, special: sp.special };
+  });
+
+  updateUI();
+
+  setTimeout(() => {
+    for (let c = 0; c < COLS; c++) {
+      let write = ROWS - 1;
+      for (let r = ROWS - 1; r >= 0; r--) {
+        if (board[r][c] !== null) {
+          board[write][c] = board[r][c];
+          if (write !== r) board[r][c] = null;
+          write--;
+        }
+      }
+      while (write >= 0) {
+        board[write][c] = { type: Math.floor(Math.random() * GEM_PALETTES.length), special: null };
+        write--;
+      }
+    }
+    renderBoard();
+    setTimeout(() => resolveCascade(), 200);
+  }, 240);
 }
 
-function updateMovesUI() {
+function showCombo(c) {
+  const el = document.getElementById('comboToast');
+  el.className = 'combo-toast';
+  void el.offsetWidth;
+  el.textContent = `${c}× COMBO!`;
+  el.className = 'combo-toast show';
+}
+
+function updateUI() {
+  document.getElementById('scoreVal').textContent = score.toLocaleString('id-ID');
   document.getElementById('movesVal').textContent = moves;
-}
-
-function updateProgressUI() {
-  const pct = Math.min(100, Math.round((score / target) * 100));
-  document.getElementById('progressFill').style.width = `${pct}%`;
-  document.getElementById('progressLabel').textContent = `${score.toLocaleString('id-ID')} / ${target.toLocaleString('id-ID')}`;
-}
-
-function showCombo(n) {
-  const cd = document.getElementById('comboDisplay');
-  cd.textContent = `${n}× COMBO!`;
-  cd.style.color = n >= 4 ? '#ff2d78' : n === 3 ? '#ffe600' : '#00f5ff';
-  cd.classList.remove('show');
-  void cd.offsetWidth;
-  cd.classList.add('show');
-}
-
-function showLevelUp() {
-  postBridgeScore(score);
-  document.getElementById('levelUpSub').textContent = `SIAP MENUJU LEVEL ${level + 1} · TARGET ${(target + 650).toLocaleString('id-ID')}`;
-  document.getElementById('levelOverlay').classList.remove('hidden');
-}
-
-function nextLevel() {
-  document.getElementById('levelOverlay').classList.add('hidden');
-  level++;
-  target += 650;
-  moves = Math.max(18, 30 - Math.min(10, level - 1));
   document.getElementById('levelVal').textContent = level;
-  updateMovesUI();
-  updateProgressUI();
-  selected = null;
-  createBoard();
-  renderBoard(true);
-}
-
-function showGameOver() {
-  postBridgeScore(score);
-  document.getElementById('finalScore').textContent = score.toLocaleString('id-ID');
-  document.getElementById('gameoverOverlay').classList.remove('hidden');
+  document.getElementById('targetLbl').textContent = `${score.toLocaleString('id-ID')} / ${target.toLocaleString('id-ID')}`;
+  document.getElementById('progressFill').style.width = `${Math.min(100, (score / target) * 100)}%`;
 }
 
 function shuffleBoard() {
-  if (isAnimating) return;
-  selected = null;
+  if (busy) return;
   createBoard();
-  renderBoard(true);
+  renderBoard();
+  playTone(520, 0.08);
 }
 
 function startGame() {
@@ -808,25 +733,40 @@ function startGame() {
 }
 
 function restartGame() {
-  document.getElementById('gameoverOverlay').classList.add('hidden');
+  document.getElementById('gameOverOverlay').classList.add('hidden');
   document.getElementById('levelOverlay').classList.add('hidden');
-  score = 0;
-  moves = 30;
-  level = 1;
-  target = 500;
-  selected = null;
-  isAnimating = false;
-  combo = 0;
-  document.getElementById('scoreVal').textContent = '0';
-  document.getElementById('levelVal').textContent = '1';
-  updateMovesUI();
-  updateProgressUI();
+  score = 0; moves = 28; level = 1; target = 600; combo = 0; busy = false; selected = null;
   createBoard();
-  renderBoard(true);
+  renderBoard();
+  updateUI();
+}
+
+function showLevelUp() {
+  level++;
+  target = level * 650 + (level - 1) * 250;
+  moves += 15;
+  document.getElementById('levelText').textContent = `Target Level ${level}: ${target.toLocaleString('id-ID')} (+15 langkah bonus!)`;
+  document.getElementById('levelOverlay').classList.remove('hidden');
+  playTone(720, 0.2, 'triangle', 0.12);
+}
+
+function nextLevel() {
+  document.getElementById('levelOverlay').classList.add('hidden');
+  createBoard();
+  renderBoard();
+  updateUI();
+}
+
+function showGameOver() {
+  reportScore(score);
+  document.getElementById('finalScore').textContent = score.toLocaleString('id-ID');
+  document.getElementById('bestScoreText').textContent = `Skor Terbaik: ${bestScore.toLocaleString('id-ID')}`;
+  document.getElementById('gameOverOverlay').classList.remove('hidden');
 }
 
 createBoard();
-renderBoard(true);
+renderBoard();
+updateUI();
 </script>
 </body>
 </html>

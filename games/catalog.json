@@ -1,5 +1,5 @@
 {
-  "version": 10,
+  "version": 11,
   "updated_at": "2026-11-28",
   "games": [
     {
@@ -33,6 +33,22 @@
       ],
       "active": true,
       "emoji": "💎"
+    },
+    {
+      "id": "hero-blaze",
+      "title": "HERO BLAZE",
+      "genre": "Arcade Shooter",
+      "description": "Arena survival shooter 3 hero (Blaze, Frost, Storm) dengan skill freeze, nova blast, ultimate, dan wave boss!",
+      "url": "https://nufat.id/games/hero-blaze/",
+      "accent": "#FF6B35",
+      "tags": [
+        "WebView",
+        "Arcade",
+        "Shooter",
+        "Action"
+      ],
+      "active": true,
+      "emoji": "🔥"
     },
     {
       "id": "sos-ai",
