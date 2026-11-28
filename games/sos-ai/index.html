@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>SOS AI — Nufat Games</title>
+<style>
+  :root {
+    --bg: #050714;
+    --panel: #0d1326;
+    --panel2: #121a33;
+    --border: rgba(148, 163, 184, 0.18);
+    --p1: #ff6b35;
+    --p2: #00d4ff;
+    --gold: #facc15;
+    --text: #f1f5f9;
+    --dim: #94a3b8;
+    --glow1: rgba(255, 107, 53, 0.35);
+    --glow2: rgba(0, 212, 255, 0.35);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
+
+  html, body {
+    width: 100%;
+    min-height: 100dvh;
+    background: var(--bg);
+    color: var(--text);
+    font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0, 212, 255, 0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 212, 255, 0.035) 1px, transparent 1px);
+    background-size: 32px 32px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .app {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 440px;
+    padding: 10px 12px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  /* Scoreboard Row */
+  .scores {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 8px;
+    align-items: stretch;
+  }
+
+  .pcard {
+    background: var(--panel);
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    padding: 8px 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: all 0.22s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .pcard.p1.active {
+    border-color: var(--p1);
+    box-shadow: 0 0 18px var(--glow1);
+    background: linear-gradient(135deg, rgba(255, 107, 53, 0.16), var(--panel));
+  }
+
+  .pcard.p2.active {
+    border-color: var(--p2);
+    box-shadow: 0 0 18px var(--glow2);
+    background: linear-gradient(135deg, rgba(0, 212, 255, 0.16), var(--panel));
+  }
+
+  .pmeta { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .plbl { font-size: 10px; font-weight: 800; letter-spacing: 0.08em; color: var(--dim); text-transform: uppercase; }
+  .pname { font-size: 13px; font-weight: 900; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pcard.p1 .pname { color: var(--p1); }
+  .pcard.p2 .pname { color: var(--p2); }
+
+  .pscore {
+    font-size: 26px;
+    font-weight: 900;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  .pcard.p1 .pscore { color: var(--p1); }
+  .pcard.p2 .pscore { color: var(--p2); }
+
+  .vs-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 0 2px;
+  }
+
+  .mode-pill {
+    background: var(--panel2);
+    border: 1px solid rgba(250, 204, 21, 0.45);
+    color: var(--gold);
+    font-size: 10.5px;
+    font-weight: 900;
+    letter-spacing: 0.12em;
+    padding: 4px 8px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .mode-pill:active { transform: scale(0.95); }
+
+  /* Controls: AI Level + Grid Size */
+  .bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 5px;
+  }
+
+  .seg {
+    display: flex;
+    gap: 4px;
+    flex: 1;
+  }
+
+  .seg-btn {
+    flex: 1;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--dim);
+    font-size: 11px;
+    font-weight: 800;
+    padding: 6px 4px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.16s;
+  }
+
+  .seg-btn.on {
+    background: var(--gold);
+    color: #050714;
+    box-shadow: 0 2px 10px rgba(250, 204, 21, 0.28);
+  }
+
+  .size-sel {
+    background: var(--panel2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 6px 8px;
+    font-size: 11px;
+    font-weight: 800;
+    outline: none;
+    cursor: pointer;
+  }
+
+  /* Status Bar */
+  .status {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 7px 12px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #cbd5e1;
+    text-align: center;
+    min-height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: all 0.2s;
+  }
+  .status.hit-p1 { border-color: var(--p1); color: var(--p1); background: rgba(255, 107, 53, 0.12); }
+  .status.hit-p2 { border-color: var(--p2); color: var(--p2); background: rgba(0, 212, 255, 0.12); }
+
+  /* Board */
+  .board-wrap {
+    width: 100%;
+    aspect-ratio: 1;
+    background: var(--panel);
+    border: 1.5px solid var(--border);
+    border-radius: 16px;
+    padding: 8px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .board {
+    width: 100%;
+    height: 100%;
+    display: grid;
+    gap: 4px;
+  }
+
+  .cell {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(148, 163, 184, 0.16);
+    border-radius: 8px;
+    font-weight: 900;
+    cursor: pointer;
+    transition: transform 0.12s, background 0.18s, border-color 0.18s;
+    position: relative;
+  }
+
+  .cell:active:not(.filled) { transform: scale(0.93); background: rgba(250, 204, 21, 0.12); }
+  .cell.filled { cursor: default; }
+
+  .cell.p1-letter { color: var(--p1); }
+  .cell.p2-letter { color: var(--p2); }
+
+  .cell.last-move {
+    box-shadow: inset 0 0 0 1.5px rgba(250, 204, 21, 0.75);
+  }
+
+  .cell.win-p1 {
+    background: rgba(255, 107, 53, 0.24);
+    border-color: var(--p1);
+    box-shadow: inset 0 0 12px rgba(255, 107, 53, 0.35);
+    animation: popWin 0.35s ease;
+  }
+
+  .cell.win-p2 {
+    background: rgba(0, 212, 255, 0.24);
+    border-color: var(--p2);
+    box-shadow: inset 0 0 12px rgba(0, 212, 255, 0.35);
+    animation: popWin 0.35s ease;
+  }
+
+  .cell.win-both {
+    background: rgba(250, 204, 21, 0.24);
+    border-color: var(--gold);
+    box-shadow: inset 0 0 12px rgba(250, 204, 21, 0.35);
+    animation: popWin 0.35s ease;
+  }
+
+  @keyframes popWin {
+    0% { transform: scale(0.92); }
+    50% { transform: scale(1.08); }
+    100% { transform: scale(1); }
+  }
+
+  /* Bottom Letter Picker + Reset */
+  .dock {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .letter-pick {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 6px;
+  }
+
+  .lbtn {
+    height: 46px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.03);
+    color: var(--text);
+    font-size: 22px;
+    font-weight: 900;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: all 0.16s;
+  }
+
+  .lbtn small { font-size: 10px; font-weight: 700; opacity: 0.7; }
+
+  .lbtn.selected {
+    background: linear-gradient(135deg, var(--gold), #f59e0b);
+    color: #050714;
+    border-color: var(--gold);
+    box-shadow: 0 4px 16px rgba(250, 204, 21, 0.35);
+    transform: translateY(-1px);
+  }
+
+  .reset-btn {
+    height: 58px;
+    padding: 0 16px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 14px;
+    background: var(--panel2);
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 900;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+  }
+  .reset-btn:active { transform: scale(0.95); }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    top: 14px;
+    left: 50%;
+    transform: translateX(-50%) translateY(-70px);
+    background: var(--gold);
+    color: #050714;
+    padding: 6px 18px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 0.08em;
+    z-index: 50;
+    transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+    pointer-events: none;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  /* Win Overlay */
+  .overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(5, 7, 20, 0.86);
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+  }
+  .overlay.show { opacity: 1; pointer-events: all; }
+
+  .win-card {
+    width: 88%;
+    max-width: 340px;
+    background: var(--panel);
+    border: 1.5px solid var(--gold);
+    border-radius: 22px;
+    padding: 28px 22px;
+    text-align: center;
+    box-shadow: 0 0 40px rgba(250, 204, 21, 0.22);
+    transform: scale(0.88);
+    transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .overlay.show .win-card { transform: scale(1); }
+
+  .win-emoji { font-size: 42px; margin-bottom: 6px; }
+  .win-title {
+    font-size: 26px;
+    font-weight: 900;
+    background: linear-gradient(135deg, var(--p1), var(--gold), var(--p2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .win-sub { font-size: 12px; color: var(--dim); margin: 6px 0 18px; font-weight: 600; }
+  .win-scores {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-bottom: 20px;
+    font-size: 20px;
+    font-weight: 900;
+  }
+  .btn-play {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(90deg, var(--gold), #f59e0b);
+    color: #050714;
+    font-size: 14px;
+    font-weight: 900;
+    cursor: pointer;
+  }
+</style>
+</head>
+<body>
+
+<div class="toast" id="toast">✦ +1 SOS! LANJUT ✦</div>
+
+<div class="app">
+  <!-- Scoreboard -->
+  <div class="scores">
+    <div class="pcard p1 active" id="card1">
+      <div class="pmeta">
+        <span class="plbl" id="p1Lbl">KAMU</span>
+        <span class="pname">MERAH</span>
+      </div>
+      <div class="pscore" id="score1">0</div>
+    </div>
+
+    <div class="vs-box">
+      <button type="button" class="mode-pill" id="wordModeBtn" title="Ganti Kata SOS / NUN">S·O·S</button>
+    </div>
+
+    <div class="pcard p2" id="card2">
+      <div class="pmeta">
+        <span class="plbl" id="p2Lbl">AI SEDANG</span>
+        <span class="pname" id="p2Name">BOT BIRU</span>
+      </div>
+      <div class="pscore" id="score2">0</div>
+    </div>
+  </div>
+
+  <!-- AI Level & Grid Size -->
+  <div class="bar">
+    <div class="seg" id="levelSeg">
+      <button type="button" class="seg-btn" data-lvl="easy">Mudah</button>
+      <button type="button" class="seg-btn on" data-lvl="medium">Sedang</button>
+      <button type="button" class="seg-btn" data-lvl="hard">Pro AI</button>
+      <button type="button" class="seg-btn" data-lvl="pvp">2P</button>
+    </div>
+    <select class="size-sel" id="sizeSel" aria-label="Ukuran Papan">
+      <option value="5">5×5</option>
+      <option value="6" selected>6×6</option>
+      <option value="7">7×7</option>
+      <option value="8">8×8</option>
+    </select>
+  </div>
+
+  <!-- Status -->
+  <div class="status" id="statusBar">Pilih huruf S atau O, lalu ketuk kotak kosong</div>
+
+  <!-- Board -->
+  <div class="board-wrap">
+    <div class="board" id="board"></div>
+  </div>
+
+  <!-- Bottom Letter Selector & Reset -->
+  <div class="dock">
+    <div class="letter-pick">
+      <button type="button" class="lbtn selected" id="btnL1"><span id="lblL1">S</span><small>Huruf 1</small></button>
+      <button type="button" class="lbtn" id="btnL2"><span id="lblL2">O</span><small>Huruf 2</small></button>
+    </div>
+    <button type="button" class="reset-btn" id="resetBtn">
+      <span style="font-size:17px;">↺</span>
+      <span>ULANG</span>
+    </button>
+  </div>
+</div>
+
+<!-- Win Overlay -->
+<div class="overlay" id="winOverlay">
+  <div class="win-card">
+    <div class="win-emoji" id="winEmoji">🏆</div>
+    <div class="win-title" id="winTitle">KAMU MENANG!</div>
+    <div class="win-sub" id="winSub">Papan penuh — strategi mantap!</div>
+    <div class="win-scores" id="winScores"></div>
+    <button type="button" class="btn-play" id="playAgainBtn">MAIN LAGI</button>
+  </div>
+</div>
+
+<script>
+(() => {
+  const DIRS = [[0, 1], [1, 0], [1, 1], [1, -1]];
+  const WORDS = {
+    SOS: { a: 'S', b: 'O', label: 'S·O·S', name: 'SOS' },
+    NUN: { a: 'N', b: 'U', label: 'N·U·N', name: 'NUN' }
+  };
+
+  let wordKey = 'SOS';
+  let level = 'medium'; // easy | medium | hard | pvp
+  let size = 6;
+  let grid = [];
+  let owner = [];
+  let winOwner = {}; // "r,c" -> 1 | 2 | 3 (both)
+  let scoredTriples = new Set();
+  let currentPlayer = 1;
+  let selectedIdx = 0; // 0 => a ('S'/'N'), 1 => b ('O'/'U')
+  let score1 = 0, score2 = 0;
+  let lastMove = null;
+  let gameOver = false;
+  let aiThinking = false;
+  let aiTimer = null;
+  let toastTimer = null;
+
+  const boardEl = document.getElementById('board');
+  const statusEl = document.getElementById('statusBar');
+  const score1El = document.getElementById('score1');
+  const score2El = document.getElementById('score2');
+  const card1El = document.getElementById('card1');
+  const card2El = document.getElementById('card2');
+  const p1LblEl = document.getElementById('p1Lbl');
+  const p2LblEl = document.getElementById('p2Lbl');
+  const p2NameEl = document.getElementById('p2Name');
+  const wordModeBtn = document.getElementById('wordModeBtn');
+  const btnL1 = document.getElementById('btnL1');
+  const btnL2 = document.getElementById('btnL2');
+  const lblL1 = document.getElementById('lblL1');
+  const lblL2 = document.getElementById('lblL2');
+  const sizeSel = document.getElementById('sizeSel');
+  const toastEl = document.getElementById('toast');
+  const winOverlay = document.getElementById('winOverlay');
+
+  function letters() {
+    return WORDS[wordKey];
+  }
+
+  function currentLetter() {
+    const w = letters();
+    return selectedIdx === 0 ? w.a : w.b;
+  }
+
+  function selectLetter(idx) {
+    selectedIdx = idx;
+    btnL1.classList.toggle('selected', idx === 0);
+    btnL2.classList.toggle('selected', idx === 1);
+  }
+
+  function updateLabels() {
+    const w = letters();
+    wordModeBtn.textContent = w.label;
+    lblL1.textContent = w.a;
+    lblL2.textContent = w.b;
+
+    if (level === 'pvp') {
+      p1LblEl.textContent = 'PEMAIN 1';
+      p2LblEl.textContent = 'PEMAIN 2';
+      p2NameEl.textContent = 'BIRU';
+    } else {
+      p1LblEl.textContent = 'KAMU';
+      const lvlName = level === 'easy' ? 'AI MUDAH' : level === 'hard' ? 'AI PRO' : 'AI SEDANG';
+      p2LblEl.textContent = lvlName;
+      p2NameEl.textContent = 'BOT BIRU';
+    }
+  }
+
+  function initGame() {
+    if (aiTimer) { clearTimeout(aiTimer); aiTimer = null; }
+    aiThinking = false;
+    size = parseInt(sizeSel.value, 10) || 6;
+    grid = Array.from({ length: size }, () => Array(size).fill(''));
+    owner = Array.from({ length: size }, () => Array(size).fill(0));
+    winOwner = {};
+    scoredTriples = new Set();
+    currentPlayer = 1;
+    score1 = 0;
+    score2 = 0;
+    lastMove = null;
+    gameOver = false;
+    winOverlay.classList.remove('show');
+    updateLabels();
+    updateScores();
+    updateTurnUI();
+    renderBoard();
+  }
+
+  function countNewWordsAt(boardRef, r, c, ch) {
+    const w = letters();
+    const prev = boardRef[r][c];
+    boardRef[r][c] = ch;
+    const found = [];
+
+    for (const [dr, dc] of DIRS) {
+      for (let start = -2; start <= 0; start++) {
+        const r0 = r + start * dr, c0 = c + start * dc;
+        const r1 = r + (start + 1) * dr, c1 = c + (start + 1) * dc;
+        const r2 = r + (start + 2) * dr, c2 = c + (start + 2) * dc;
+        if (r0 < 0 || r0 >= size || c0 < 0 || c0 >= size) continue;
+        if (r2 < 0 || r2 >= size || c2 < 0 || c2 >= size) continue;
+        if (boardRef[r0][c0] === w.a && boardRef[r1][c1] === w.b && boardRef[r2][c2] === w.a) {
+          const pts = [[r0, c0], [r1, c1], [r2, c2]];
+          const key = pts.map(([rr, cc]) => `${rr},${cc}`).sort().join('|');
+          if (!scoredTriples.has(key)) {
+            found.push({ key, cells: pts });
+          }
+        }
+      }
+    }
+
+    boardRef[r][c] = prev;
+    return found;
+  }
+
+  function givesOpponentImmediatePoint(r, c, ch) {
+    const w = letters();
+    grid[r][c] = ch;
+    let danger = false;
+    // Only need to check empty cells within distance 2 of (r,c)
+    for (let dr = -2; dr <= 2 && !danger; dr++) {
+      for (let dc = -2; dc <= 2 && !danger; dc++) {
+        const nr = r + dr, nc = c + dc;
+        if (nr < 0 || nr >= size || nc < 0 || nc >= size) continue;
+        if (grid[nr][nc] !== '') continue;
+        if (countNewWordsAt(grid, nr, nc, w.a).length > 0 || countNewWordsAt(grid, nr, nc, w.b).length > 0) {
+          danger = true;
+        }
+      }
+    }
+    grid[r][c] = '';
+    return danger;
+  }
+
+  function pickAiMove() {
+    const w = letters();
+    const empties = [];
+    for (let r = 0; r < size; r++) {
+      for (let c = 0; c < size; c++) {
+        if (!grid[r][c]) empties.push([r, c]);
+      }
+    }
+    if (!empties.length) return null;
+
+    // Collect all immediate scoring moves
+    const scoringMoves = [];
+    for (const [r, c] of empties) {
+      for (const ch of [w.a, w.b]) {
+        const pts = countNewWordsAt(grid, r, c, ch).length;
+        if (pts > 0) scoringMoves.push({ r, c, ch, pts });
+      }
+    }
+
+    // 1. EASY: 35% chance to take scoring move, otherwise random
+    if (level === 'easy') {
+      if (scoringMoves.length && Math.random() < 0.35) {
+        return scoringMoves[Math.floor(Math.random() * scoringMoves.length)];
+      }
+      const [r, c] = empties[Math.floor(Math.random() * empties.length)];
+      return { r, c, ch: Math.random() < 0.5 ? w.a : w.b };
+    }
+
+    // 2. MEDIUM & HARD: always take highest-scoring move if available
+    if (scoringMoves.length) {
+      scoringMoves.sort((a, b) => b.pts - a.pts);
+      const topPts = scoringMoves[0].pts;
+      const bests = scoringMoves.filter(m => m.pts === topPts);
+      return bests[Math.floor(Math.random() * bests.length)];
+    }
+
+    // 3. No immediate score: evaluate safe moves (that don't feed opponent)
+    const safeMoves = [];
+    const allMoves = [];
+    const mid = (size - 1) / 2;
+
+    for (const [r, c] of empties) {
+      for (const ch of [w.a, w.b]) {
+        const move = { r, c, ch, dist: Math.abs(r - mid) + Math.abs(c - mid) };
+        allMoves.push(move);
+        if (!givesOpponentImmediatePoint(r, c, ch)) {
+          safeMoves.push(move);
+        }
+      }
+    }
+
+    if (level === 'medium') {
+      if (safeMoves.length && Math.random() < 0.65) {
+        return safeMoves[Math.floor(Math.random() * safeMoves.length)];
+      }
+      return allMoves[Math.floor(Math.random() * allMoves.length)];
+    }
+
+    // HARD (Pro AI): strictly prefer safe moves; prefer edge/balanced cells; if all unsafe, pick least-feed move
+    if (safeMoves.length) {
+      safeMoves.sort((a, b) => a.dist - b.dist);
+      const pool = safeMoves.slice(0, Math.max(1, Math.ceil(safeMoves.length * 0.45)));
+      return pool[Math.floor(Math.random() * pool.length)];
+    }
+
+    // All moves feed opponent: minimize max points opponent can immediately get
+    let bestFallback = allMoves[0];
+    let minDamage = 999;
+    for (const m of allMoves) {
+      grid[m.r][m.c] = m.ch;
+      let maxOpp = 0;
+      for (const [er, ec] of empties) {
+        if (er === m.r && ec === m.c) continue;
+        const pA = countNewWordsAt(grid, er, ec, w.a).length;
+        const pB = countNewWordsAt(grid, er, ec, w.b).length;
+        if (pA > maxOpp) maxOpp = pA;
+        if (pB > maxOpp) maxOpp = pB;
+      }
+      grid[m.r][m.c] = '';
+      if (maxOpp < minDamage) {
+        minDamage = maxOpp;
+        bestFallback = m;
+      }
+    }
+    return bestFallback;
+  }
+
+  function placeMove(r, c, ch) {
+    if (gameOver || grid[r][c]) return;
+
+    const hits = countNewWordsAt(grid, r, c, ch);
+    grid[r][c] = ch;
+    owner[r][c] = currentPlayer;
+    lastMove = `${r},${c}`;
+
+    const pts = hits.length;
+    if (pts > 0) {
+      for (const h of hits) {
+        scoredTriples.add(h.key);
+        for (const [rr, cc] of h.cells) {
+          const ck = `${rr},${cc}`;
+          const prevW = winOwner[ck] || 0;
+          winOwner[ck] = prevW === 0 ? currentPlayer : (prevW === currentPlayer ? currentPlayer : 3);
+        }
+      }
+      if (currentPlayer === 1) score1 += pts;
+      else score2 += pts;
+      showToast(currentPlayer, pts);
+    }
+
+    updateScores();
+
+    const full = grid.every(row => row.every(v => v !== ''));
+    if (full) {
+      gameOver = true;
+      renderBoard();
+      finishGame();
+      return;
+    }
+
+    // Classic SOS rule: scoring grants an extra turn!
+    if (pts === 0) {
+      currentPlayer = currentPlayer === 1 ? 2 : 1;
+    }
+
+    updateTurnUI(pts > 0 ? currentPlayer : 0);
+    renderBoard();
+
+    if (!gameOver && level !== 'pvp' && currentPlayer === 2) {
+      scheduleAiTurn();
+    }
+  }
+
+  function scheduleAiTurn() {
+    aiThinking = true;
+    const delay = level === 'hard' ? 420 : 340;
+    aiTimer = setTimeout(() => {
+      aiThinking = false;
+      if (gameOver || currentPlayer !== 2) return;
+      const m = pickAiMove();
+      if (m) placeMove(m.r, m.c, m.ch);
+    }, delay);
+  }
+
+  function renderBoard() {
+    boardEl.style.gridTemplateColumns = `repeat(${size}, 1fr)`;
+    boardEl.style.gridTemplateRows = `repeat(${size}, 1fr)`;
+    const fontSize = size <= 5 ? '28px' : size === 6 ? '24px' : size === 7 ? '20px' : '17px';
+    boardEl.innerHTML = '';
+
+    for (let r = 0; r < size; r++) {
+      for (let c = 0; c < size; c++) {
+        const cell = document.createElement('button');
+        cell.type = 'button';
+        cell.className = 'cell';
+        cell.style.fontSize = fontSize;
+        const val = grid[r][c];
+        const key = `${r},${c}`;
+
+        if (val) {
+          cell.classList.add('filled', owner[r][c] === 1 ? 'p1-letter' : 'p2-letter');
+          cell.textContent = val;
+          if (lastMove === key) cell.classList.add('last-move');
+          const wo = winOwner[key];
+          if (wo === 1) cell.classList.add('win-p1');
+          else if (wo === 2) cell.classList.add('win-p2');
+          else if (wo === 3) cell.classList.add('win-both');
+        } else {
+          cell.addEventListener('click', () => {
+            if (gameOver || aiThinking) return;
+            if (level !== 'pvp' && currentPlayer === 2) return;
+            placeMove(r, c, currentLetter());
+          });
+        }
+        boardEl.appendChild(cell);
+      }
+    }
+  }
+
+  function updateScores() {
+    score1El.textContent = score1;
+    score2El.textContent = score2;
+  }
+
+  function updateTurnUI(bonusPlayer = 0) {
+    card1El.classList.toggle('active', currentPlayer === 1);
+    card2El.classList.toggle('active', currentPlayer === 2);
+    statusEl.classList.remove('hit-p1', 'hit-p2');
+    const w = letters();
+
+    if (bonusPlayer === 1) {
+      statusEl.classList.add('hit-p1');
+      statusEl.textContent = `🎯 ${w.name}! Giliran bonus untuk ${level === 'pvp' ? 'Pemain 1' : 'Kamu'}!`;
+      return;
+    }
+    if (bonusPlayer === 2) {
+      statusEl.classList.add('hit-p2');
+      statusEl.textContent = `⚡ ${w.name}! ${level === 'pvp' ? 'Pemain 2' : 'Bot AI'} dapat giliran bonus!`;
+      return;
+    }
+
+    if (currentPlayer === 1) {
+      statusEl.textContent = `${level === 'pvp' ? 'Giliran Pemain 1' : 'Giliran Kamu'} — pilih ${w.a} atau ${w.b}`;
+    } else {
+      statusEl.textContent = level === 'pvp'
+        ? `Giliran Pemain 2 — pilih ${w.a} atau ${w.b}`
+        : '🤖 AI sedang berpikir...';
+    }
+  }
+
+  function showToast(player, pts) {
+    const w = letters();
+    toastEl.textContent = `✦ +${pts} ${w.name}! LANJUT ✦`;
+    toastEl.style.background = player === 1 ? 'var(--p1)' : 'var(--p2)';
+    toastEl.style.color = '#050714';
+    toastEl.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove('show'), 1400);
+  }
+
+  function finishGame() {
+    const emojiEl = document.getElementById('winEmoji');
+    const titleEl = document.getElementById('winTitle');
+    const subEl = document.getElementById('winSub');
+    const scoresEl = document.getElementById('winScores');
+
+    const p1Label = level === 'pvp' ? 'PEMAIN 1' : 'KAMU';
+    const p2Label = level === 'pvp' ? 'PEMAIN 2' : 'BOT AI';
+    const lvlBonus = level === 'hard' ? 300 : level === 'medium' ? 150 : 50;
+
+    if (score1 > score2) {
+      emojiEl.textContent = '🏆';
+      titleEl.textContent = `${p1Label} MENANG!`;
+      subEl.textContent = level === 'pvp' ? 'Strategi Merah tak terbendung!' : `Berhasil mengalahkan ${p2LblEl.textContent}!`;
+      const finalScore = score1 * 100 + (level === 'pvp' ? 0 : lvlBonus);
+      try {
+        window.NufatGamesBridge?.postMessage(JSON.stringify({
+          event: 'score',
+          gameId: 'sos-ai',
+          score: finalScore
+        }));
+      } catch (_) {}
+    } else if (score2 > score1) {
+      emojiEl.textContent = level === 'pvp' ? '🏆' : '🤖';
+      titleEl.textContent = `${p2Label} MENANG!`;
+      subEl.textContent = level === 'pvp' ? 'Strategi Biru memimpin!' : 'Coba lagi dan patahkan pola AI!';
+      if (score1 > 0) {
+        try {
+          window.NufatGamesBridge?.postMessage(JSON.stringify({
+            event: 'score',
+            gameId: 'sos-ai',
+            score: score1 * 100
+          }));
+        } catch (_) {}
+      }
+    } else {
+      emojiEl.textContent = '🤝';
+      titleEl.textContent = 'HASIL SERI!';
+      subEl.textContent = 'Pertarungan imbang sampai kotak terakhir!';
+      if (score1 > 0) {
+        try {
+          window.NufatGamesBridge?.postMessage(JSON.stringify({
+            event: 'score',
+            gameId: 'sos-ai',
+            score: score1 * 100
+          }));
+        } catch (_) {}
+      }
+    }
+
+    scoresEl.innerHTML = `<span style="color:var(--p1)">${p1Label}: ${score1}</span><span style="color:var(--dim)">—</span><span style="color:var(--p2)">${p2Label}: ${score2}</span>`;
+    setTimeout(() => winOverlay.classList.add('show'), 280);
+  }
+
+  // Event Bindings
+  btnL1.addEventListener('click', () => selectLetter(0));
+  btnL2.addEventListener('click', () => selectLetter(1));
+  sizeSel.addEventListener('change', initGame);
+  document.getElementById('resetBtn').addEventListener('click', initGame);
+  document.getElementById('playAgainBtn').addEventListener('click', initGame);
+
+  wordModeBtn.addEventListener('click', () => {
+    wordKey = wordKey === 'SOS' ? 'NUN' : 'SOS';
+    initGame();
+  });
+
+  document.getElementById('levelSeg').addEventListener('click', e => {
+    const btn = e.target.closest('.seg-btn');
+    if (!btn) return;
+    level = btn.dataset.lvl;
+    document.querySelectorAll('#levelSeg .seg-btn').forEach(b => b.classList.toggle('on', b === btn));
+    initGame();
+  });
+
+  initGame();
+})();
+</script>
+</body>
+</html>

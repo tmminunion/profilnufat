@@ -1,7 +1,23 @@
 {
-  "version": 7,
+  "version": 8,
   "updated_at": "2026-11-28",
   "games": [
+    {
+      "id": "sos-ai",
+      "title": "SOS AI",
+      "genre": "Board Strategi AI",
+      "description": "Bentuk kata SOS (atau mode NUN) lawan AI 3 level (Mudah, Sedang, Pro AI) atau 2 Pemain di papan 5x5 hingga 8x8!",
+      "url": "https://nufat.id/games/sos-ai/",
+      "accent": "#FF6B35",
+      "tags": [
+        "WebView",
+        "Board",
+        "AI",
+        "Puzzle"
+      ],
+      "active": true,
+      "emoji": "🎯"
+    },
     {
       "id": "neon-stack",
       "title": "NEON STACK",
