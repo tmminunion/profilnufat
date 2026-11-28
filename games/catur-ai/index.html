@@ -7,13 +7,12 @@
 <style>
   :root {
     --cream: #f5edd6;
-    --dark: #140f08;
-    --brown-dark: #3d1f00;
-    --gold: #c9993a;
-    --gold-light: #e8c46a;
-    --square-light: #f0d9b5;
-    --square-dark: #b58863;
-    --cell: min(10.5vw, 48px);
+    --dark: #120e09;
+    --gold: #d4a442;
+    --gold-light: #f0cf7b;
+    --square-light: #efe2c8;
+    --square-dark: #9c704c;
+    --cell: min(10.6vw, 48px);
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
@@ -23,24 +22,22 @@
     min-height: 100dvh;
     background: var(--dark);
     color: var(--cream);
-    font-family: Georgia, 'Times New Roman', ui-serif, serif;
+    font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    background-image:
-      radial-gradient(ellipse at 20% 50%, #3d1f0030 0%, transparent 60%),
-      radial-gradient(ellipse at 80% 20%, #7b4a1e18 0%, transparent 50%);
+    background-image: radial-gradient(ellipse at 50% 0%, #3d240b38 0%, transparent 65%);
     padding: 8px 6px 14px;
     overflow-x: hidden;
   }
 
   .mode-bar {
     display: flex;
-    gap: 6px;
+    gap: 5px;
     margin-bottom: 8px;
-    background: #ffffff0a;
-    border: 1px solid #c9993a40;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(212,164,66,0.3);
     border-radius: 10px;
     padding: 4px;
     width: 100%;
@@ -52,16 +49,15 @@
     background: transparent;
     border: 1px solid transparent;
     color: var(--cream);
-    font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
     font-size: 11.5px;
     font-weight: 800;
     padding: 7px 6px;
     cursor: pointer;
     border-radius: 7px;
-    transition: all 0.2s;
-    opacity: 0.72;
+    transition: all 0.18s;
+    opacity: 0.7;
   }
-  .mode-btn.active { background: var(--gold); color: var(--dark); border-color: var(--gold); opacity: 1; }
+  .mode-btn.active { background: var(--gold); color: var(--dark); opacity: 1; }
 
   .status-bar {
     display: flex;
@@ -71,7 +67,6 @@
     margin-bottom: 6px;
     width: 100%;
     max-width: 420px;
-    font-family: ui-sans-serif, system-ui, sans-serif;
     font-size: 12px;
   }
 
@@ -79,11 +74,11 @@
     display: flex;
     align-items: center;
     gap: 7px;
-    background: #ffffff0a;
-    border: 1px solid #c9993a38;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(212,164,66,0.32);
     border-radius: 8px;
     padding: 5px 10px;
-    font-weight: 700;
+    font-weight: 800;
   }
 
   .turn-dot {
@@ -91,14 +86,13 @@
     border-radius: 50%;
     border: 2px solid var(--gold);
   }
-  .turn-dot.white { background: #f5edd6; }
-  .turn-dot.black { background: #1a1208; }
+  .turn-dot.white { background: #ffffff; }
+  .turn-dot.black { background: #18181b; }
 
   #status-msg {
     color: var(--gold-light);
-    font-style: italic;
     font-weight: 700;
-    font-size: 12.5px;
+    font-size: 12px;
     text-align: right;
   }
 
@@ -112,33 +106,42 @@
     align-items: center;
     justify-content: space-between;
     padding: 2px 4px;
-    min-height: 22px;
+    min-height: 24px;
   }
 
   .player-label {
-    font-family: ui-sans-serif, system-ui, sans-serif;
     font-size: 11px;
     font-weight: 800;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
     color: var(--gold-light);
-    opacity: 0.85;
+    display: flex;
+    align-items: center;
+    gap: 6px;
   }
 
-  .captured-bar {
-    font-size: 15px;
-    letter-spacing: 1px;
-    color: var(--cream);
-    opacity: 0.9;
+  .swatch {
+    width: 10px; height: 10px; border-radius: 3px; display: inline-block;
   }
+  .swatch.w { background: #ffffff; border: 1px solid #333; }
+  .swatch.b { background: #18181b; border: 1px solid #9ca3af; }
+
+  .captured-bar {
+    display: flex;
+    align-items: center;
+    gap: 1px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+  .captured-bar svg { width: 17px; height: 17px; }
 
   .board-wrap {
     position: relative;
     padding: 6px;
-    background: linear-gradient(145deg, #3d1f00, #1a1208);
+    background: linear-gradient(145deg, #2d1a08, #160e06);
     border: 2px solid var(--gold);
-    border-radius: 8px;
-    box-shadow: 0 0 0 1px #c9993a44, 0 16px 40px #00000088;
+    border-radius: 10px;
+    box-shadow: 0 14px 36px rgba(0,0,0,0.65);
     margin: 3px 0;
   }
 
@@ -146,17 +149,13 @@
 
   .rank-labels {
     display: flex; flex-direction: column; justify-content: space-around;
-    padding: 0 4px 0 1px; font-size: 10px; color: var(--gold); opacity: 0.78;
-    font-family: ui-sans-serif, system-ui, sans-serif;
-    font-weight: 700;
+    padding: 0 4px 0 1px; font-size: 10px; color: var(--gold); opacity: 0.8; font-weight: 700;
   }
   .rank-labels span { height: var(--cell); display: flex; align-items: center; }
 
   .file-labels {
     display: flex; justify-content: space-around;
-    padding: 3px 0 0; font-size: 10px; color: var(--gold); opacity: 0.78;
-    font-family: ui-sans-serif, system-ui, sans-serif;
-    font-weight: 700;
+    padding: 3px 0 0; font-size: 10px; color: var(--gold); opacity: 0.8; font-weight: 700;
   }
   .file-labels span { width: var(--cell); text-align: center; }
 
@@ -164,40 +163,39 @@
     display: grid;
     grid-template-columns: repeat(8, var(--cell));
     grid-template-rows: repeat(8, var(--cell));
-    border: 1px solid #c9993a66;
+    border-radius: 4px;
+    overflow: hidden;
+    border: 1px solid rgba(212,164,66,0.45);
   }
 
   .cell {
     width: var(--cell); height: var(--cell);
     display: flex; align-items: center; justify-content: center;
     cursor: pointer; position: relative;
-    font-size: calc(var(--cell) * 0.68);
-    line-height: 1;
   }
   .cell.light { background: var(--square-light); }
   .cell.dark  { background: var(--square-dark); }
-  .cell.selected::after { content:''; position:absolute; inset:0; background:#7fc97f88; }
-  .cell.move-hint::after {
-    content:''; position:absolute; width:34%; height:34%; border-radius:50%;
-    background:#00000038; top:50%; left:50%; transform:translate(-50%,-50%);
-  }
-  .cell.capture-hint::after { content:''; position:absolute; inset:2px; border:3px solid #ef4444aa; border-radius:50%; }
-  .cell.last-move { background:#cdd91a88 !important; }
-  .cell.ai-from, .cell.ai-to { background:#ff990066 !important; }
+  .cell.last-move.light { background: #e8e28a; }
+  .cell.last-move.dark  { background: #b8a846; }
+  .cell.selected { background: #6ee7b7 !important; }
+  .cell.ai-from, .cell.ai-to { background: #f59e0b99 !important; }
 
-  .piece {
-    position: relative; z-index: 2; transition: transform 0.08s;
-    pointer-events: none; line-height: 1;
+  .cell.move-hint::after {
+    content: ''; position: absolute; width: 32%; height: 32%; border-radius: 50%;
+    background: rgba(15, 23, 42, 0.28); z-index: 3;
   }
-  .piece.white-piece {
-    color: #ffffff;
-    -webkit-text-stroke: 1.2px #222;
-    text-shadow: 0 1px 4px rgba(0,0,0,0.85);
+  .cell.capture-hint::after {
+    content: ''; position: absolute; inset: 3px; border: 3px solid rgba(239, 68, 68, 0.85);
+    border-radius: 50%; z-index: 3;
   }
-  .piece.black-piece {
-    color: #111111;
-    -webkit-text-stroke: 0.8px #444;
-    text-shadow: 0 1px 2px rgba(255,255,255,0.22);
+
+  .piece-svg {
+    width: 84%;
+    height: 84%;
+    position: relative;
+    z-index: 2;
+    pointer-events: none;
+    filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.35));
   }
 
   .controls {
@@ -207,40 +205,40 @@
 
   .ctrl-btn {
     flex: 1;
-    background: #ffffff08; border: 1px solid var(--gold);
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(212,164,66,0.7);
     color: var(--gold-light);
-    font-family: ui-sans-serif, system-ui, sans-serif;
     font-size: 12px; font-weight: 800; letter-spacing: 0.08em;
     padding: 9px 12px; cursor: pointer;
-    text-transform: uppercase; transition: all 0.18s; border-radius: 10px;
+    text-transform: uppercase; border-radius: 10px;
   }
   .ctrl-btn:active { transform: scale(0.97); }
-  .ctrl-btn:disabled { opacity: 0.38; cursor: not-allowed; }
+  .ctrl-btn:disabled { opacity: 0.35; cursor: not-allowed; }
 
   .modal {
     display: none; position: fixed; inset: 0;
-    background: #000000cc; z-index: 100;
+    background: rgba(0,0,0,0.8); z-index: 100;
     align-items: center; justify-content: center;
     padding: 20px;
   }
   .modal.show { display: flex; }
 
   .modal-box {
-    background: linear-gradient(145deg, #3d1f00, #1a1208);
+    background: linear-gradient(145deg, #2d1a08, #160e06);
     border: 2px solid var(--gold); border-radius: 14px;
-    padding: 24px 22px; text-align: center;
-    width: 100%; max-width: 320px;
-    box-shadow: 0 20px 60px #000000aa;
-    animation: popIn 0.28s cubic-bezier(0.34,1.56,0.64,1);
+    padding: 22px 20px; text-align: center;
+    width: 100%; max-width: 310px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.75);
   }
-  @keyframes popIn { from{transform:scale(0.8);opacity:0} to{transform:scale(1);opacity:1} }
-  .modal-box h2 { font-size: 26px; color: var(--gold-light); margin-bottom: 6px; }
-  .modal-box p { color: var(--cream); opacity: 0.85; font-size: 14px; margin-bottom: 16px; font-family: ui-sans-serif, system-ui, sans-serif; }
+  .modal-box h2 { font-size: 22px; font-weight: 900; color: var(--gold-light); margin-bottom: 6px; }
+  .modal-box p { color: var(--cream); opacity: 0.85; font-size: 13.5px; margin-bottom: 16px; }
   .prom-options { display: flex; gap: 10px; justify-content: center; }
   .prom-btn {
-    font-size: 32px; padding: 6px 12px; cursor: pointer;
-    background: #ffffff10; border: 1px solid var(--gold); border-radius: 8px; color: var(--cream);
+    width: 56px; height: 56px; padding: 6px; cursor: pointer;
+    background: rgba(255,255,255,0.1); border: 1.5px solid var(--gold); border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
   }
+  .prom-btn svg { width: 40px; height: 40px; }
 </style>
 </head>
 <body>
@@ -254,13 +252,13 @@
 <div class="status-bar">
   <div class="turn-indicator">
     <div class="turn-dot white" id="turn-dot"></div>
-    <span id="turn-text">Giliran Kamu ♟</span>
+    <span id="turn-text">Giliran Kamu</span>
   </div>
   <div id="status-msg">Mulai Permainan</div>
 </div>
 
 <div class="meta-row">
-  <div class="player-label" id="top-label">🤖 Komputer (Hitam)</div>
+  <div class="player-label" id="top-label"><span class="swatch b"></span> Easy AI (Hitam)</div>
   <div class="captured-bar" id="captured-black"></div>
 </div>
 
@@ -275,7 +273,7 @@
 </div>
 
 <div class="meta-row">
-  <div class="player-label" id="bot-label">♟ Kamu (Putih)</div>
+  <div class="player-label" id="bot-label"><span class="swatch w"></span> Kamu (Putih)</div>
   <div class="captured-bar" id="captured-white"></div>
 </div>
 
@@ -301,10 +299,68 @@
 </div>
 
 <script>
-const PIECES = {
-  wK:'♔',wQ:'♕',wR:'♖',wB:'♗',wN:'♘',wP:'♙',
-  bK:'♔',bQ:'♕',bR:'♖',bB:'♗',bN:'♘',bP:'♙'
-};
+// Crisp solid Staunton SVG pieces: pure white (#ffffff) with dark outline vs solid obsidian (#18181b) with crisp light detail
+function pieceSvg(code) {
+  const isW = code[0] === 'w';
+  const type = code[1];
+  const fill = isW ? '#ffffff' : '#18181b';
+  const stroke = isW ? '#1c1917' : '#09090b';
+  const detail = isW ? '#1c1917' : '#e4e4e7';
+  const sw = isW ? '2.1' : '1.6';
+
+  let shapes = '';
+  if (type === 'P') {
+    shapes = `
+      <circle cx="22.5" cy="13.5" r="5.5" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>
+      <path d="M16.5 23.5c0-3 2.5-5 6-5s6 2 6 5c0 2.2-1 4.2-2.2 5.8h-7.6c-1.2-1.6-2.2-3.6-2.2-5.8z" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>
+      <path d="M12.5 36.5c0-3.5 4.2-6 10-6s10 2.5 10 6v2H12.5v-2z" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>
+      <line x1="15.5" y1="35.5" x2="29.5" y2="35.5" stroke="${detail}" stroke-width="1.3" stroke-linecap="round"/>
+    `;
+  } else if (type === 'R') {
+    shapes = `
+      <path d="M11 10h4.5v3.5h4.5V10h5v3.5h4.5V10H34v7.5l-3.5 3v10.5l3.5 3.5v4H11v-4l3.5-3.5V20.5l-3.5-3V10z" fill="${fill}" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="round"/>
+      <line x1="14.5" y1="20.5" x2="30.5" y2="20.5" stroke="${detail}" stroke-width="1.4"/>
+      <line x1="14.5" y1="31" x2="30.5" y2="31" stroke="${detail}" stroke-width="1.4"/>
+      <line x1="12.5" y1="35" x2="32.5" y2="35" stroke="${detail}" stroke-width="1.4"/>
+    `;
+  } else if (type === 'N') {
+    shapes = `
+      <path d="M13 38.5v-3.5l3-3c1.2-3.5 0-7.5-2.5-9.5l-2-1.5 2.5-6.5 4.5-3.5 1.5-3 3.5 2c5.5.5 10 5.2 10 12.5 0 4.5-1.5 8-3 10.5l2.5 2v3.5H13z" fill="${fill}" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="round"/>
+      <circle cx="19" cy="16.5" r="1.5" fill="${detail}"/>
+      <path d="M23.5 13c4 2 6.5 6.5 6 13" fill="none" stroke="${detail}" stroke-width="1.4" stroke-linecap="round"/>
+      <line x1="14.5" y1="35" x2="31.5" y2="35" stroke="${detail}" stroke-width="1.4"/>
+    `;
+  } else if (type === 'B') {
+    shapes = `
+      <circle cx="22.5" cy="9" r="2.6" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>
+      <path d="M14.5 24c0-6.5 3.5-11.5 8-12.5 4.5 1 8 6 8 12.5 0 3.5-1.5 6-3 7.5h-10c-1.5-1.5-3-4-3-7.5z" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>
+      <path d="M11 38.5c1.5-3.5 5-5 11.5-5s10 1.5 11.5 5H11z" fill="${fill}" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="round"/>
+      <path d="M22.5 16v7M19 19.5h7" stroke="${detail}" stroke-width="1.6" stroke-linecap="round"/>
+      <line x1="16.5" y1="29.5" x2="28.5" y2="29.5" stroke="${detail}" stroke-width="1.4"/>
+    `;
+  } else if (type === 'Q') {
+    shapes = `
+      <circle cx="9.5" cy="14" r="2.3" fill="${fill}" stroke="${stroke}" stroke-width="1.6"/>
+      <circle cx="16" cy="10.5" r="2.3" fill="${fill}" stroke="${stroke}" stroke-width="1.6"/>
+      <circle cx="22.5" cy="9" r="2.5" fill="${fill}" stroke="${stroke}" stroke-width="1.6"/>
+      <circle cx="29" cy="10.5" r="2.3" fill="${fill}" stroke="${stroke}" stroke-width="1.6"/>
+      <circle cx="35.5" cy="14" r="2.3" fill="${fill}" stroke="${stroke}" stroke-width="1.6"/>
+      <path d="M10.5 16.5l4.5 15h15l4.5-15-5.5 7-3-11-3.5 10.5-3.5-10.5-3 11-5.5-7z" fill="${fill}" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="round"/>
+      <path d="M13 31.5h19l1.5 7h-22l1.5-7z" fill="${fill}" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="round"/>
+      <line x1="14" y1="35" x2="31" y2="35" stroke="${detail}" stroke-width="1.4"/>
+    `;
+  } else if (type === 'K') {
+    shapes = `
+      <path d="M22.5 6.5v7M19 9.5h7" stroke="${isW ? '#1c1917' : '#f4f4f5'}" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M14.5 31.5c-4-4-6-9-4-13 2-4 7-4 10 1 1-2.5 3-2.5 4 0 3-5 8-5 10-1 2 4 0 9-4 13h-16z" fill="${fill}" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="round"/>
+      <path d="M13 31.5h19l1.5 7h-22l1.5-7z" fill="${fill}" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="round"/>
+      <line x1="22.5" y1="19" x2="22.5" y2="29" stroke="${detail}" stroke-width="1.5" stroke-linecap="round"/>
+      <line x1="14" y1="35" x2="31" y2="35" stroke="${detail}" stroke-width="1.4"/>
+    `;
+  }
+  return `<svg class="piece-svg" viewBox="0 0 45 45" aria-hidden="true">${shapes}</svg>`;
+}
+
 const PIECE_VAL = { P:100, N:320, B:330, R:500, Q:900, K:20000 };
 const PST = {
   P:[[0,0,0,0,0,0,0,0],[50,50,50,50,50,50,50,50],[10,10,20,30,30,20,10,10],[5,5,10,25,25,10,5,5],[0,0,0,20,20,0,0,0],[5,-5,-10,0,0,-10,-5,5],[5,10,10,-20,-20,10,10,5],[0,0,0,0,0,0,0,0]],
@@ -335,8 +391,8 @@ function setMode(mode) {
   gameMode = mode;
   ['pvp','easy','pro'].forEach(m => document.getElementById('btn-'+m).classList.toggle('active', m===mode));
   const isAI = mode !== 'pvp';
-  document.getElementById('top-label').textContent = isAI ? (mode === 'pro' ? '💀 Pro AI (Hitam)' : '🤖 Easy AI (Hitam)') : 'Hitam';
-  document.getElementById('bot-label').textContent = isAI ? '♟ Kamu (Putih)' : 'Putih';
+  document.getElementById('top-label').innerHTML = `<span class="swatch b"></span> ${isAI ? (mode === 'pro' ? 'Pro AI (Hitam)' : 'Easy AI (Hitam)') : 'Hitam'}`;
+  document.getElementById('bot-label').innerHTML = `<span class="swatch w"></span> ${isAI ? 'Kamu (Putih)' : 'Putih'}`;
   resetGame();
 }
 
@@ -374,13 +430,7 @@ function renderBoard(aiFrom=null, aiTo=null) {
     if(aiFrom&&aiFrom[0]===r&&aiFrom[1]===c) cell.classList.add('ai-from');
     if(aiTo&&aiTo[0]===r&&aiTo[1]===c) cell.classList.add('ai-to');
 
-    if(board[r][c]){
-      const piece=document.createElement('span');
-      const pcolor=board[r][c][0];
-      piece.className='piece '+(pcolor==='w'?'white-piece':'black-piece');
-      piece.textContent=PIECES[board[r][c]];
-      cell.appendChild(piece);
-    }
+    if(board[r][c]) cell.innerHTML = pieceSvg(board[r][c]);
     cell.addEventListener('click',()=>cellClick(r,c));
     boardEl.appendChild(cell);
   }
@@ -561,7 +611,7 @@ function scheduleAI() {
   document.getElementById('btn-undo').disabled=true;
   document.getElementById('status-msg').innerHTML='🤖 Berpikir<span class="thinking-dots">...</span>';
 
-  const delay = gameMode==='pro' ? 420 : 280;
+  const delay = gameMode==='pro' ? 400 : 260;
   setTimeout(async ()=>{
     const move = gameMode==='easy' ? getEasyMove() : getProMove();
     aiThinking=false;
@@ -569,7 +619,7 @@ function scheduleAI() {
     if(move){
       const [fr,fc,tr,tc,extra]=move;
       renderBoard([fr,fc],[tr,tc]);
-      await new Promise(r=>setTimeout(r,180));
+      await new Promise(r=>setTimeout(r,170));
       await makeMove(fr,fc,tr,tc,[tr,tc,extra]);
     }
   }, delay);
@@ -674,7 +724,7 @@ function askPromotion(color) {
     for(const p of ['Q','R','B','N']){
       const btn=document.createElement('button');
       btn.type='button';
-      btn.className='prom-btn'; btn.textContent=PIECES[color+p];
+      btn.className='prom-btn'; btn.innerHTML=pieceSvg(color+p);
       btn.onclick=()=>{modal.classList.remove('show');promotionResolve=null;resolve(p);};
       container.appendChild(btn);
     }
@@ -692,8 +742,8 @@ function updateStatus() {
 
   dot.className='turn-dot '+(turn==='w'?'white':'black');
 
-  if(gameMode!=='pvp') txt.textContent=turn==='w'?'Giliran Kamu ♟':'AI Berpikir 🤖';
-  else txt.textContent=turn==='w'?'Putih Jalan':'Hitam Jalan';
+  if(gameMode!=='pvp') txt.textContent=turn==='w'?'Giliran Kamu (Putih)':'AI Berpikir';
+  else txt.textContent=turn==='w'?'Giliran Putih':'Giliran Hitam';
 
   if(allMoves.length===0){
     if(inCheck){
@@ -726,9 +776,8 @@ function showGameOver(title,msg) {
 }
 
 function updateCaptured() {
-  const e=(c,t)=>PIECES[c+t];
-  document.getElementById('captured-black').textContent=capturedB.map(p=>e('b',p)).join(' ')||'';
-  document.getElementById('captured-white').textContent=capturedW.map(p=>e('w',p)).join(' ')||'';
+  document.getElementById('captured-black').innerHTML = capturedB.map(p => pieceSvg('b' + p)).join('');
+  document.getElementById('captured-white').innerHTML = capturedW.map(p => pieceSvg('w' + p)).join('');
 }
 
 resetGame();
