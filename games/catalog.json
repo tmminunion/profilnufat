@@ -1,5 +1,5 @@
 {
-  "version": 5,
+  "version": 6,
   "updated_at": "2026-11-28",
   "games": [
     {
@@ -467,6 +467,384 @@
       "tags": [
         "Puzzle",
         "Angka"
+      ],
+      "active": true
+    },
+    {
+      "id": "mem-hewan",
+      "title": "MEMORY HEWAN",
+      "genre": "Memory Match",
+      "description": "Temukan 8 pasang kartu bertema hewan dengan langkah sesedikit mungkin!",
+      "url": "https://nufat.id/games/memory-match/?theme=hewan",
+      "accent": "#F59E0B",
+      "emoji": "🦁",
+      "tags": [
+        "Memory",
+        "Santai"
+      ],
+      "active": true
+    },
+    {
+      "id": "mem-buah",
+      "title": "MEMORY BUAH",
+      "genre": "Memory Match",
+      "description": "Temukan 8 pasang kartu bertema buah dengan langkah sesedikit mungkin!",
+      "url": "https://nufat.id/games/memory-match/?theme=buah",
+      "accent": "#EF4444",
+      "emoji": "🍓",
+      "tags": [
+        "Memory",
+        "Santai"
+      ],
+      "active": true
+    },
+    {
+      "id": "mem-kuliner",
+      "title": "MEMORY KULINER",
+      "genre": "Memory Match",
+      "description": "Temukan 8 pasang kartu bertema kuliner dengan langkah sesedikit mungkin!",
+      "url": "https://nufat.id/games/memory-match/?theme=kuliner",
+      "accent": "#F97316",
+      "emoji": "🍕",
+      "tags": [
+        "Memory",
+        "Santai"
+      ],
+      "active": true
+    },
+    {
+      "id": "mem-transport",
+      "title": "MEMORY KENDARAAN",
+      "genre": "Memory Match",
+      "description": "Temukan 8 pasang kartu bertema transport dengan langkah sesedikit mungkin!",
+      "url": "https://nufat.id/games/memory-match/?theme=transport",
+      "accent": "#EAB308",
+      "emoji": "🚕",
+      "tags": [
+        "Memory",
+        "Santai"
+      ],
+      "active": true
+    },
+    {
+      "id": "mem-olahraga",
+      "title": "MEMORY OLAHRAGA",
+      "genre": "Memory Match",
+      "description": "Temukan 8 pasang kartu bertema olahraga dengan langkah sesedikit mungkin!",
+      "url": "https://nufat.id/games/memory-match/?theme=olahraga",
+      "accent": "#EA580C",
+      "emoji": "🏀",
+      "tags": [
+        "Memory",
+        "Santai"
+      ],
+      "active": true
+    },
+    {
+      "id": "mem-antariksa",
+      "title": "MEMORY ANTARIKSA",
+      "genre": "Memory Match",
+      "description": "Temukan 8 pasang kartu bertema antariksa dengan langkah sesedikit mungkin!",
+      "url": "https://nufat.id/games/memory-match/?theme=antariksa",
+      "accent": "#6366F1",
+      "emoji": "👽",
+      "tags": [
+        "Memory",
+        "Santai"
+      ],
+      "active": true
+    },
+    {
+      "id": "mem-musik",
+      "title": "MEMORY MUSIK",
+      "genre": "Memory Match",
+      "description": "Temukan 8 pasang kartu bertema musik dengan langkah sesedikit mungkin!",
+      "url": "https://nufat.id/games/memory-match/?theme=musik",
+      "accent": "#EC4899",
+      "emoji": "🎸",
+      "tags": [
+        "Memory",
+        "Santai"
+      ],
+      "active": true
+    },
+    {
+      "id": "mem-bendera",
+      "title": "MEMORY BENDERA",
+      "genre": "Memory Match",
+      "description": "Temukan 8 pasang kartu bertema bendera dengan langkah sesedikit mungkin!",
+      "url": "https://nufat.id/games/memory-match/?theme=bendera",
+      "accent": "#3B82F6",
+      "emoji": "🏁",
+      "tags": [
+        "Memory",
+        "Santai"
+      ],
+      "active": true
+    },
+    {
+      "id": "mem-cuaca",
+      "title": "MEMORY ALAM",
+      "genre": "Memory Match",
+      "description": "Temukan 8 pasang kartu bertema cuaca dengan langkah sesedikit mungkin!",
+      "url": "https://nufat.id/games/memory-match/?theme=cuaca",
+      "accent": "#06B6D4",
+      "emoji": "🌈",
+      "tags": [
+        "Memory",
+        "Santai"
+      ],
+      "active": true
+    },
+    {
+      "id": "mem-profesi",
+      "title": "MEMORY PROFESI",
+      "genre": "Memory Match",
+      "description": "Temukan 8 pasang kartu bertema profesi dengan langkah sesedikit mungkin!",
+      "url": "https://nufat.id/games/memory-match/?theme=profesi",
+      "accent": "#8B5CF6",
+      "emoji": "👨‍🚀",
+      "tags": [
+        "Memory",
+        "Santai"
+      ],
+      "active": true
+    },
+    {
+      "id": "mem-laut",
+      "title": "MEMORY LAUT",
+      "genre": "Memory Match",
+      "description": "Temukan 8 pasang kartu bertema laut dengan langkah sesedikit mungkin!",
+      "url": "https://nufat.id/games/memory-match/?theme=laut",
+      "accent": "#0EA5E9",
+      "emoji": "🐳",
+      "tags": [
+        "Memory",
+        "Santai"
+      ],
+      "active": true
+    },
+    {
+      "id": "mem-tumbuhan",
+      "title": "MEMORY FLORA",
+      "genre": "Memory Match",
+      "description": "Temukan 8 pasang kartu bertema tumbuhan dengan langkah sesedikit mungkin!",
+      "url": "https://nufat.id/games/memory-match/?theme=tumbuhan",
+      "accent": "#22C55E",
+      "emoji": "🌻",
+      "tags": [
+        "Memory",
+        "Santai"
+      ],
+      "active": true
+    },
+    {
+      "id": "mem-teknologi",
+      "title": "MEMORY TECH",
+      "genre": "Memory Match",
+      "description": "Temukan 8 pasang kartu bertema teknologi dengan langkah sesedikit mungkin!",
+      "url": "https://nufat.id/games/memory-match/?theme=teknologi",
+      "accent": "#14B8A6",
+      "emoji": "📱",
+      "tags": [
+        "Memory",
+        "Santai"
+      ],
+      "active": true
+    },
+    {
+      "id": "mem-fantasi",
+      "title": "MEMORY FANTASI",
+      "genre": "Memory Match",
+      "description": "Temukan 8 pasang kartu bertema fantasi dengan langkah sesedikit mungkin!",
+      "url": "https://nufat.id/games/memory-match/?theme=fantasi",
+      "accent": "#A855F7",
+      "emoji": "🐉",
+      "tags": [
+        "Memory",
+        "Santai"
+      ],
+      "active": true
+    },
+    {
+      "id": "mem-emosi",
+      "title": "MEMORY EMOJI",
+      "genre": "Memory Match",
+      "description": "Temukan 8 pasang kartu bertema emosi dengan langkah sesedikit mungkin!",
+      "url": "https://nufat.id/games/memory-match/?theme=emosi",
+      "accent": "#F43F5E",
+      "emoji": "🥳",
+      "tags": [
+        "Memory",
+        "Santai"
+      ],
+      "active": true
+    },
+    {
+      "id": "color-match",
+      "title": "TEBAK WARNA",
+      "genre": "Refleks Warna",
+      "description": "Pilih warna tulisan bukan katanya sebelum waktu habis!",
+      "url": "https://nufat.id/games/reflex/?mode=color-match",
+      "accent": "#EC4899",
+      "emoji": "🎨",
+      "tags": [
+        "Refleks",
+        "Otak"
+      ],
+      "active": true
+    },
+    {
+      "id": "reaction-tap",
+      "title": "TES REFLEKS",
+      "genre": "Kecepatan Tangan",
+      "description": "Tap secepat mungkin saat layar berubah hijau (ukur milidetik)!",
+      "url": "https://nufat.id/games/reflex/?mode=reaction-tap",
+      "accent": "#10B981",
+      "emoji": "⚡",
+      "tags": [
+        "Refleks",
+        "Otak"
+      ],
+      "active": true
+    },
+    {
+      "id": "odd-one-out",
+      "title": "CARI YANG BEDA",
+      "genre": "Ketelitian Mata",
+      "description": "Temukan 1 emoji yang berbeda di grid 4x4 secepat mungkin!",
+      "url": "https://nufat.id/games/reflex/?mode=odd-one-out",
+      "accent": "#F59E0B",
+      "emoji": "👀",
+      "tags": [
+        "Refleks",
+        "Otak"
+      ],
+      "active": true
+    },
+    {
+      "id": "number-order",
+      "title": "URUT ANGKA 1-25",
+      "genre": "Tabel Schulte",
+      "description": "Ketuk angka 1 sampai 25 berurutan untuk melatih fokus mata!",
+      "url": "https://nufat.id/games/reflex/?mode=number-order",
+      "accent": "#38BDF8",
+      "emoji": "🔢",
+      "tags": [
+        "Refleks",
+        "Otak"
+      ],
+      "active": true
+    },
+    {
+      "id": "true-false-math",
+      "title": "BENAR / SALAH",
+      "genre": "Hitung Cepat",
+      "description": "Tentukan persamaan matematika benar atau salah dalam 30 detik!",
+      "url": "https://nufat.id/games/reflex/?mode=true-false-math",
+      "accent": "#22C55E",
+      "emoji": "✅",
+      "tags": [
+        "Refleks",
+        "Otak"
+      ],
+      "active": true
+    },
+    {
+      "id": "arrow-dash",
+      "title": "ARAH KILAT",
+      "genre": "Refleks Arah",
+      "description": "Tekan tombol arah yang sesuai panah di layar secepat mungkin!",
+      "url": "https://nufat.id/games/reflex/?mode=arrow-dash",
+      "accent": "#3B82F6",
+      "emoji": "🧭",
+      "tags": [
+        "Refleks",
+        "Otak"
+      ],
+      "active": true
+    },
+    {
+      "id": "count-rush",
+      "title": "HITUNG CEPAT",
+      "genre": "Fokus Visual",
+      "description": "Hitung jumlah ikon yang tampil lalu pilih jawaban yang tepat!",
+      "url": "https://nufat.id/games/reflex/?mode=count-rush",
+      "accent": "#A855F7",
+      "emoji": "✨",
+      "tags": [
+        "Refleks",
+        "Otak"
+      ],
+      "active": true
+    },
+    {
+      "id": "binary-tap",
+      "title": "GENAP / GANJIL",
+      "genre": "Logika Cepat",
+      "description": "Pilahkan angka genap dan ganjil secepat kilat!",
+      "url": "https://nufat.id/games/reflex/?mode=binary-tap",
+      "accent": "#06B6D4",
+      "emoji": "⚖️",
+      "tags": [
+        "Refleks",
+        "Otak"
+      ],
+      "active": true
+    },
+    {
+      "id": "bigger-num",
+      "title": "MANA LEBIH BESAR",
+      "genre": "Banding Nilai",
+      "description": "Pilih sisi penjumlahan dengan hasil yang lebih besar!",
+      "url": "https://nufat.id/games/reflex/?mode=bigger-num",
+      "accent": "#F97316",
+      "emoji": "📊",
+      "tags": [
+        "Refleks",
+        "Otak"
+      ],
+      "active": true
+    },
+    {
+      "id": "vowel-tap",
+      "title": "HURUF VOKAL",
+      "genre": "Bahasa Cepat",
+      "description": "Klasifikasikan huruf vokal atau konsonan dalam 30 detik!",
+      "url": "https://nufat.id/games/reflex/?mode=vowel-tap",
+      "accent": "#FACC15",
+      "emoji": "🅰️",
+      "tags": [
+        "Refleks",
+        "Otak"
+      ],
+      "active": true
+    },
+    {
+      "id": "emoji-catch",
+      "title": "TANGKAP TARGET",
+      "genre": "Ketangkasan",
+      "description": "Ketuk hanya ikon target yang diminta di grid 3x3!",
+      "url": "https://nufat.id/games/reflex/?mode=emoji-catch",
+      "accent": "#FB7185",
+      "emoji": "🎯",
+      "tags": [
+        "Refleks",
+        "Otak"
+      ],
+      "active": true
+    },
+    {
+      "id": "high-low",
+      "title": "TINGGI / RENDAH",
+      "genre": "Tebak Angka",
+      "description": "Prediksi apakah angka berikutnya lebih tinggi atau rendah!",
+      "url": "https://nufat.id/games/reflex/?mode=high-low",
+      "accent": "#8B5CF6",
+      "emoji": "📈",
+      "tags": [
+        "Refleks",
+        "Otak"
       ],
       "active": true
     }

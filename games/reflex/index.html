@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Nufat Reflex & Brain Arena</title>
+<style>
+  *{box-sizing:border-box;user-select:none;-webkit-user-select:none}
+  html,body{margin:0;padding:0;width:100%;height:100%;background:#050714;color:#fff;font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;display:flex;align-items:center;justify-content:center}
+  .wrap{width:100%;max-width:410px;padding:16px;text-align:center}
+  .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+  .title{font-size:18px;font-weight:900;color:#22d3ee}
+  .pills{display:flex;gap:8px}
+  .pill{background:#0e1730;border:1px solid rgba(34,211,238,.35);border-radius:999px;padding:4px 11px;font-size:12px;font-weight:900}
+  .pill b{color:#facc15}
+  .stage{background:#0b1228;border:1.5px solid rgba(56,189,248,.3);border-radius:20px;padding:20px 16px;min-height:330px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+  .big{font-size:40px;font-weight:900;letter-spacing:1px}
+  .sub{font-size:13px;color:#94a3b8;line-height:1.45}
+  .btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}
+  .gbtn{padding:14px 10px;border-radius:14px;border:1.5px solid rgba(255,255,255,.15);background:#132042;color:#fff;font-size:16px;font-weight:900;cursor:pointer}
+  .gbtn:active{transform:scale(.96)}
+  .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:100%}
+  .grid5{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;width:100%}
+  .tile{aspect-ratio:1;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:#132042;color:#fff;font-size:20px;font-weight:900;cursor:pointer;display:grid;place-items:center}
+  .tile.done{background:#10b981;color:#050714}
+  .pbtn{width:100%;padding:14px;border:none;border-radius:14px;font-size:15px;font-weight:900;background:linear-gradient(90deg,#22d3ee,#3b82f6);color:#050714;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="title" id="gTitle">REFLEX ARENA</div>
+    <div class="pills">
+      <div class="pill">SKOR <b id="sc">0</b></div>
+      <div class="pill">⏱ <b id="tm">30</b>s</div>
+    </div>
+  </div>
+  <div class="stage" id="stage"></div>
+</div>
+<script>
+(() => {
+  const mode = new URLSearchParams(location.search).get('mode') || 'color-match';
+  const stage = document.getElementById('stage'), scEl = document.getElementById('sc'), tmEl = document.getElementById('tm'), titleEl = document.getElementById('gTitle');
+  const META = {
+    'color-match': { t: 'TEBAK WARNA', d: 'Pilih WARNA TULISAN-nya (bukan kata yang tertulis)!' },
+    'reaction-tap': { t: 'TES REFLEKS', d: 'Tunggu kotak berubah HIJAU lalu tap secepat mungkin (5 ronde)!' },
+    'odd-one-out': { t: 'CARI YANG BEDA', d: 'Temukan 1 emoji berbeda di grid sebelum waktu habis!' },
+    'number-order': { t: 'URUT ANGKA 1-25', d: 'Ketuk angka 1 sampai 25 berurutan secepat mungkin!' },
+    'true-false-math': { t: 'BENAR / SALAH', d: 'Tentukan apakah persamaan matematika ini BENAR atau SALAH!' },
+    'arrow-dash': { t: 'ARAH KILAT', d: 'Tekan tombol arah yang sama dengan panah besar di layar!' },
+    'count-rush': { t: 'HITUNG CEPAT', d: 'Hitung jumlah emoji target yang tampil lalu pilih angkanya!' },
+    'binary-tap': { t: 'GENAP / GANJIL', d: 'Klasifikasikan angka yang muncul: GENAP atau GANJIL!' },
+    'bigger-num': { t: 'MANA LEBIH BESAR', d: 'Pilih sisi dengan nilai hasil hitung lebih besar!' },
+    'vowel-tap': { t: 'HURUF VOKAL', d: 'Tentukan apakah huruf yang muncul VOKAL (A,I,U,E,O) atau KONSONAN!' },
+    'emoji-catch': { t: 'TANGKAP TARGET', d: 'Ketuk hanya emoji target yang diminta di grid 3×3!' },
+    'high-low': { t: 'TINGGI / RENDAH', d: 'Tebak apakah angka berikutnya (1–99) lebih TINGGI atau RENDAH!' }
+  };
+  const info = META[mode] || META['color-match'];
+  document.title = info.t + ' — Nufat Games';
+  titleEl.textContent = info.t;
+
+  let score = 0, time = 30, timer = null, running = false;
+  function sendScore(val) {
+    try { window.NufatGamesBridge?.postMessage(JSON.stringify({ event: 'score', gameId: mode, score: val })); } catch (_) {}
+  }
+
+  function showMenu(extraMsg) {
+    running = false; if (timer) clearInterval(timer);
+    stage.innerHTML = `<div class="big">${extraMsg ? '🏆' : '⚡'}</div><div style="font-size:22px;font-weight:900">${extraMsg || info.t}</div><div class="sub">${info.d}</div><button class="pbtn" id="goBtn" type="button">${extraMsg ? 'MAIN LAGI' : 'MULAI'}</button>`;
+    document.getElementById('goBtn').addEventListener('click', startGame);
+  }
+
+  function startTimed(renderFn, duration = 30) {
+    score = 0; time = duration; running = true;
+    scEl.textContent = '0'; tmEl.textContent = String(time);
+    if (timer) clearInterval(timer);
+    timer = setInterval(() => {
+      time--; tmEl.textContent = String(time);
+      if (time <= 0) { clearInterval(timer); sendScore(score); showMenu(`SKOR: ${score}`); }
+    }, 1000);
+    renderFn();
+  }
+
+  function startGame() {
+    if (mode === 'reaction-tap') { runReaction(); return; }
+    if (mode === 'number-order') { runNumberOrder(); return; }
+    if (mode === 'color-match') startTimed(nextColor);
+    else if (mode === 'odd-one-out') startTimed(nextOdd);
+    else if (mode === 'true-false-math') startTimed(nextTF);
+    else if (mode === 'arrow-dash') startTimed(nextArrow);
+    else if (mode === 'count-rush') startTimed(nextCount);
+    else if (mode === 'binary-tap') startTimed(nextBinary);
+    else if (mode === 'bigger-num') startTimed(nextBigger);
+    else if (mode === 'vowel-tap') startTimed(nextVowel);
+    else if (mode === 'emoji-catch') startTimed(nextCatch);
+    else if (mode === 'high-low') startTimed(nextHighLow);
+    else startTimed(nextColor);
+  }
+
+  function addPts(p) { score = Math.max(0, score + p); scEl.textContent = String(score); }
+
+  // 1. Color Match
+  function nextColor() {
+    const cols = [{n:'MERAH',c:'#fb7185'},{n:'BIRU',c:'#38bdf8'},{n:'KUNING',c:'#facc15'},{n:'HIJAU',c:'#34d399'}];
+    const word = cols[Math.floor(Math.random()*4)], ink = cols[Math.floor(Math.random()*4)];
+    stage.innerHTML = `<div class="sub">Pilih WARNA TULISAN-nya:</div><div class="big" style="color:${ink.c}">${word.n}</div><div class="btns" id="bs"></div>`;
+    const bs = document.getElementById('bs');
+    cols.forEach(x => {
+      const b = document.createElement('button'); b.type='button'; b.className='gbtn'; b.textContent=x.n;
+      b.addEventListener('click', () => { addPts(x.n === ink.n ? 25 : -10); nextColor(); });
+      bs.appendChild(b);
+    });
+  }
+
+  // 2. Reaction Tap (5 rounds)
+  function runReaction() {
+    let round = 0, totalMs = 0, waitId = null, startT = 0, ready = false;
+    scEl.textContent = '0'; tmEl.textContent = '5';
+    function nextR() {
+      if (round >= 5) {
+        const avg = Math.round(totalMs / 5);
+        const pts = Math.max(100, 1000 - avg);
+        scEl.textContent = String(pts); sendScore(pts);
+        showMenu(`RATA-RATA ${avg} ms (Skor ${pts})`); return;
+      }
+      ready = false; tmEl.textContent = String(5 - round);
+      stage.innerHTML = `<div class="sub">Ronde ${round+1}/5 — Tunggu warna HIJAU...</div><button id="rbox" type="button" style="width:100%;height:190px;border:none;border-radius:18px;background:#be123c;color:#fff;font-size:22px;font-weight:900;cursor:pointer">TUNGGU...</button>`;
+      const rbox = document.getElementById('rbox');
+      waitId = setTimeout(() => {
+        ready = true; startT = performance.now();
+        rbox.style.background = '#10b981'; rbox.style.color = '#050714'; rbox.textContent = 'TAP SEKARANG!';
+      }, 900 + Math.random() * 1800);
+      rbox.addEventListener('pointerdown', () => {
+        if (!ready) { clearTimeout(waitId); rbox.textContent = 'TERLALU CEPAT! Ulang...'; setTimeout(nextR, 600); return; }
+        const ms = Math.round(performance.now() - startT);
+        totalMs += ms; round++; scEl.textContent = `${ms}ms`; nextR();
+      });
+    }
+    nextR();
+  }
+
+  // 3. Odd One Out
+  function nextOdd() {
+    const pairs = [['😀','😃'],['🍎','🍅'],['🐶','🦊'],['🌙','🍌'],['⚽','🏀'],['🚗','🚕'],['💎','🔷'],['🔥','☄️']];
+    const [a, b] = pairs[Math.floor(Math.random()*pairs.length)];
+    const odd = Math.floor(Math.random()*16);
+    stage.innerHTML = `<div class="sub">Cari 1 emoji yang berbeda!</div><div class="grid4" id="g"></div>`;
+    const g = document.getElementById('g');
+    for (let i = 0; i < 16; i++) {
+      const btn = document.createElement('button'); btn.type='button'; btn.className='tile'; btn.textContent = i === odd ? b : a;
+      btn.addEventListener('click', () => { addPts(i === odd ? 30 : -10); nextOdd(); });
+      g.appendChild(btn);
+    }
+  }
+
+  // 4. Number Order 1-25
+  function runNumberOrder() {
+    let next = 1, t0 = performance.now();
+    scEl.textContent = '1/25'; tmEl.textContent = '0';
+    if (timer) clearInterval(timer);
+    timer = setInterval(() => { tmEl.textContent = String(Math.floor((performance.now() - t0)/1000)); }, 200);
+    const nums = Array.from({length:25}, (_,i)=>i+1).sort(()=>Math.random()-0.5);
+    stage.innerHTML = `<div class="sub">Ketuk angka <b>1 → 25</b> berurutan!</div><div class="grid5" id="g"></div>`;
+    const g = document.getElementById('g');
+    nums.forEach(n => {
+      const b = document.createElement('button'); b.type='button'; b.className='tile'; b.style.fontSize='15px'; b.textContent=String(n);
+      b.addEventListener('click', () => {
+        if (n === next) {
+          b.classList.add('done'); next++; scEl.textContent = `${Math.min(25,next)}/25`;
+          if (next > 25) {
+            clearInterval(timer);
+            const sec = ((performance.now() - t0)/1000).toFixed(1);
+            const pts = Math.max(100, Math.round(1500 - parseFloat(sec) * 20));
+            sendScore(pts); showMenu(`SELESAI ${sec}d! (Skor ${pts})`);
+          }
+        }
+      });
+      g.appendChild(b);
+    });
+  }
+
+  // 5. True/False Math
+  function nextTF() {
+    const a = 3 + Math.floor(Math.random()*18), b = 2 + Math.floor(Math.random()*15);
+    const real = a + b, isTrue = Math.random() < 0.5;
+    const shown = isTrue ? real : real + (Math.random() < 0.5 ? 2 : -1);
+    stage.innerHTML = `<div class="big">${a} + ${b} = ${shown}</div><div class="btns"><button class="gbtn" id="bt" style="background:#10b981;color:#050714">BENAR</button><button class="gbtn" id="bf" style="background:#fb7185;color:#050714">SALAH</button></div>`;
+    document.getElementById('bt').addEventListener('click', () => { addPts(isTrue ? 20 : -10); nextTF(); });
+    document.getElementById('bf').addEventListener('click', () => { addPts(!isTrue ? 20 : -10); nextTF(); });
+  }
+
+  // 6. Arrow Dash
+  function nextArrow() {
+    const arr = ['⬆️','⬇️','⬅️','➡️'];
+    const t = Math.floor(Math.random()*4);
+    stage.innerHTML = `<div class="big" style="font-size:64px">${arr[t]}</div><div class="btns" id="bs"></div>`;
+    const bs = document.getElementById('bs');
+    arr.forEach((sym, i) => {
+      const b = document.createElement('button'); b.type='button'; b.className='gbtn'; b.style.fontSize='24px'; b.textContent=sym;
+      b.addEventListener('click', () => { addPts(i === t ? 20 : -10); nextArrow(); });
+      bs.appendChild(b);
+    });
+  }
+
+  // 7. Count Rush
+  function nextCount() {
+    const n = 3 + Math.floor(Math.random()*7);
+    const ico = ['⭐','🚀','💎','🍎','⚡'][Math.floor(Math.random()*5)];
+    const opts = new Set([n]); while (opts.size < 4) opts.add(Math.max(1, n + Math.floor(Math.random()*5) - 2));
+    stage.innerHTML = `<div class="sub">Ada berapa ikon di bawah?</div><div style="font-size:30px;letter-spacing:4px;line-height:1.4">${ico.repeat(n)}</div><div class="btns" id="bs"></div>`;
+    const bs = document.getElementById('bs');
+    [...opts].sort(()=>Math.random()-0.5).forEach(v => {
+      const b = document.createElement('button'); b.type='button'; b.className='gbtn'; b.textContent=String(v);
+      b.addEventListener('click', () => { addPts(v === n ? 25 : -10); nextCount(); });
+      bs.appendChild(b);
+    });
+  }
+
+  // 8. Even / Odd
+  function nextBinary() {
+    const n = 1 + Math.floor(Math.random()*99), even = n % 2 === 0;
+    stage.innerHTML = `<div class="big" style="font-size:56px;color:#22d3ee">${n}</div><div class="btns"><button class="gbtn" id="be">GENAP</button><button class="gbtn" id="bo">GANJIL</button></div>`;
+    document.getElementById('be').addEventListener('click', () => { addPts(even ? 20 : -10); nextBinary(); });
+    document.getElementById('bo').addEventListener('click', () => { addPts(!even ? 20 : -10); nextBinary(); });
+  }
+
+  // 9. Bigger Num
+  function nextBigger() {
+    const a1 = 2+Math.floor(Math.random()*15), a2 = 2+Math.floor(Math.random()*15);
+    const b1 = 2+Math.floor(Math.random()*15), b2 = 2+Math.floor(Math.random()*15);
+    const va = a1 + a2, vb = b1 + b2 === va ? b1 + b2 + 1 : b1 + b2;
+    const b2Adj = vb - b1;
+    stage.innerHTML = `<div class="sub">Pilih hasil yang lebih BESAR!</div><div class="btns"><button class="gbtn" id="ba" style="font-size:22px">${a1} + ${a2}</button><button class="gbtn" id="bb" style="font-size:22px">${b1} + ${b2Adj}</button></div>`;
+    document.getElementById('ba').addEventListener('click', () => { addPts(va > vb ? 25 : -10); nextBigger(); });
+    document.getElementById('bb').addEventListener('click', () => { addPts(vb > va ? 25 : -10); nextBigger(); });
+  }
+
+  // 10. Vowel Tap
+  function nextVowel() {
+    const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+    const ch = letters[Math.floor(Math.random()*26)];
+    const isV = 'AEIOU'.includes(ch);
+    stage.innerHTML = `<div class="big" style="font-size:64px;color:#facc15">${ch}</div><div class="btns"><button class="gbtn" id="bv">VOKAL</button><button class="gbtn" id="bc">KONSONAN</button></div>`;
+    document.getElementById('bv').addEventListener('click', () => { addPts(isV ? 20 : -10); nextVowel(); });
+    document.getElementById('bc').addEventListener('click', () => { addPts(!isV ? 20 : -10); nextVowel(); });
+  }
+
+  // 11. Emoji Catch
+  function nextCatch() {
+    const pool = ['🚀','⚡','💎','🎯','🔥','🤖','🍉','🪐','👑'];
+    const target = pool[Math.floor(Math.random()*pool.length)];
+    const shuffled = [...pool].sort(()=>Math.random()-0.5);
+    stage.innerHTML = `<div class="sub">Ketuk cepat ikon: <span style="font-size:26px">${target}</span></div><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:240px" id="g"></div>`;
+    const g = document.getElementById('g');
+    shuffled.forEach(ico => {
+      const b = document.createElement('button'); b.type='button'; b.className='tile'; b.style.fontSize='28px'; b.textContent=ico;
+      b.addEventListener('click', () => { addPts(ico === target ? 25 : -10); nextCatch(); });
+      g.appendChild(b);
+    });
+  }
+
+  // 12. High / Low
+  let curHL = 50;
+  function nextHighLow() {
+    stage.innerHTML = `<div class="sub">Angka berikutnya (1–99) lebih TINGGI atau RENDAH?</div><div class="big" style="font-size:56px;color:#c084fc">${curHL}</div><div class="btns"><button class="gbtn" id="bh">⬆️ TINGGI</button><button class="gbtn" id="bl">⬇️ RENDAH</button></div>`;
+    function guess(hi) {
+      let nxt = 1 + Math.floor(Math.random()*99);
+      if (nxt === curHL) nxt = curHL < 50 ? curHL + 1 : curHL - 1;
+      const ok = hi ? nxt > curHL : nxt < curHL;
+      curHL = nxt; addPts(ok ? 25 : -10); nextHighLow();
+    }
+    document.getElementById('bh').addEventListener('click', () => guess(true));
+    document.getElementById('bl').addEventListener('click', () => guess(false));
+  }
+
+  showMenu();
+})();
+</script>
+</body>
+</html>
