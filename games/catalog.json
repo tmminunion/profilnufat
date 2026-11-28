@@ -1,7 +1,23 @@
 {
-  "version": 9,
+  "version": 10,
   "updated_at": "2026-11-28",
   "games": [
+    {
+      "id": "catur-ai",
+      "title": "CATUR AI",
+      "genre": "Board Klasik AI",
+      "description": "Catur klasik lengkap (rokade, en passant, promosi pion, undo) melawan Easy AI, Pro AI Minimax, atau 2 Pemain!",
+      "url": "https://nufat.id/games/catur-ai/",
+      "accent": "#E8C46A",
+      "tags": [
+        "WebView",
+        "Board",
+        "AI",
+        "Puzzle"
+      ],
+      "active": true,
+      "emoji": "♟️"
+    },
     {
       "id": "neon-match",
       "title": "NEON MATCH",
