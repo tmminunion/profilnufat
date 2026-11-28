@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Neon Stack — Nufat Games</title>
+<style>
+  *{box-sizing:border-box;user-select:none;-webkit-user-select:none}
+  html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#050714;color:#f8fafc;font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+  canvas{display:block;width:100%;height:100%;touch-action:manipulation}
+  .hud{position:fixed;top:14px;left:0;right:0;display:flex;justify-content:center;gap:14px;pointer-events:none;z-index:5}
+  .pill{background:rgba(10,16,36,.82);border:1px solid rgba(192,132,252,.45);border-radius:999px;padding:6px 14px;font-weight:900;font-size:13px;letter-spacing:.4px}
+  .pill span{color:#c084fc}
+  .overlay{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(5,7,20,.74);backdrop-filter:blur(6px);z-index:10;padding:20px}
+  .overlay.hidden{display:none}
+  .box{width:100%;max-width:340px;background:#0b1126;border:1.5px solid rgba(192,132,252,.5);border-radius:22px;padding:24px 20px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.65)}
+  .box h1{margin:0 0 6px;font-size:28px;font-weight:900;letter-spacing:1px;background:linear-gradient(90deg,#22d3ee,#c084fc,#facc15);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+  .box p{margin:0 0 18px;font-size:13px;color:#94a3b8;line-height:1.5}
+  .btn{width:100%;padding:14px;border:none;border-radius:14px;font-size:15px;font-weight:900;cursor:pointer;color:#050714;background:linear-gradient(90deg,#22d3ee,#c084fc)}
+  .btn:active{transform:scale(.97)}
+</style>
+</head>
+<body>
+<div class="hud">
+  <div class="pill">SKOR <span id="score">0</span></div>
+  <div class="pill">COMBO <span id="combo">0</span></div>
+  <div class="pill">BEST <span id="best">0</span></div>
+</div>
+<canvas id="c"></canvas>
+<div class="overlay" id="menu">
+  <div class="box">
+    <h1 id="title">NEON STACK</h1>
+    <p id="desc">Tap layar tepat saat blok sejajar! Makin presisi, combo makin tinggi.</p>
+    <button class="btn" id="playBtn" type="button">MULAI TUMPUK</button>
+  </div>
+</div>
+<script>
+(() => {
+  const c = document.getElementById('c');
+  const ctx = c.getContext('2d');
+  const scoreEl = document.getElementById('score');
+  const comboEl = document.getElementById('combo');
+  const bestEl = document.getElementById('best');
+  const menu = document.getElementById('menu');
+  const titleEl = document.getElementById('title');
+  const descEl = document.getElementById('desc');
+  const playBtn = document.getElementById('playBtn');
+
+  let ac = null;
+  function beep(f, d = 0.09) {
+    try {
+      if (!ac) ac = new (window.AudioContext || window.webkitAudioContext)();
+      if (ac.state === 'suspended') ac.resume();
+      const o = ac.createOscillator(), g = ac.createGain();
+      o.type = 'triangle';
+      o.frequency.setValueAtTime(f, ac.currentTime);
+      g.gain.setValueAtTime(0.11, ac.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + d);
+      o.connect(g); g.connect(ac.destination); o.start(); o.stop(ac.currentTime + d);
+    } catch (_) {}
+  }
+
+  let W = 400, H = 700, best = 0;
+  try { best = parseInt(localStorage.getItem('nufat_stack_best') || '0', 10) || 0; } catch (_) {}
+  bestEl.textContent = best;
+
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth; H = window.innerHeight;
+    c.width = W * dpr; c.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  const BH = 30;
+  let playing = false, score = 0, combo = 0, camY = 0;
+  let stack = [], cur = null, falling = [];
+
+  function hueColor(i) {
+    const h = (190 + i * 16) % 360;
+    return `hsl(${h}, 92%, 60%)`;
+  }
+
+  function start() {
+    playing = true; score = 0; combo = 0; camY = 0; falling = [];
+    const baseW = Math.min(220, W * 0.56);
+    stack = [{ x: (W - baseW) / 2, y: H - 110, w: baseW, color: hueColor(0) }];
+    spawnNext();
+    scoreEl.textContent = '0';
+    comboEl.textContent = '0';
+    menu.classList.add('hidden');
+    beep(440, 0.1);
+  }
+
+  function spawnNext() {
+    const prev = stack[stack.length - 1];
+    const dir = stack.length % 2 === 0 ? 1 : -1;
+    const speed = Math.min(440, 175 + stack.length * 7);
+    cur = {
+      x: dir > 0 ? -prev.w + 10 : W - 10,
+      y: prev.y - BH,
+      w: prev.w,
+      vx: dir * speed,
+      color: hueColor(stack.length)
+    };
+  }
+
+  function drop() {
+    if (!playing || !cur) return;
+    const prev = stack[stack.length - 1];
+    const diff = cur.x - prev.x;
+    const absDiff = Math.abs(diff);
+
+    if (absDiff >= cur.w) {
+      // Missed completely
+      falling.push({ x: cur.x, y: cur.y, w: cur.w, vy: 0, color: cur.color });
+      cur = null;
+      gameOver();
+      return;
+    }
+
+    if (absDiff <= 7) {
+      // Perfect!
+      combo++;
+      const bonusW = combo >= 3 ? Math.min(220, cur.w + 8) : cur.w;
+      const newX = prev.x - (bonusW - prev.w) / 2;
+      stack.push({ x: newX, y: cur.y, w: bonusW, color: cur.color });
+      score += 10 + combo * 5;
+      beep(520 + Math.min(combo, 10) * 55, 0.12);
+    } else {
+      combo = 0;
+      const overlap = cur.w - absDiff;
+      const newX = diff > 0 ? cur.x : prev.x;
+      const cutX = diff > 0 ? newX + overlap : cur.x;
+      falling.push({ x: cutX, y: cur.y, w: absDiff, vy: 0, color: cur.color });
+      stack.push({ x: newX, y: cur.y, w: overlap, color: cur.color });
+      score += 10;
+      beep(360, 0.08);
+    }
+
+    scoreEl.textContent = String(score);
+    comboEl.textContent = String(combo);
+    spawnNext();
+  }
+
+  function gameOver() {
+    playing = false;
+    beep(170, 0.25);
+    if (score > best) {
+      best = score;
+      bestEl.textContent = String(best);
+      try { localStorage.setItem('nufat_stack_best', String(best)); } catch (_) {}
+    }
+    try {
+      if (window.NufatGamesBridge && window.NufatGamesBridge.postMessage) {
+        window.NufatGamesBridge.postMessage(JSON.stringify({ event: 'score', gameId: 'neon-stack', score }));
+      }
+    } catch (_) {}
+    titleEl.textContent = 'GAME OVER';
+    descEl.textContent = `Skor akhir: ${score} • Rekor terbaik: ${best}`;
+    playBtn.textContent = 'MAIN LAGI';
+    menu.classList.remove('hidden');
+  }
+
+  let last = performance.now();
+  function loop(ts) {
+    const dt = Math.min(0.05, (ts - last) / 1000);
+    last = ts;
+
+    if (playing && cur) {
+      cur.x += cur.vx * dt;
+      if (cur.x + cur.w > W - 8 && cur.vx > 0) cur.vx = -cur.vx;
+      if (cur.x < 8 && cur.vx < 0) cur.vx = -cur.vx;
+    }
+
+    const targetCam = stack.length > 6 ? (stack.length - 6) * BH : 0;
+    camY += (targetCam - camY) * Math.min(1, dt * 8);
+
+    for (let i = falling.length - 1; i >= 0; i--) {
+      falling[i].vy += 1200 * dt;
+      falling[i].y += falling[i].vy * dt;
+      if (falling[i].y - camY > H + 100) falling.splice(i, 1);
+    }
+
+    // Draw
+    const bg = ctx.createLinearGradient(0, 0, 0, H);
+    bg.addColorStop(0, '#050714'); bg.addColorStop(1, '#101833');
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+
+    ctx.save();
+    ctx.translate(0, camY);
+    for (const b of stack) {
+      ctx.fillStyle = b.color;
+      ctx.fillRect(b.x, b.y, b.w, BH - 3);
+      ctx.fillStyle = 'rgba(255,255,255,.22)';
+      ctx.fillRect(b.x, b.y, b.w, 4);
+    }
+    if (cur) {
+      ctx.fillStyle = cur.color;
+      ctx.fillRect(cur.x, cur.y, cur.w, BH - 3);
+      ctx.fillStyle = 'rgba(255,255,255,.35)';
+      ctx.fillRect(cur.x, cur.y, cur.w, 4);
+    }
+    for (const f of falling) {
+      ctx.globalAlpha = 0.65;
+      ctx.fillStyle = f.color;
+      ctx.fillRect(f.x, f.y, f.w, BH - 3);
+    }
+    ctx.globalAlpha = 1;
+    ctx.restore();
+
+    requestAnimationFrame(loop);
+  }
+
+  playBtn.addEventListener('click', start);
+  c.addEventListener('pointerdown', (e) => { e.preventDefault(); drop(); });
+  window.addEventListener('keydown', (e) => {
+    if (e.code === 'Space') { e.preventDefault(); if (playing) drop(); else start(); }
+  });
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
