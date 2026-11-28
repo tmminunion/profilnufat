@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Pong Neon AI — Nufat Games</title>
+<style>
+  *{box-sizing:border-box;user-select:none;-webkit-user-select:none}
+  html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#050714;color:#fff;font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+  canvas{display:block;width:100%;height:100%;touch-action:none}
+  .hud{position:fixed;top:14px;left:0;right:0;display:flex;justify-content:center;gap:24px;font-size:28px;font-weight:900;pointer-events:none;z-index:5}
+  .ov{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(5,7,20,.78);backdrop-filter:blur(5px);z-index:10;padding:20px}
+  .ov.hidden{display:none}
+  .box{width:100%;max-width:320px;background:#0b1126;border:1.5px solid rgba(34,211,238,.5);border-radius:20px;padding:22px;text-align:center}
+  .box h1{margin:0 0 6px;color:#22d3ee;font-size:25px}
+  .box p{margin:0 0 16px;font-size:13px;color:#94a3b8}
+  .btn{width:100%;padding:13px;border:none;border-radius:14px;font-size:15px;font-weight:900;background:#22d3ee;color:#050714;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="hud"><span style="color:#fb7185" id="sAi">0</span><span>:</span><span style="color:#22d3ee" id="sMe">0</span></div>
+<canvas id="c"></canvas>
+<div class="ov" id="ov"><div class="box"><h1 id="ot">PONG NEON AI</h1><p id="od">Geser paddle biru di bawah dan raih 7 poin lebih dulu dari AI!</p><button class="btn" id="playBtn" type="button">MULAI</button></div></div>
+<script>
+(() => {
+  const c = document.getElementById('c'), ctx = c.getContext('2d');
+  const sAi = document.getElementById('sAi'), sMe = document.getElementById('sMe'), ov = document.getElementById('ov'), ot = document.getElementById('ot'), od = document.getElementById('od'), playBtn = document.getElementById('playBtn');
+  let W = 400, H = 700, playing = false, me = 0, ai = 0;
+  const pMe = { x: 150, w: 92, h: 14 }, pAi = { x: 150, w: 92, h: 14 };
+  const b = { x: 200, y: 350, vx: 190, vy: 270, r: 9 };
+
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth; H = window.innerHeight;
+    c.width = W * dpr; c.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    pMe.w = pAi.w = Math.max(82, Math.min(115, W * 0.25));
+  }
+  window.addEventListener('resize', resize); resize();
+
+  function serve(dir) {
+    b.x = W / 2; b.y = H / 2;
+    b.vx = (Math.random() < 0.5 ? -1 : 1) * (150 + Math.random() * 70);
+    b.vy = dir * 290;
+  }
+
+  function start() {
+    me = 0; ai = 0; sMe.textContent = '0'; sAi.textContent = '0';
+    pMe.x = pAi.x = (W - pMe.w) / 2;
+    playing = true; ov.classList.add('hidden'); serve(1);
+  }
+
+  function endMatch(won) {
+    playing = false;
+    const score = me * 100 + (won ? 300 : 0);
+    try { window.NufatGamesBridge?.postMessage(JSON.stringify({ event: 'score', gameId: 'pong-neon', score })); } catch (_) {}
+    ot.textContent = won ? '🏆 KAMU MENANG!' : '🤖 AI MENANG!';
+    od.textContent = `Skor akhir ${me} - ${ai} • Poin: ${score}`;
+    playBtn.textContent = 'MAIN LAGI'; ov.classList.remove('hidden');
+  }
+
+  let last = performance.now();
+  function loop(ts) {
+    const dt = Math.min(0.04, (ts - last) / 1000); last = ts;
+    if (playing) {
+      b.x += b.vx * dt; b.y += b.vy * dt;
+      if (b.x - b.r < 0) { b.x = b.r; b.vx = Math.abs(b.vx); }
+      if (b.x + b.r > W) { b.x = W - b.r; b.vx = -Math.abs(b.vx); }
+
+      // AI tracking
+      const target = b.x - pAi.w / 2;
+      const diff = target - pAi.x;
+      pAi.x += Math.sign(diff) * Math.min(Math.abs(diff), 255 * dt);
+      pAi.x = Math.max(0, Math.min(W - pAi.w, pAi.x));
+
+      const meY = H - 56, aiY = 56;
+      if (b.vy > 0 && b.y + b.r >= meY && b.y - b.r <= meY + pMe.h && b.x >= pMe.x - 4 && b.x <= pMe.x + pMe.w + 4) {
+        b.vy = -Math.min(540, Math.abs(b.vy) * 1.05);
+        b.vx = ((b.x - (pMe.x + pMe.w / 2)) / (pMe.w / 2)) * 310;
+      }
+      if (b.vy < 0 && b.y - b.r <= aiY + pAi.h && b.y + b.r >= aiY && b.x >= pAi.x - 4 && b.x <= pAi.x + pAi.w + 4) {
+        b.vy = Math.min(540, Math.abs(b.vy) * 1.05);
+        b.vx = ((b.x - (pAi.x + pAi.w / 2)) / (pAi.w / 2)) * 280;
+      }
+
+      if (b.y > H + 20) { ai++; sAi.textContent = ai; ai >= 7 ? endMatch(false) : serve(-1); }
+      if (b.y < -20) { me++; sMe.textContent = me; me >= 7 ? endMatch(true) : serve(1); }
+    }
+
+    ctx.fillStyle = '#050714'; ctx.fillRect(0, 0, W, H);
+    ctx.strokeStyle = 'rgba(255,255,255,.12)'; ctx.setLineDash([8, 8]);
+    ctx.beginPath(); ctx.moveTo(0, H / 2); ctx.lineTo(W, H / 2); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle = '#fb7185'; ctx.fillRect(pAi.x, 56, pAi.w, pAi.h);
+    ctx.fillStyle = '#22d3ee'; ctx.fillRect(pMe.x, H - 56, pMe.w, pMe.h);
+    ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2); ctx.fill();
+    requestAnimationFrame(loop);
+  }
+
+  function move(x) { pMe.x = Math.max(0, Math.min(W - pMe.w, x - pMe.w / 2)); }
+  c.addEventListener('pointerdown', e => move(e.clientX));
+  c.addEventListener('pointermove', e => { if (e.buttons || e.pointerType === 'touch') move(e.clientX); });
+  playBtn.addEventListener('click', start);
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

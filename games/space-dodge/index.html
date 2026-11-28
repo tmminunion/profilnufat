@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Space Dodge — Nufat Games</title>
+<style>
+  *{box-sizing:border-box;user-select:none;-webkit-user-select:none}
+  html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#050714;color:#fff;font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+  canvas{display:block;width:100%;height:100%;touch-action:none}
+  .hud{position:fixed;top:14px;left:0;right:0;text-align:center;font-size:24px;font-weight:900;color:#facc15;pointer-events:none;z-index:5}
+  .ov{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(5,7,20,.78);backdrop-filter:blur(5px);z-index:10;padding:20px}
+  .ov.hidden{display:none}
+  .box{width:100%;max-width:320px;background:#0b1126;border:1.5px solid rgba(99,102,241,.55);border-radius:20px;padding:22px;text-align:center}
+  .box h1{margin:0 0 6px;color:#818cf8;font-size:25px}
+  .box p{margin:0 0 16px;font-size:13px;color:#94a3b8}
+  .btn{width:100%;padding:13px;border:none;border-radius:14px;font-size:15px;font-weight:900;background:#818cf8;color:#050714;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="hud" id="sc">0</div>
+<canvas id="c"></canvas>
+<div class="ov" id="ov"><div class="box"><h1 id="ot">SPACE DODGE</h1><p id="od">Geser pesawatmu untuk menghindari hujan meteor & ambil bintang emas!</p><button class="btn" id="playBtn" type="button">TERBANG</button></div></div>
+<script>
+(() => {
+  const c = document.getElementById('c'), ctx = c.getContext('2d');
+  const scEl = document.getElementById('sc'), ov = document.getElementById('ov'), ot = document.getElementById('ot'), od = document.getElementById('od'), playBtn = document.getElementById('playBtn');
+  let W = 400, H = 700, playing = false, score = 0, px = 200, meteors = [], spawnT = 0;
+
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth; H = window.innerHeight;
+    c.width = W * dpr; c.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    px = Math.max(24, Math.min(W - 24, px));
+  }
+  window.addEventListener('resize', resize); resize();
+
+  function start() {
+    playing = true; score = 0; meteors = []; spawnT = 0.3; px = W / 2;
+    scEl.textContent = '0'; ov.classList.add('hidden');
+  }
+
+  function die() {
+    playing = false;
+    const finalSc = Math.floor(score);
+    try { window.NufatGamesBridge?.postMessage(JSON.stringify({ event: 'score', gameId: 'space-dodge', score: finalSc })); } catch (_) {}
+    ot.textContent = 'TABRAKAN METEOR!'; od.textContent = `Skor: ${finalSc}`; playBtn.textContent = 'MAIN LAGI';
+    ov.classList.remove('hidden');
+  }
+
+  let last = performance.now();
+  function loop(ts) {
+    const dt = Math.min(0.04, (ts - last) / 1000); last = ts;
+    if (playing) {
+      score += dt * 18; scEl.textContent = String(Math.floor(score));
+      spawnT -= dt;
+      if (spawnT <= 0) {
+        const star = Math.random() < 0.22;
+        meteors.push({ x: 20 + Math.random() * (W - 40), y: -24, r: star ? 13 : 16 + Math.random() * 10, vy: 220 + Math.min(280, score * 0.45) + Math.random() * 80, star });
+        spawnT = Math.max(0.24, 0.58 - score * 0.0005);
+      }
+      const py = H - 86;
+      for (let i = meteors.length - 1; i >= 0; i--) {
+        const m = meteors[i]; m.y += m.vy * dt;
+        if (m.y > H + 40) { meteors.splice(i, 1); continue; }
+        if (Math.hypot(m.x - px, m.y - py) < m.r + 18) {
+          if (m.star) { score += 50; meteors.splice(i, 1); }
+          else { die(); break; }
+        }
+      }
+    }
+
+    ctx.fillStyle = '#050714'; ctx.fillRect(0, 0, W, H);
+    for (const m of meteors) {
+      ctx.fillStyle = m.star ? '#facc15' : '#f43f5e';
+      ctx.beginPath(); ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2); ctx.fill();
+    }
+    const py = H - 86;
+    ctx.fillStyle = '#22d3ee';
+    ctx.beginPath(); ctx.moveTo(px, py - 22); ctx.lineTo(px - 18, py + 16); ctx.lineTo(px + 18, py + 16); ctx.closePath(); ctx.fill();
+    requestAnimationFrame(loop);
+  }
+
+  function move(x) { px = Math.max(24, Math.min(W - 24, x)); }
+  c.addEventListener('pointerdown', e => move(e.clientX));
+  c.addEventListener('pointermove', e => { if (e.buttons || e.pointerType === 'touch') move(e.clientX); });
+  playBtn.addEventListener('click', start);
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

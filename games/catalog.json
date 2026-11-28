@@ -1,5 +1,5 @@
 {
-  "version": 4,
+  "version": 5,
   "updated_at": "2026-11-28",
   "games": [
     {
@@ -14,7 +14,8 @@
         "1-Tap",
         "Combo"
       ],
-      "active": true
+      "active": true,
+      "emoji": "🗼"
     },
     {
       "id": "2048-neon",
@@ -28,7 +29,8 @@
         "Puzzle",
         "Otak"
       ],
-      "active": true
+      "active": true,
+      "emoji": "🔢"
     },
     {
       "id": "brick-breaker",
@@ -42,7 +44,8 @@
         "Arcade",
         "Level"
       ],
-      "active": true
+      "active": true,
+      "emoji": "🧱"
     },
     {
       "id": "snake-neon",
@@ -56,7 +59,8 @@
         "Klasik",
         "Refleks"
       ],
-      "active": true
+      "active": true,
+      "emoji": "🐍"
     },
     {
       "id": "flappy-drone",
@@ -70,7 +74,8 @@
         "1-Tap",
         "Skor"
       ],
-      "active": true
+      "active": true,
+      "emoji": "🚁"
     },
     {
       "id": "memory-match",
@@ -84,7 +89,8 @@
         "Puzzle",
         "Santai"
       ],
-      "active": true
+      "active": true,
+      "emoji": "🃏"
     },
     {
       "id": "kuis-umum",
@@ -97,7 +103,8 @@
         "Kuis",
         "Wawasan"
       ],
-      "active": true
+      "active": true,
+      "emoji": "🧠"
     },
     {
       "id": "tebak-bendera",
@@ -110,7 +117,8 @@
         "Kuis",
         "Dunia"
       ],
-      "active": true
+      "active": true,
+      "emoji": "🚩"
     },
     {
       "id": "ibu-kota",
@@ -123,7 +131,8 @@
         "Kuis",
         "Geografi"
       ],
-      "active": true
+      "active": true,
+      "emoji": "🌍"
     },
     {
       "id": "kuis-sains",
@@ -136,7 +145,8 @@
         "Kuis",
         "Sains"
       ],
-      "active": true
+      "active": true,
+      "emoji": "🔬"
     },
     {
       "id": "matematika-kilat",
@@ -149,7 +159,8 @@
         "Kuis",
         "Matematika"
       ],
-      "active": true
+      "active": true,
+      "emoji": "➕"
     },
     {
       "id": "tebak-emoji",
@@ -162,7 +173,8 @@
         "Kuis",
         "Emoji"
       ],
-      "active": true
+      "active": true,
+      "emoji": "😎"
     },
     {
       "id": "kuis-sejarah",
@@ -175,7 +187,8 @@
         "Kuis",
         "Sejarah"
       ],
-      "active": true
+      "active": true,
+      "emoji": "🏛️"
     },
     {
       "id": "kuis-teknologi",
@@ -188,7 +201,8 @@
         "Kuis",
         "Tech"
       ],
-      "active": true
+      "active": true,
+      "emoji": "💻"
     },
     {
       "id": "kuis-bola",
@@ -201,7 +215,8 @@
         "Kuis",
         "Bola"
       ],
-      "active": true
+      "active": true,
+      "emoji": "⚽"
     },
     {
       "id": "kuis-otomotif",
@@ -214,7 +229,8 @@
         "Kuis",
         "Otomotif"
       ],
-      "active": true
+      "active": true,
+      "emoji": "🚗"
     },
     {
       "id": "kuis-inggris",
@@ -227,7 +243,8 @@
         "Kuis",
         "English"
       ],
-      "active": true
+      "active": true,
+      "emoji": "📚"
     },
     {
       "id": "kuis-kuliner",
@@ -240,7 +257,8 @@
         "Kuis",
         "Kuliner"
       ],
-      "active": true
+      "active": true,
+      "emoji": "🍜"
     },
     {
       "id": "kuis-hewan",
@@ -253,7 +271,8 @@
         "Kuis",
         "Satwa"
       ],
-      "active": true
+      "active": true,
+      "emoji": "🦁"
     },
     {
       "id": "kuis-planet",
@@ -266,7 +285,8 @@
         "Kuis",
         "Planet"
       ],
-      "active": true
+      "active": true,
+      "emoji": "🪐"
     },
     {
       "id": "kuis-logika",
@@ -279,7 +299,8 @@
         "Kuis",
         "Logika"
       ],
-      "active": true
+      "active": true,
+      "emoji": "🧩"
     },
     {
       "id": "tic-tac-toe",
@@ -292,7 +313,8 @@
         "Board",
         "AI"
       ],
-      "active": true
+      "active": true,
+      "emoji": "❌"
     },
     {
       "id": "minesweeper",
@@ -305,7 +327,8 @@
         "Puzzle",
         "Logika"
       ],
-      "active": true
+      "active": true,
+      "emoji": "💣"
     },
     {
       "id": "connect-4",
@@ -318,7 +341,8 @@
         "Board",
         "Strategi"
       ],
-      "active": true
+      "active": true,
+      "emoji": "🟡"
     },
     {
       "id": "simon-says",
@@ -331,7 +355,8 @@
         "Musik",
         "Ingatan"
       ],
-      "active": true
+      "active": true,
+      "emoji": "🎵"
     },
     {
       "id": "wordle-id",
@@ -344,7 +369,8 @@
         "Kata",
         "Otak"
       ],
-      "active": true
+      "active": true,
+      "emoji": "🔤"
     },
     {
       "id": "sliding-puzzle",
@@ -356,6 +382,91 @@
       "tags": [
         "Puzzle",
         "Klasik"
+      ],
+      "active": true,
+      "emoji": "🔲"
+    },
+    {
+      "id": "pong-neon",
+      "title": "PONG NEON AI",
+      "genre": "Arcade Duel",
+      "description": "Geser paddle biru di bawah dan raih 7 poin lebih dulu dari AI!",
+      "url": "https://nufat.id/games/pong-neon/",
+      "accent": "#22D3EE",
+      "emoji": "🏓",
+      "tags": [
+        "Arcade",
+        "AI"
+      ],
+      "active": true
+    },
+    {
+      "id": "whack-bot",
+      "title": "WHACK-A-BOT",
+      "genre": "Refleks 30 Detik",
+      "description": "Ketuk robot neon & mahkota emas secepat mungkin, hindari bom!",
+      "url": "https://nufat.id/games/whack-bot/",
+      "accent": "#FACC15",
+      "emoji": "🤖",
+      "tags": [
+        "Arcade",
+        "Refleks"
+      ],
+      "active": true
+    },
+    {
+      "id": "fruit-slice",
+      "title": "PENDEKAR BUAH",
+      "genre": "Swipe Action",
+      "description": "Usap buah yang melompat untuk skor tinggi dan hindari bom!",
+      "url": "https://nufat.id/games/fruit-slice/",
+      "accent": "#10B981",
+      "emoji": "🍉",
+      "tags": [
+        "Aksi",
+        "Swipe"
+      ],
+      "active": true
+    },
+    {
+      "id": "space-dodge",
+      "title": "SPACE DODGE",
+      "genre": "Arcade Antariksa",
+      "description": "Geser pesawatmu menghindari hujan meteor & kumpulkan bintang emas!",
+      "url": "https://nufat.id/games/space-dodge/",
+      "accent": "#6366F1",
+      "emoji": "☄️",
+      "tags": [
+        "Aksi",
+        "Refleks"
+      ],
+      "active": true
+    },
+    {
+      "id": "lights-out",
+      "title": "LIGHTS OUT",
+      "genre": "Puzzle Lampu",
+      "description": "Matikan seluruh lampu kuning di papan 5x5 dengan strategi cerdas!",
+      "url": "https://nufat.id/games/lights-out/",
+      "accent": "#F59E0B",
+      "emoji": "💡",
+      "tags": [
+        "Puzzle",
+        "Otak"
+      ],
+      "active": true
+    },
+    {
+      "id": "sudoku-mini",
+      "title": "SUDOKU 4X4",
+      "genre": "Puzzle Angka",
+      "description": "Isi angka 1 sampai 4 tanpa kembar di baris, kolom, dan kotak 2x2!",
+      "url": "https://nufat.id/games/sudoku-mini/",
+      "accent": "#38BDF8",
+      "emoji": "🧮",
+      "tags": [
+        "Puzzle",
+        "Angka"
       ],
       "active": true
     }

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Whack-a-Bot — Nufat Games</title>
+<style>
+  *{box-sizing:border-box;user-select:none;-webkit-user-select:none}
+  html,body{margin:0;padding:0;width:100%;height:100%;background:#050714;color:#fff;font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;display:flex;align-items:center;justify-content:center}
+  .wrap{width:100%;max-width:380px;padding:18px;text-align:center}
+  h1{margin:0 0 10px;font-size:24px;font-weight:900;color:#facc15}
+  .row{display:flex;justify-content:center;gap:10px;margin-bottom:14px}
+  .pill{background:#0e1730;border:1px solid rgba(250,204,21,.35);border-radius:999px;padding:5px 14px;font-size:13px;font-weight:900}
+  .pill b{color:#22d3ee}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;aspect-ratio:1;margin:0 auto 16px}
+  .hole{border-radius:18px;border:1.5px solid #1e2d4d;background:#0a1226;font-size:40px;display:grid;place-items:center;cursor:pointer;transition:transform .08s,background .1s}
+  .hole.up{background:#16254a;border-color:#22d3ee;transform:scale(1.03)}
+  .hole.gold{background:#3b2c0a;border-color:#facc15}
+  .hole.bomb{background:#3b0a18;border-color:#fb7185}
+  .btn{width:100%;padding:13px;border:none;border-radius:14px;font-size:15px;font-weight:900;background:linear-gradient(90deg,#facc15,#f97316);color:#050714;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>WHACK-A-BOT</h1>
+  <div class="row">
+    <div class="pill">SKOR <b id="sc">0</b></div>
+    <div class="pill">WAKTU <b id="tm">30</b>s</div>
+  </div>
+  <div class="grid" id="grid"></div>
+  <button class="btn" id="playBtn" type="button">MULAI 30 DETIK</button>
+</div>
+<script>
+(() => {
+  const grid = document.getElementById('grid'), scEl = document.getElementById('sc'), tmEl = document.getElementById('tm'), playBtn = document.getElementById('playBtn');
+  const holes = [];
+  for (let i = 0; i < 9; i++) {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'hole'; b.dataset.t = '';
+    b.addEventListener('pointerdown', e => { e.preventDefault(); hit(b); });
+    grid.appendChild(b); holes.push(b);
+  }
+  let score = 0, time = 30, running = false, tInt = null, sInt = null;
+
+  function hit(b) {
+    if (!running || !b.dataset.t) return;
+    const t = b.dataset.t;
+    if (t === 'bot') score += 10;
+    else if (t === 'gold') score += 30;
+    else if (t === 'bomb') score = Math.max(0, score - 25);
+    scEl.textContent = String(score);
+    b.dataset.t = ''; b.textContent = ''; b.className = 'hole';
+  }
+
+  function spawn() {
+    holes.forEach(h => { h.dataset.t = ''; h.textContent = ''; h.className = 'hole'; });
+    const count = Math.random() < 0.35 ? 2 : 1;
+    for (let k = 0; k < count; k++) {
+      const h = holes[Math.floor(Math.random() * 9)];
+      const r = Math.random();
+      if (r < 0.16) { h.dataset.t = 'gold'; h.textContent = '👑'; h.className = 'hole up gold'; }
+      else if (r < 0.32) { h.dataset.t = 'bomb'; h.textContent = '💣'; h.className = 'hole up bomb'; }
+      else { h.dataset.t = 'bot'; h.textContent = '🤖'; h.className = 'hole up'; }
+    }
+  }
+
+  function start() {
+    score = 0; time = 30; running = true;
+    scEl.textContent = '0'; tmEl.textContent = '30'; playBtn.textContent = 'BERLANGSUNG...';
+    if (tInt) clearInterval(tInt); if (sInt) clearInterval(sInt);
+    spawn();
+    sInt = setInterval(spawn, 740);
+    tInt = setInterval(() => {
+      time--; tmEl.textContent = String(time);
+      if (time <= 0) {
+        running = false; clearInterval(tInt); clearInterval(sInt);
+        holes.forEach(h => { h.dataset.t = ''; h.textContent = ''; h.className = 'hole'; });
+        playBtn.textContent = `SELESAI! SKOR ${score} — MAIN LAGI`;
+        try { window.NufatGamesBridge?.postMessage(JSON.stringify({ event: 'score', gameId: 'whack-bot', score })); } catch (_) {}
+      }
+    }, 1000);
+  }
+
+  playBtn.addEventListener('click', start);
+})();
+</script>
+</body>
+</html>
