@@ -1,7 +1,23 @@
 {
-  "version": 11,
+  "version": 12,
   "updated_at": "2026-11-28",
   "games": [
+    {
+      "id": "jungle-dash",
+      "title": "JUNGLE DASH",
+      "genre": "Platformer 60 FPS",
+      "description": "Platformer 60 FPS ala Super Dash: double jump melewati jurang, injak kumbang, trampolin pegas, power-up Perisai & Turbo di 3 bioma!",
+      "url": "https://nufat.id/games/jungle-dash/",
+      "accent": "#22C55E",
+      "tags": [
+        "WebView",
+        "Arcade",
+        "Platformer",
+        "60FPS"
+      ],
+      "active": true,
+      "emoji": "🐦"
+    },
     {
       "id": "catur-ai",
       "title": "CATUR AI",
