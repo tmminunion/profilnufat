@@ -1,5 +1,5 @@
 {
-  "version": 2,
+  "version": 3,
   "updated_at": "2026-11-28",
   "games": [
     {
@@ -60,6 +60,156 @@
       "url": "https://nufat.id/games/memory-match/",
       "accent": "#F59E0B",
       "tags": ["WebView", "Puzzle", "Santai"],
+      "active": true
+    },
+    {
+      "id": "kuis-umum",
+      "title": "KUIS SUPER BRILIAN",
+      "genre": "Kuis Cerdas Cermat",
+      "description": "Uji wawasan umum serba-serbi dunia dengan timer cepat & bonus streak!",
+      "url": "https://nufat.id/games/quiz/?pack=kuis-umum",
+      "accent": "#3B82F6",
+      "tags": ["Kuis", "Wawasan"],
+      "active": true
+    },
+    {
+      "id": "tebak-bendera",
+      "title": "TEBAK BENDERA",
+      "genre": "Kuis Geografi",
+      "description": "Seberapa cepat kamu mengenali bendera negara-negara di dunia?",
+      "url": "https://nufat.id/games/quiz/?pack=tebak-bendera",
+      "accent": "#EF4444",
+      "tags": ["Kuis", "Dunia"],
+      "active": true
+    },
+    {
+      "id": "ibu-kota",
+      "title": "IBU KOTA DUNIA",
+      "genre": "Kuis Geografi",
+      "description": "Tebak ibu kota resmi dari berbagai negara populer di dunia!",
+      "url": "https://nufat.id/games/quiz/?pack=ibu-kota",
+      "accent": "#06B6D4",
+      "tags": ["Kuis", "Geografi"],
+      "active": true
+    },
+    {
+      "id": "kuis-sains",
+      "title": "KUIS SAINS",
+      "genre": "Fisika & Biologi",
+      "description": "Fisika, kimia, dan biologi seru dalam format kuis cepat!",
+      "url": "https://nufat.id/games/quiz/?pack=kuis-sains",
+      "accent": "#10B981",
+      "tags": ["Kuis", "Sains"],
+      "active": true
+    },
+    {
+      "id": "matematika-kilat",
+      "title": "MATH SPRINT",
+      "genre": "Hitung Cepat",
+      "description": "10 soal hitung cepat acak setiap ronde untuk pemanasan otak!",
+      "url": "https://nufat.id/games/quiz/?pack=matematika-kilat",
+      "accent": "#F59E0B",
+      "tags": ["Kuis", "Matematika"],
+      "active": true
+    },
+    {
+      "id": "tebak-emoji",
+      "title": "TEBAK EMOJI",
+      "genre": "Teka-Teki Seru",
+      "description": "Pecahkan makna gabungan emoji menjadi kata atau istilah terkenal!",
+      "url": "https://nufat.id/games/quiz/?pack=tebak-emoji",
+      "accent": "#EC4899",
+      "tags": ["Kuis", "Emoji"],
+      "active": true
+    },
+    {
+      "id": "kuis-sejarah",
+      "title": "SEJARAH NUSANTARA",
+      "genre": "Kuis Sejarah",
+      "description": "Kenali peristiwa bersejarah Indonesia dan tokoh penting bangsa!",
+      "url": "https://nufat.id/games/quiz/?pack=kuis-sejarah",
+      "accent": "#EA580C",
+      "tags": ["Kuis", "Sejarah"],
+      "active": true
+    },
+    {
+      "id": "kuis-teknologi",
+      "title": "TECH & CODING",
+      "genre": "Kuis IT & AI",
+      "description": "Seberapa paham kamu tentang dunia IT, pemrograman, dan AI?",
+      "url": "https://nufat.id/games/quiz/?pack=kuis-teknologi",
+      "accent": "#6366F1",
+      "tags": ["Kuis", "Tech"],
+      "active": true
+    },
+    {
+      "id": "kuis-bola",
+      "title": "KUIS SEPAK BOLA",
+      "genre": "Olahraga",
+      "description": "Tantang pengetahuanmu tentang Piala Dunia, klub top, dan legenda bola!",
+      "url": "https://nufat.id/games/quiz/?pack=kuis-bola",
+      "accent": "#22C55E",
+      "tags": ["Kuis", "Bola"],
+      "active": true
+    },
+    {
+      "id": "kuis-otomotif",
+      "title": "OTOMOTIF PRO",
+      "genre": "Mobil & Pabrik",
+      "description": "Tes pengetahuan seputar mobil, mesin, 5R, Kaizen, dan manufaktur!",
+      "url": "https://nufat.id/games/quiz/?pack=kuis-otomotif",
+      "accent": "#F97316",
+      "tags": ["Kuis", "Otomotif"],
+      "active": true
+    },
+    {
+      "id": "kuis-inggris",
+      "title": "VOCAB MASTER",
+      "genre": "Bahasa Inggris",
+      "description": "Asah kosakata bahasa Inggris sehari-hari dan profesional!",
+      "url": "https://nufat.id/games/quiz/?pack=kuis-inggris",
+      "accent": "#8B5CF6",
+      "tags": ["Kuis", "English"],
+      "active": true
+    },
+    {
+      "id": "kuis-kuliner",
+      "title": "KULINER NUSANTARA",
+      "genre": "Makanan Khas",
+      "description": "Tebak asal daerah dari makanan khas paling lezat di Indonesia!",
+      "url": "https://nufat.id/games/quiz/?pack=kuis-kuliner",
+      "accent": "#E11D48",
+      "tags": ["Kuis", "Kuliner"],
+      "active": true
+    },
+    {
+      "id": "kuis-hewan",
+      "title": "DUNIA SATWA",
+      "genre": "Fakta Hewan",
+      "description": "Fakta unik dan seru tentang hewan darat, laut, dan udara!",
+      "url": "https://nufat.id/games/quiz/?pack=kuis-hewan",
+      "accent": "#14B8A6",
+      "tags": ["Kuis", "Satwa"],
+      "active": true
+    },
+    {
+      "id": "kuis-planet",
+      "title": "JELAJAH ANTARIKSA",
+      "genre": "Tata Surya",
+      "description": "Uji pengetahuanmu tentang tata surya, planet, dan galaksi!",
+      "url": "https://nufat.id/games/quiz/?pack=kuis-planet",
+      "accent": "#4F46E5",
+      "tags": ["Kuis", "Planet"],
+      "active": true
+    },
+    {
+      "id": "kuis-logika",
+      "title": "ASAH LOGIKA IQ",
+      "genre": "Teka-Teki IQ",
+      "description": "Pecahkan deret angka, pola, dan teka-teki logika singkat!",
+      "url": "https://nufat.id/games/quiz/?pack=kuis-logika",
+      "accent": "#A855F7",
+      "tags": ["Kuis", "Logika"],
       "active": true
     }
   ]

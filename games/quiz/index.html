@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Nufat Quiz Arena</title>
+<style>
+  *{box-sizing:border-box;user-select:none;-webkit-user-select:none}
+  html,body{margin:0;padding:0;width:100%;height:100%;background:#050714;color:#f8fafc;font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;display:flex;align-items:center;justify-content:center}
+  .wrap{width:100%;max-width:440px;padding:18px;display:flex;flex-direction:column;gap:14px}
+  .top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .badge{font-size:11px;font-weight:900;padding:5px 12px;border-radius:999px;background:rgba(34,211,238,.14);border:1px solid rgba(34,211,238,.45);color:#22d3ee}
+  .pills{display:flex;gap:8px}
+  .pill{background:#0d152c;border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:5px 10px;font-size:12px;font-weight:900}
+  .pill span{color:#facc15}
+  .bar-bg{height:7px;background:#111c38;border-radius:999px;overflow:hidden}
+  .bar-fill{height:100%;width:100%;background:linear-gradient(90deg,#22d3ee,#a855f7);transition:width .15s linear}
+  .card{background:#0b1228;border:1.5px solid rgba(56,189,248,.28);border-radius:20px;padding:22px 18px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+  .qnum{font-size:11px;font-weight:800;color:#94a3b8;letter-spacing:.8px;margin-bottom:8px}
+  .qtxt{font-size:20px;font-weight:900;line-height:1.35;margin:0}
+  .opts{display:grid;gap:10px}
+  .opt{width:100%;padding:14px 16px;border-radius:14px;border:1.5px solid rgba(255,255,255,.14);background:#0f1936;color:#fff;font-size:14.5px;font-weight:800;text-align:left;cursor:pointer;transition:transform .08s,border-color .15s,background .15s}
+  .opt:active{transform:scale(.98)}
+  .opt.ok{background:rgba(16,185,129,.22);border-color:#34d399;color:#a7f3d0}
+  .opt.no{background:rgba(244,63,94,.22);border-color:#fb7185;color:#fecdd3}
+  .btn{width:100%;padding:14px;border:none;border-radius:14px;font-size:15px;font-weight:900;cursor:pointer;background:linear-gradient(90deg,#22d3ee,#3b82f6);color:#050714}
+  .hidden{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="badge" id="packBadge">NUFAT QUIZ</div>
+    <div class="pills">
+      <div class="pill">SKOR <span id="sc">0</span></div>
+      <div class="pill">🔥 <span id="st">0</span></div>
+    </div>
+  </div>
+  <div class="bar-bg"><div class="bar-fill" id="tbar"></div></div>
+
+  <!-- Start / End Screen -->
+  <div class="card" id="menuCard">
+    <div style="font-size:44px;margin-bottom:6px" id="menuIco">🧠</div>
+    <h1 id="menuTitle" style="margin:0 0 8px;font-size:24px;font-weight:900">KUIS SUPER BRILIAN</h1>
+    <p id="menuDesc" style="margin:0 0 18px;font-size:13.5px;color:#94a3b8;line-height:1.5">Jawab cepat sebelum waktu habis untuk dapat bonus streak!</p>
+    <button class="btn" id="playBtn" type="button">MULAI KUIS</button>
+  </div>
+
+  <!-- Question Screen -->
+  <div id="playArea" class="hidden" style="display:flex;flex-direction:column;gap:14px">
+    <div class="card">
+      <div class="qnum" id="qnum">SOAL 1 / 10</div>
+      <p class="qtxt" id="qtxt"></p>
+    </div>
+    <div class="opts" id="opts"></div>
+  </div>
+</div>
+
+<script src="packs.js"></script>
+<script>
+(() => {
+  const params = new URLSearchParams(location.search);
+  const packId = params.get('pack') || 'kuis-umum';
+  const pack = (window.NUFAT_QUIZ_PACKS && window.NUFAT_QUIZ_PACKS[packId]) || window.NUFAT_QUIZ_PACKS['kuis-umum'];
+
+  const packBadge = document.getElementById('packBadge');
+  const scEl = document.getElementById('sc');
+  const stEl = document.getElementById('st');
+  const tbar = document.getElementById('tbar');
+  const menuCard = document.getElementById('menuCard');
+  const menuIco = document.getElementById('menuIco');
+  const menuTitle = document.getElementById('menuTitle');
+  const menuDesc = document.getElementById('menuDesc');
+  const playBtn = document.getElementById('playBtn');
+  const playArea = document.getElementById('playArea');
+  const qnum = document.getElementById('qnum');
+  const qtxt = document.getElementById('qtxt');
+  const optsEl = document.getElementById('opts');
+
+  document.title = pack.title + ' — Nufat Games';
+  packBadge.textContent = pack.title;
+  menuIco.textContent = pack.icon || '🧠';
+  menuTitle.textContent = pack.title;
+  menuDesc.textContent = pack.desc;
+
+  let ac = null;
+  function beep(f, d = 0.09) {
+    try {
+      if (!ac) ac = new (window.AudioContext || window.webkitAudioContext)();
+      if (ac.state === 'suspended') ac.resume();
+      const o = ac.createOscillator(), g = ac.createGain();
+      o.type = 'triangle'; o.frequency.setValueAtTime(f, ac.currentTime);
+      g.gain.setValueAtTime(0.11, ac.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + d);
+      o.connect(g); g.connect(ac.destination); o.start(); o.stop(ac.currentTime + d);
+    } catch (_) {}
+  }
+
+  let questions = [], idx = 0, score = 0, streak = 0, correct = 0, lock = false, timerId = null, timeLeft = 12;
+
+  function buildMathQuestions() {
+    const out = [];
+    for (let i = 0; i < 10; i++) {
+      const op = ['+', '-', '×'][Math.floor(Math.random() * 3)];
+      let a, b, ans;
+      if (op === '+') { a = 8 + Math.floor(Math.random() * 45); b = 7 + Math.floor(Math.random() * 45); ans = a + b; }
+      else if (op === '-') { a = 25 + Math.floor(Math.random() * 55); b = 5 + Math.floor(Math.random() * 24); ans = a - b; }
+      else { a = 3 + Math.floor(Math.random() * 11); b = 3 + Math.floor(Math.random() * 10); ans = a * b; }
+      const set = new Set([ans]);
+      while (set.size < 4) set.add(ans + (Math.floor(Math.random() * 11) - 5 || 3));
+      const arr = [...set].sort(() => Math.random() - 0.5);
+      out.push({ q: `Berapa hasil dari ${a} ${op} ${b} ?`, o: arr.map(String), a: arr.indexOf(ans) });
+    }
+    return out;
+  }
+
+  function start() {
+    questions = pack.proceduralMath
+      ? buildMathQuestions()
+      : [...pack.questions].sort(() => Math.random() - 0.5).slice(0, 10);
+    idx = 0; score = 0; streak = 0; correct = 0; lock = false;
+    scEl.textContent = '0'; stEl.textContent = '0';
+    menuCard.classList.add('hidden');
+    playArea.classList.remove('hidden');
+    showQuestion();
+  }
+
+  function showQuestion() {
+    if (idx >= questions.length) { finish(); return; }
+    lock = false;
+    const item = questions[idx];
+    qnum.textContent = `SOAL ${idx + 1} / ${questions.length}`;
+    qtxt.textContent = item.q;
+    optsEl.innerHTML = '';
+    item.o.forEach((txt, i) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'opt'; b.textContent = txt;
+      b.addEventListener('click', () => choose(i, b));
+      optsEl.appendChild(b);
+    });
+    timeLeft = 12;
+    tbar.style.width = '100%';
+    if (timerId) clearInterval(timerId);
+    timerId = setInterval(() => {
+      timeLeft -= 0.1;
+      tbar.style.width = Math.max(0, (timeLeft / 12) * 100) + '%';
+      if (timeLeft <= 0) {
+        clearInterval(timerId);
+        choose(-1, null);
+      }
+    }, 100);
+  }
+
+  function choose(choiceIdx, btn) {
+    if (lock) return;
+    lock = true;
+    if (timerId) clearInterval(timerId);
+    const item = questions[idx];
+    const buttons = optsEl.querySelectorAll('.opt');
+    if (choiceIdx === item.a) {
+      correct++; streak++;
+      score += 100 + streak * 25 + Math.floor(timeLeft * 5);
+      if (btn) btn.classList.add('ok');
+      beep(620 + streak * 40, 0.12);
+    } else {
+      streak = 0;
+      if (btn) btn.classList.add('no');
+      if (buttons[item.a]) buttons[item.a].classList.add('ok');
+      beep(190, 0.18);
+    }
+    scEl.textContent = String(score);
+    stEl.textContent = String(streak);
+    setTimeout(() => { idx++; showQuestion(); }, 820);
+  }
+
+  function finish() {
+    playArea.classList.add('hidden');
+    menuCard.classList.remove('hidden');
+    tbar.style.width = '100%';
+    const key = 'nufat_quiz_best_' + packId;
+    let best = 0;
+    try { best = parseInt(localStorage.getItem(key) || '0', 10) || 0; } catch (_) {}
+    if (score > best) { best = score; try { localStorage.setItem(key, String(best)); } catch (_) {} }
+    try { window.NufatGamesBridge?.postMessage(JSON.stringify({ event: 'score', gameId: packId, score })); } catch (_) {}
+    menuIco.textContent = correct >= 7 ? '🏆' : '🎯';
+    menuTitle.textContent = `SKOR: ${score}`;
+    menuDesc.textContent = `Benar ${correct}/${questions.length} soal • Rekor terbaik: ${best}`;
+    playBtn.textContent = 'MAIN LAGI';
+  }
+
+  playBtn.addEventListener('click', start);
+})();
+</script>
+</body>
+</html>
