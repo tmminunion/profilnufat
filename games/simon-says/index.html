@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Simon Neon — Nufat Games</title>
+<style>
+  *{box-sizing:border-box;user-select:none;-webkit-user-select:none}
+  html,body{margin:0;padding:0;width:100%;height:100%;background:#050714;color:#fff;font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;display:flex;align-items:center;justify-content:center}
+  .wrap{width:100%;max-width:360px;padding:18px;text-align:center}
+  h1{margin:0 0 6px;font-size:25px;font-weight:900;color:#c084fc}
+  .msg{font-size:13px;color:#94a3b8;margin-bottom:14px;min-height:20px}
+  .pads{display:grid;grid-template-columns:1fr 1fr;gap:14px;aspect-ratio:1;margin:0 auto 18px}
+  .pad{border:none;border-radius:22px;cursor:pointer;opacity:.55;transition:opacity .12s,transform .12s}
+  .pad.lit{opacity:1;transform:scale(1.04);box-shadow:0 0 30px currentColor}
+  .p0{background:#22d3ee;color:#22d3ee}
+  .p1{background:#fb7185;color:#fb7185}
+  .p2{background:#facc15;color:#facc15}
+  .p3{background:#34d399;color:#34d399}
+  .btn{width:100%;padding:13px;border:none;border-radius:14px;font-size:15px;font-weight:900;background:linear-gradient(90deg,#c084fc,#3b82f6);color:#050714;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>SIMON NEON</h1>
+  <div class="msg" id="msg">Ikuti urutan nyala warna & nada!</div>
+  <div class="pads">
+    <button class="pad p0" data-i="0" type="button"></button>
+    <button class="pad p1" data-i="1" type="button"></button>
+    <button class="pad p2" data-i="2" type="button"></button>
+    <button class="pad p3" data-i="3" type="button"></button>
+  </div>
+  <button class="btn" id="startBtn" type="button">MULAI</button>
+</div>
+<script>
+(() => {
+  const pads = [...document.querySelectorAll('.pad')], msgEl = document.getElementById('msg'), startBtn = document.getElementById('startBtn');
+  const freqs = [330, 440, 554, 659];
+  let ac = null, seq = [], step = 0, locked = true, best = 0;
+  try { best = parseInt(localStorage.getItem('nufat_simon_best') || '0', 10) || 0; } catch (_) {}
+
+  function tone(i, dur = 0.24) {
+    try {
+      if (!ac) ac = new (window.AudioContext || window.webkitAudioContext)();
+      if (ac.state === 'suspended') ac.resume();
+      const o = ac.createOscillator(), g = ac.createGain();
+      o.type = 'sine'; o.frequency.setValueAtTime(freqs[i], ac.currentTime);
+      g.gain.setValueAtTime(0.14, ac.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + dur);
+      o.connect(g); g.connect(ac.destination); o.start(); o.stop(ac.currentTime + dur);
+    } catch (_) {}
+  }
+
+  function flash(i) {
+    pads[i].classList.add('lit'); tone(i);
+    setTimeout(() => pads[i].classList.remove('lit'), 280);
+  }
+
+  function nextRound() {
+    locked = true; step = 0;
+    seq.push(Math.floor(Math.random() * 4));
+    msgEl.textContent = `Level ${seq.length} — Perhatikan urutan...`;
+    seq.forEach((p, idx) => setTimeout(() => flash(p), 500 + idx * 460));
+    setTimeout(() => { locked = false; msgEl.textContent = `Level ${seq.length} — Giliran kamu!`; }, 520 + seq.length * 460);
+  }
+
+  pads.forEach(p => p.addEventListener('click', () => {
+    if (locked) return;
+    const i = parseInt(p.dataset.i, 10);
+    flash(i);
+    if (i !== seq[step]) {
+      locked = true;
+      const score = Math.max(0, (seq.length - 1) * 100);
+      if (score > best) { best = score; try { localStorage.setItem('nufat_simon_best', String(best)); } catch (_) {} }
+      try { window.NufatGamesBridge?.postMessage(JSON.stringify({ event: 'score', gameId: 'simon-says', score })); } catch (_) {}
+      msgEl.textContent = `Salah urutan! Skor: ${score} • Best: ${best}`;
+      startBtn.textContent = 'MAIN LAGI';
+      return;
+    }
+    step++;
+    if (step === seq.length) {
+      locked = true;
+      setTimeout(nextRound, 650);
+    }
+  }));
+
+  startBtn.addEventListener('click', () => { seq = []; startBtn.textContent = 'ULANG'; nextRound(); });
+})();
+</script>
+</body>
+</html>

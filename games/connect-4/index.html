@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Connect 4 AI — Nufat Games</title>
+<style>
+  *{box-sizing:border-box;user-select:none;-webkit-user-select:none}
+  html,body{margin:0;padding:0;width:100%;height:100%;background:#050714;color:#fff;font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;display:flex;align-items:center;justify-content:center}
+  .wrap{width:100%;max-width:400px;padding:14px;text-align:center}
+  h1{margin:0 0 6px;font-size:23px;font-weight:900;color:#facc15}
+  .msg{font-size:13px;color:#cbd5e1;margin-bottom:10px;font-weight:700}
+  .board{background:#10224a;border:2px solid rgba(56,189,248,.4);border-radius:16px;padding:8px;display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+  .slot{aspect-ratio:1;border-radius:50%;background:#050714;border:none;cursor:pointer;transition:background .15s}
+  .slot.p1{background:radial-gradient(circle at 35% 35%,#fde047,#eab308)}
+  .slot.p2{background:radial-gradient(circle at 35% 35%,#fb7185,#e11d48)}
+  .btn{margin-top:14px;padding:11px 20px;border:none;border-radius:12px;font-weight:900;background:#22d3ee;color:#050714;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>CONNECT 4 AI</h1>
+  <div class="msg" id="msg">Tap kolom untuk jatuhkan koin Kuning!</div>
+  <div class="board" id="board"></div>
+  <button class="btn" id="resetBtn" type="button">Main Lagi</button>
+</div>
+<script>
+(() => {
+  const R = 6, C = 7;
+  const boardEl = document.getElementById('board'), msgEl = document.getElementById('msg');
+  let g = [], over = false, wins = 0;
+
+  function check(p) {
+    for (let r = 0; r < R; r++) for (let c = 0; c < C; c++) {
+      if (g[r][c] !== p) continue;
+      if (c + 3 < C && g[r][c+1] === p && g[r][c+2] === p && g[r][c+3] === p) return true;
+      if (r + 3 < R && g[r+1][c] === p && g[r+2][c] === p && g[r+3][c] === p) return true;
+      if (r + 3 < R && c + 3 < C && g[r+1][c+1] === p && g[r+2][c+2] === p && g[r+3][c+3] === p) return true;
+      if (r - 3 >= 0 && c + 3 < C && g[r-1][c+1] === p && g[r-2][c+2] === p && g[r-3][c+3] === p) return true;
+    }
+    return false;
+  }
+
+  function dropInCol(col, p) {
+    for (let r = R - 1; r >= 0; r--) {
+      if (g[r][col] === 0) { g[r][col] = p; return r; }
+    }
+    return -1;
+  }
+
+  function aiTurn() {
+    const valid = [];
+    for (let c = 0; c < C; c++) if (g[0][c] === 0) valid.push(c);
+    if (!valid.length) { over = true; msgEl.textContent = '🤝 Seri!'; return; }
+    // Win if possible, else block player, else center bias
+    let pick = valid[Math.floor(Math.random() * valid.length)];
+    for (const p of [2, 1]) {
+      for (const c of valid) {
+        const r = dropInCol(c, p);
+        const w = check(p);
+        g[r][c] = 0;
+        if (w) { pick = c; break; }
+      }
+      if (pick !== undefined) {
+        const rTest = dropInCol(pick, p);
+        const ok = check(p);
+        g[rTest][pick] = 0;
+        if (ok) break;
+      }
+    }
+    dropInCol(pick, 2);
+    render();
+    if (check(2)) { over = true; msgEl.textContent = '🤖 AI Menang! Coba lagi.'; }
+    else if (g[0].every(v => v !== 0)) { over = true; msgEl.textContent = '🤝 Seri!'; }
+    else msgEl.textContent = 'Giliran kamu (Kuning)';
+  }
+
+  function render() {
+    boardEl.innerHTML = '';
+    for (let r = 0; r < R; r++) for (let c = 0; c < C; c++) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'slot' + (g[r][c] === 1 ? ' p1' : g[r][c] === 2 ? ' p2' : '');
+      b.addEventListener('click', () => {
+        if (over) return;
+        if (dropInCol(c, 1) < 0) return;
+        render();
+        if (check(1)) {
+          over = true; wins++; msgEl.textContent = `🏆 Kamu Menang! (Total menang: ${wins})`;
+          try { window.NufatGamesBridge?.postMessage(JSON.stringify({ event: 'score', gameId: 'connect-4', score: wins * 150 })); } catch (_) {}
+          return;
+        }
+        msgEl.textContent = 'AI menjatuhkan koin...';
+        setTimeout(aiTurn, 280);
+      });
+      boardEl.appendChild(b);
+    }
+  }
+
+  function start() { g = Array.from({ length: R }, () => Array(C).fill(0)); over = false; msgEl.textContent = 'Tap kolom untuk jatuhkan koin Kuning!'; render(); }
+  document.getElementById('resetBtn').addEventListener('click', start);
+  start();
+})();
+</script>
+</body>
+</html>

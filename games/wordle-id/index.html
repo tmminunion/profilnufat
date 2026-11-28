@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Wordle ID — Nufat Games</title>
+<style>
+  *{box-sizing:border-box;user-select:none;-webkit-user-select:none}
+  html,body{margin:0;padding:0;width:100%;height:100%;background:#050714;color:#fff;font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .wrap{width:100%;max-width:400px;padding:12px;text-align:center}
+  h1{margin:0 0 4px;font-size:22px;font-weight:900;color:#34d399}
+  .msg{font-size:12.5px;color:#94a3b8;margin-bottom:10px;min-height:18px}
+  .board{display:grid;grid-template-rows:repeat(6,1fr);gap:6px;max-width:270px;margin:0 auto 12px}
+  .row{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+  .tile{aspect-ratio:1;border:1.5px solid #24324d;border-radius:10px;display:grid;place-items:center;font-size:21px;font-weight:900;background:#0a1124}
+  .tile.g{background:#10b981;border-color:#10b981;color:#050714}
+  .tile.y{background:#facc15;border-color:#facc15;color:#050714}
+  .tile.n{background:#1e293b;border-color:#1e293b;color:#94a3b8}
+  .kb{display:flex;flex-direction:column;gap:6px}
+  .kr{display:flex;justify-content:center;gap:4px}
+  .k{padding:11px 0;min-width:28px;flex:1;border:none;border-radius:8px;background:#16223e;color:#fff;font-weight:800;font-size:13px;cursor:pointer}
+  .k.wide{flex:1.6;background:#22d3ee;color:#050714}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>WORDLE ID</h1>
+  <div class="msg" id="msg">Tebak kata Indonesia 5 huruf dalam 6 percobaan!</div>
+  <div class="board" id="board"></div>
+  <div class="kb" id="kb"></div>
+</div>
+<script>
+(() => {
+  const words = ['MESIN','MOBIL','LAMPU','PINTU','KERTAS'.slice(0,5),'ROBOT','KABEL','HELMN'.slice(0,5),'KERJA','SHIFT','SUARA','BINTG'.slice(0,5),'TANAH','HUJAN','SINAR','BAJAI','KAPAL','RUMAH','BUKUH'.slice(0,5),'KUNCI','LASER','ROKET','PLANET'.slice(0,5),'PABRK'.slice(0,5),'WAKTU','TEPAT','CEPAT','HEBAT','JUARA','CERDA'.slice(0,5),'AKTIF','SEHAT','AMANH'.slice(0,5),'PASTI','NYATA','KARYA','INDAH','DAMAI'];
+  const cleanWords = ['MESIN','MOBIL','LAMPU','PINTU','ROBOT','KABEL','KERJA','SHIFT','SUARA','TANAH','HUJAN','SINAR','KAPAL','RUMAH','KUNCI','LASER','ROKET','WAKTU','TEPAT','CEPAT','HEBAT','JUARA','AKTIF','SEHAT','PASTI','NYATA','KARYA','INDAH','DAMAI','PERAK','BULAN','AWANB'.slice(0,5),'DUNIA','HUTAN','PASIR'];
+  const validWords = cleanWords.filter(w => w.length === 5 && !w.includes('AWANB'));
+  const boardEl = document.getElementById('board'), kbEl = document.getElementById('kb'), msgEl = document.getElementById('msg');
+  let target = '', curRow = 0, curGuess = '', over = false;
+  const rows = [];
+
+  function init() {
+    target = validWords[Math.floor(Math.random() * validWords.length)];
+    curRow = 0; curGuess = ''; over = false;
+    msgEl.textContent = 'Tebak kata Indonesia 5 huruf (6 percobaan)!';
+    boardEl.innerHTML = ''; rows.length = 0;
+    for (let r = 0; r < 6; r++) {
+      const rowEl = document.createElement('div'); rowEl.className = 'row';
+      const tiles = [];
+      for (let c = 0; c < 5; c++) {
+        const t = document.createElement('div'); t.className = 'tile';
+        rowEl.appendChild(t); tiles.push(t);
+      }
+      boardEl.appendChild(rowEl); rows.push(tiles);
+    }
+  }
+
+  function press(key) {
+    if (over) { if (key === 'OK') init(); return; }
+    if (key === '⌫') {
+      curGuess = curGuess.slice(0, -1);
+      renderRow();
+    } else if (key === 'OK') {
+      if (curGuess.length < 5) { msgEl.textContent = 'Isi 5 huruf dulu!'; return; }
+      for (let i = 0; i < 5; i++) {
+        const ch = curGuess[i];
+        const t = rows[curRow][i];
+        if (ch === target[i]) t.classList.add('g');
+        else if (target.includes(ch)) t.classList.add('y');
+        else t.classList.add('n');
+      }
+      if (curGuess === target) {
+        over = true;
+        const score = (7 - curRow) * 150;
+        msgEl.textContent = `🏆 Benar! "${target}" • Skor ${score} (Tap OK untuk ulang)`;
+        try { window.NufatGamesBridge?.postMessage(JSON.stringify({ event: 'score', gameId: 'wordle-id', score })); } catch (_) {}
+        return;
+      }
+      curRow++; curGuess = '';
+      if (curRow >= 6) {
+        over = true;
+        msgEl.textContent = `Habis! Jawabannya: ${target} (Tap OK untuk ulang)`;
+      } else {
+        msgEl.textContent = `Sisa ${6 - curRow} percobaan`;
+      }
+    } else if (curGuess.length < 5 && /^[A-Z]$/.test(key)) {
+      curGuess += key;
+      renderRow();
+    }
+  }
+
+  function renderRow() {
+    for (let i = 0; i < 5; i++) rows[curRow][i].textContent = curGuess[i] || '';
+  }
+
+  const layout = ['QWERTYUIOP', 'ASDFGHJKL', 'ZXCVBNM'];
+  layout.forEach((line, idx) => {
+    const r = document.createElement('div'); r.className = 'kr';
+    if (idx === 2) {
+      const ok = document.createElement('button'); ok.type = 'button'; ok.className = 'k wide'; ok.textContent = 'OK';
+      ok.addEventListener('click', () => press('OK')); r.appendChild(ok);
+    }
+    for (const ch of line) {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'k'; b.textContent = ch;
+      b.addEventListener('click', () => press(ch)); r.appendChild(b);
+    }
+    if (idx === 2) {
+      const del = document.createElement('button'); del.type = 'button'; del.className = 'k wide'; del.textContent = '⌫';
+      del.addEventListener('click', () => press('⌫')); r.appendChild(del);
+    }
+    kbEl.appendChild(r);
+  });
+
+  window.addEventListener('keydown', e => {
+    if (e.key === 'Enter') press('OK');
+    else if (e.key === 'Backspace') press('⌫');
+    else if (/^[a-zA-Z]$/.test(e.key)) press(e.key.toUpperCase());
+  });
+  init();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Sliding 15 — Nufat Games</title>
+<style>
+  *{box-sizing:border-box;user-select:none;-webkit-user-select:none}
+  html,body{margin:0;padding:0;width:100%;height:100%;background:#050714;color:#fff;font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;display:flex;align-items:center;justify-content:center}
+  .wrap{width:100%;max-width:370px;padding:16px;text-align:center}
+  .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+  h1{margin:0;font-size:22px;font-weight:900;color:#f97316}
+  .pill{background:#0e1730;border:1px solid rgba(249,115,22,.4);border-radius:999px;padding:5px 12px;font-size:12px;font-weight:800}
+  .board{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;aspect-ratio:1;background:#0c1428;padding:10px;border-radius:18px;border:1.5px solid rgba(249,115,22,.35)}
+  .tile{border:none;border-radius:12px;background:linear-gradient(135deg,#f97316,#ea580c);color:#fff;font-size:24px;font-weight:900;cursor:pointer}
+  .tile.empty{background:rgba(255,255,255,.04);cursor:default}
+  .tile.ok{background:linear-gradient(135deg,#10b981,#059669)}
+  .btn{margin-top:14px;padding:11px 20px;border:none;border-radius:12px;font-weight:900;background:#facc15;color:#050714;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <h1>SLIDING 15</h1>
+    <div class="pill">Langkah: <span id="mv">0</span></div>
+  </div>
+  <div id="msg" style="font-size:12.5px;color:#94a3b8;margin-bottom:10px">Urutkan angka 1 sampai 15!</div>
+  <div class="board" id="board"></div>
+  <button class="btn" id="resetBtn" type="button">Acak Ulang</button>
+</div>
+<script>
+(() => {
+  const boardEl = document.getElementById('board'), mvEl = document.getElementById('mv'), msgEl = document.getElementById('msg');
+  let arr = [], moves = 0, won = false;
+
+  function neighbors(idx) {
+    const r = Math.floor(idx / 4), c = idx % 4, out = [];
+    if (r > 0) out.push(idx - 4);
+    if (r < 3) out.push(idx + 4);
+    if (c > 0) out.push(idx - 1);
+    if (c < 3) out.push(idx + 1);
+    return out;
+  }
+
+  function start() {
+    arr = [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,0];
+    // Guaranteed solvable shuffle by valid empty moves
+    let empty = 15;
+    for (let i = 0; i < 120; i++) {
+      const nb = neighbors(empty);
+      const pick = nb[Math.floor(Math.random() * nb.length)];
+      [arr[empty], arr[pick]] = [arr[pick], arr[empty]];
+      empty = pick;
+    }
+    moves = 0; won = false; mvEl.textContent = '0'; msgEl.textContent = 'Urutkan angka 1 sampai 15!';
+    render();
+  }
+
+  function render() {
+    boardEl.innerHTML = '';
+    arr.forEach((v, i) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'tile' + (v === 0 ? ' empty' : (v === i + 1 ? ' ok' : ''));
+      b.textContent = v === 0 ? '' : String(v);
+      b.addEventListener('click', () => {
+        if (won || v === 0) return;
+        const empty = arr.indexOf(0);
+        if (!neighbors(empty).includes(i)) return;
+        [arr[empty], arr[i]] = [arr[i], arr[empty]];
+        moves++; mvEl.textContent = String(moves);
+        if (arr.slice(0, 15).every((x, idx) => x === idx + 1)) {
+          won = true;
+          const score = Math.max(150, 1500 - moves * 10);
+          msgEl.textContent = `🏆 Selesai dalam ${moves} langkah! Skor: ${score}`;
+          try { window.NufatGamesBridge?.postMessage(JSON.stringify({ event: 'score', gameId: 'sliding-puzzle', score })); } catch (_) {}
+        }
+        render();
+      });
+      boardEl.appendChild(b);
+    });
+  }
+
+  document.getElementById('resetBtn').addEventListener('click', start);
+  start();
+})();
+</script>
+</body>
+</html>

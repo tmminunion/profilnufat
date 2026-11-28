@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Tic-Tac-Toe AI — Nufat Games</title>
+<style>
+  *{box-sizing:border-box;user-select:none;-webkit-user-select:none}
+  html,body{margin:0;padding:0;width:100%;height:100%;background:#050714;color:#fff;font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;display:flex;align-items:center;justify-content:center}
+  .wrap{width:100%;max-width:380px;padding:18px;text-align:center}
+  h1{margin:0 0 10px;font-size:24px;font-weight:900;color:#22d3ee}
+  .row{display:flex;justify-content:center;gap:8px;margin-bottom:14px}
+  .pill{background:#0e1730;border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:5px 12px;font-size:12px;font-weight:800}
+  .pill b{color:#facc15}
+  .board{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;aspect-ratio:1;margin:0 auto 14px}
+  .cell{background:#0d162e;border:1.5px solid rgba(56,189,248,.3);border-radius:16px;font-size:44px;font-weight:900;display:grid;place-items:center;cursor:pointer}
+  .cell.x{color:#22d3ee}
+  .cell.o{color:#fb7185}
+  .cell.win{background:rgba(52,211,153,.22);border-color:#34d399}
+  .msg{font-size:14px;font-weight:800;color:#cbd5e1;margin-bottom:12px;min-height:20px}
+  .btn{padding:11px 18px;border:none;border-radius:12px;font-weight:900;font-size:13.5px;cursor:pointer;background:linear-gradient(90deg,#22d3ee,#3b82f6);color:#050714}
+  .mode{background:#111c3a;color:#cbd5e1;border:1px solid rgba(255,255,255,.16);padding:7px 12px;border-radius:10px;font-size:12px;font-weight:800;cursor:pointer}
+  .mode.on{background:#facc15;color:#050714;border-color:#facc15}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>TIC-TAC-TOE AI</h1>
+  <div class="row">
+    <div class="pill">Menang: <b id="w">0</b></div>
+    <div class="pill">Seri: <b id="d">0</b></div>
+    <div class="pill">AI: <b id="l">0</b></div>
+  </div>
+  <div class="row">
+    <button class="mode on" id="mNorm" type="button">Normal</button>
+    <button class="mode" id="mPro" type="button">AI Pro</button>
+  </div>
+  <div class="board" id="board"></div>
+  <div class="msg" id="msg">Giliran kamu (X)</div>
+  <button class="btn" id="resetBtn" type="button">Main Lagi</button>
+</div>
+<script>
+(() => {
+  const boardEl = document.getElementById('board'), msgEl = document.getElementById('msg');
+  const wEl = document.getElementById('w'), dEl = document.getElementById('d'), lEl = document.getElementById('l');
+  const wins = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+  let b = Array(9).fill(''), over = false, pro = false, scW = 0, scD = 0, scL = 0;
+
+  function checkWin(arr) {
+    for (const line of wins) {
+      const [a, c, d] = line;
+      if (arr[a] && arr[a] === arr[c] && arr[a] === arr[d]) return { p: arr[a], line };
+    }
+    return arr.every(v => v) ? { p: 'D', line: [] } : null;
+  }
+
+  function minimax(arr, isMax) {
+    const res = checkWin(arr);
+    if (res) return res.p === 'O' ? 10 : (res.p === 'X' ? -10 : 0);
+    let best = isMax ? -99 : 99;
+    for (let i = 0; i < 9; i++) {
+      if (!arr[i]) {
+        arr[i] = isMax ? 'O' : 'X';
+        const val = minimax(arr, !isMax);
+        arr[i] = '';
+        best = isMax ? Math.max(best, val) : Math.min(best, val);
+      }
+    }
+    return best;
+  }
+
+  function aiMove() {
+    const empty = b.map((v, i) => v ? -1 : i).filter(i => i >= 0);
+    if (!empty.length) return;
+    let pick = empty[Math.floor(Math.random() * empty.length)];
+    if (pro || Math.random() < 0.55) {
+      let bestVal = -99;
+      for (const i of empty) {
+        b[i] = 'O';
+        const v = minimax(b, false);
+        b[i] = '';
+        if (v > bestVal) { bestVal = v; pick = i; }
+      }
+    }
+    b[pick] = 'O';
+    finishCheck();
+  }
+
+  function finishCheck() {
+    const res = checkWin(b);
+    render(res ? res.line : []);
+    if (!res) return;
+    over = true;
+    if (res.p === 'X') {
+      scW++; wEl.textContent = scW; msgEl.textContent = '🎉 Kamu Menang!';
+      try { window.NufatGamesBridge?.postMessage(JSON.stringify({ event: 'score', gameId: 'tic-tac-toe', score: scW * 100 })); } catch (_) {}
+    } else if (res.p === 'O') {
+      scL++; lEl.textContent = scL; msgEl.textContent = '🤖 AI Menang!';
+    } else {
+      scD++; dEl.textContent = scD; msgEl.textContent = '🤝 Seri!';
+    }
+  }
+
+  function render(winLine = []) {
+    boardEl.innerHTML = '';
+    b.forEach((v, i) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'cell' + (v === 'X' ? ' x' : v === 'O' ? ' o' : '') + (winLine.includes(i) ? ' win' : '');
+      btn.textContent = v;
+      btn.addEventListener('click', () => {
+        if (over || b[i]) return;
+        b[i] = 'X';
+        finishCheck();
+        if (!over) { msgEl.textContent = 'AI berpikir...'; setTimeout(() => { aiMove(); if (!over) msgEl.textContent = 'Giliran kamu (X)'; }, 260); }
+      });
+      boardEl.appendChild(btn);
+    });
+  }
+
+  function reset() { b = Array(9).fill(''); over = false; msgEl.textContent = 'Giliran kamu (X)'; render(); }
+  document.getElementById('resetBtn').addEventListener('click', reset);
+  document.getElementById('mNorm').addEventListener('click', e => { pro = false; e.target.classList.add('on'); document.getElementById('mPro').classList.remove('on'); reset(); });
+  document.getElementById('mPro').addEventListener('click', e => { pro = true; e.target.classList.add('on'); document.getElementById('mNorm').classList.remove('on'); reset(); });
+  reset();
+})();
+</script>
+</body>
+</html>

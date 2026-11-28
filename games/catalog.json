@@ -1,5 +1,5 @@
 {
-  "version": 3,
+  "version": 4,
   "updated_at": "2026-11-28",
   "games": [
     {
@@ -9,7 +9,11 @@
       "description": "Tap tepat waktu untuk menumpuk blok neon setinggi mungkin. Perfect combo memperlebar blok & skor berlipat!",
       "url": "https://nufat.id/games/neon-stack/",
       "accent": "#C084FC",
-      "tags": ["WebView", "1-Tap", "Combo"],
+      "tags": [
+        "WebView",
+        "1-Tap",
+        "Combo"
+      ],
       "active": true
     },
     {
@@ -19,7 +23,11 @@
       "description": "Geser papan untuk menggabungkan angka neon hingga menembus 2048 dan cetak skor tertinggi!",
       "url": "https://nufat.id/games/2048-neon/",
       "accent": "#22D3EE",
-      "tags": ["WebView", "Puzzle", "Otak"],
+      "tags": [
+        "WebView",
+        "Puzzle",
+        "Otak"
+      ],
       "active": true
     },
     {
@@ -29,7 +37,11 @@
       "description": "Geser paddle neon untuk memantulkan bola dan hancurkan seluruh barisan blok lintas level!",
       "url": "https://nufat.id/games/brick-breaker/",
       "accent": "#3B82F6",
-      "tags": ["WebView", "Arcade", "Level"],
+      "tags": [
+        "WebView",
+        "Arcade",
+        "Level"
+      ],
       "active": true
     },
     {
@@ -39,7 +51,11 @@
       "description": "Kendalikan ular neon dengan swipe atau D-pad, makan energi emas dan tumbuh sepanjang mungkin!",
       "url": "https://nufat.id/games/snake-neon/",
       "accent": "#10B981",
-      "tags": ["WebView", "Klasik", "Refleks"],
+      "tags": [
+        "WebView",
+        "Klasik",
+        "Refleks"
+      ],
       "active": true
     },
     {
@@ -49,7 +65,11 @@
       "description": "Tap layar untuk menerbangkan drone melewati celah laser neon yang makin cepat!",
       "url": "https://nufat.id/games/flappy-drone/",
       "accent": "#EC4899",
-      "tags": ["WebView", "1-Tap", "Skor"],
+      "tags": [
+        "WebView",
+        "1-Tap",
+        "Skor"
+      ],
       "active": true
     },
     {
@@ -59,7 +79,11 @@
       "description": "Temukan 8 pasang ikon neon dengan langkah sesedikit mungkin untuk meraih skor sempurna!",
       "url": "https://nufat.id/games/memory-match/",
       "accent": "#F59E0B",
-      "tags": ["WebView", "Puzzle", "Santai"],
+      "tags": [
+        "WebView",
+        "Puzzle",
+        "Santai"
+      ],
       "active": true
     },
     {
@@ -69,7 +93,10 @@
       "description": "Uji wawasan umum serba-serbi dunia dengan timer cepat & bonus streak!",
       "url": "https://nufat.id/games/quiz/?pack=kuis-umum",
       "accent": "#3B82F6",
-      "tags": ["Kuis", "Wawasan"],
+      "tags": [
+        "Kuis",
+        "Wawasan"
+      ],
       "active": true
     },
     {
@@ -79,7 +106,10 @@
       "description": "Seberapa cepat kamu mengenali bendera negara-negara di dunia?",
       "url": "https://nufat.id/games/quiz/?pack=tebak-bendera",
       "accent": "#EF4444",
-      "tags": ["Kuis", "Dunia"],
+      "tags": [
+        "Kuis",
+        "Dunia"
+      ],
       "active": true
     },
     {
@@ -89,7 +119,10 @@
       "description": "Tebak ibu kota resmi dari berbagai negara populer di dunia!",
       "url": "https://nufat.id/games/quiz/?pack=ibu-kota",
       "accent": "#06B6D4",
-      "tags": ["Kuis", "Geografi"],
+      "tags": [
+        "Kuis",
+        "Geografi"
+      ],
       "active": true
     },
     {
@@ -99,7 +132,10 @@
       "description": "Fisika, kimia, dan biologi seru dalam format kuis cepat!",
       "url": "https://nufat.id/games/quiz/?pack=kuis-sains",
       "accent": "#10B981",
-      "tags": ["Kuis", "Sains"],
+      "tags": [
+        "Kuis",
+        "Sains"
+      ],
       "active": true
     },
     {
@@ -109,7 +145,10 @@
       "description": "10 soal hitung cepat acak setiap ronde untuk pemanasan otak!",
       "url": "https://nufat.id/games/quiz/?pack=matematika-kilat",
       "accent": "#F59E0B",
-      "tags": ["Kuis", "Matematika"],
+      "tags": [
+        "Kuis",
+        "Matematika"
+      ],
       "active": true
     },
     {
@@ -119,7 +158,10 @@
       "description": "Pecahkan makna gabungan emoji menjadi kata atau istilah terkenal!",
       "url": "https://nufat.id/games/quiz/?pack=tebak-emoji",
       "accent": "#EC4899",
-      "tags": ["Kuis", "Emoji"],
+      "tags": [
+        "Kuis",
+        "Emoji"
+      ],
       "active": true
     },
     {
@@ -129,7 +171,10 @@
       "description": "Kenali peristiwa bersejarah Indonesia dan tokoh penting bangsa!",
       "url": "https://nufat.id/games/quiz/?pack=kuis-sejarah",
       "accent": "#EA580C",
-      "tags": ["Kuis", "Sejarah"],
+      "tags": [
+        "Kuis",
+        "Sejarah"
+      ],
       "active": true
     },
     {
@@ -139,7 +184,10 @@
       "description": "Seberapa paham kamu tentang dunia IT, pemrograman, dan AI?",
       "url": "https://nufat.id/games/quiz/?pack=kuis-teknologi",
       "accent": "#6366F1",
-      "tags": ["Kuis", "Tech"],
+      "tags": [
+        "Kuis",
+        "Tech"
+      ],
       "active": true
     },
     {
@@ -149,7 +197,10 @@
       "description": "Tantang pengetahuanmu tentang Piala Dunia, klub top, dan legenda bola!",
       "url": "https://nufat.id/games/quiz/?pack=kuis-bola",
       "accent": "#22C55E",
-      "tags": ["Kuis", "Bola"],
+      "tags": [
+        "Kuis",
+        "Bola"
+      ],
       "active": true
     },
     {
@@ -159,7 +210,10 @@
       "description": "Tes pengetahuan seputar mobil, mesin, 5R, Kaizen, dan manufaktur!",
       "url": "https://nufat.id/games/quiz/?pack=kuis-otomotif",
       "accent": "#F97316",
-      "tags": ["Kuis", "Otomotif"],
+      "tags": [
+        "Kuis",
+        "Otomotif"
+      ],
       "active": true
     },
     {
@@ -169,7 +223,10 @@
       "description": "Asah kosakata bahasa Inggris sehari-hari dan profesional!",
       "url": "https://nufat.id/games/quiz/?pack=kuis-inggris",
       "accent": "#8B5CF6",
-      "tags": ["Kuis", "English"],
+      "tags": [
+        "Kuis",
+        "English"
+      ],
       "active": true
     },
     {
@@ -179,7 +236,10 @@
       "description": "Tebak asal daerah dari makanan khas paling lezat di Indonesia!",
       "url": "https://nufat.id/games/quiz/?pack=kuis-kuliner",
       "accent": "#E11D48",
-      "tags": ["Kuis", "Kuliner"],
+      "tags": [
+        "Kuis",
+        "Kuliner"
+      ],
       "active": true
     },
     {
@@ -189,7 +249,10 @@
       "description": "Fakta unik dan seru tentang hewan darat, laut, dan udara!",
       "url": "https://nufat.id/games/quiz/?pack=kuis-hewan",
       "accent": "#14B8A6",
-      "tags": ["Kuis", "Satwa"],
+      "tags": [
+        "Kuis",
+        "Satwa"
+      ],
       "active": true
     },
     {
@@ -199,7 +262,10 @@
       "description": "Uji pengetahuanmu tentang tata surya, planet, dan galaksi!",
       "url": "https://nufat.id/games/quiz/?pack=kuis-planet",
       "accent": "#4F46E5",
-      "tags": ["Kuis", "Planet"],
+      "tags": [
+        "Kuis",
+        "Planet"
+      ],
       "active": true
     },
     {
@@ -209,7 +275,88 @@
       "description": "Pecahkan deret angka, pola, dan teka-teki logika singkat!",
       "url": "https://nufat.id/games/quiz/?pack=kuis-logika",
       "accent": "#A855F7",
-      "tags": ["Kuis", "Logika"],
+      "tags": [
+        "Kuis",
+        "Logika"
+      ],
+      "active": true
+    },
+    {
+      "id": "tic-tac-toe",
+      "title": "TIC-TAC-TOE AI",
+      "genre": "Board Klasik",
+      "description": "Tantang AI Normal atau AI Pro di papan 3x3 klasik!",
+      "url": "https://nufat.id/games/tic-tac-toe/",
+      "accent": "#22D3EE",
+      "tags": [
+        "Board",
+        "AI"
+      ],
+      "active": true
+    },
+    {
+      "id": "minesweeper",
+      "title": "MINESWEEPER",
+      "genre": "Puzzle Ranjau",
+      "description": "Buka seluruh kotak aman di papan 8x8 tanpa meledakkan ranjau!",
+      "url": "https://nufat.id/games/minesweeper/",
+      "accent": "#FB7185",
+      "tags": [
+        "Puzzle",
+        "Logika"
+      ],
+      "active": true
+    },
+    {
+      "id": "connect-4",
+      "title": "CONNECT 4 AI",
+      "genre": "Strategi 4 Baris",
+      "description": "Susun 4 koin kuning sejajar sebelum AI mengalahkanmu!",
+      "url": "https://nufat.id/games/connect-4/",
+      "accent": "#FACC15",
+      "tags": [
+        "Board",
+        "Strategi"
+      ],
+      "active": true
+    },
+    {
+      "id": "simon-says",
+      "title": "SIMON NEON",
+      "genre": "Ingatan Nada",
+      "description": "Ikuti urutan nyala warna & nada musik yang semakin panjang!",
+      "url": "https://nufat.id/games/simon-says/",
+      "accent": "#C084FC",
+      "tags": [
+        "Musik",
+        "Ingatan"
+      ],
+      "active": true
+    },
+    {
+      "id": "wordle-id",
+      "title": "WORDLE ID",
+      "genre": "Tebak Kata 5 Huruf",
+      "description": "Tebak kata Bahasa Indonesia 5 huruf dalam 6 percobaan!",
+      "url": "https://nufat.id/games/wordle-id/",
+      "accent": "#34D399",
+      "tags": [
+        "Kata",
+        "Otak"
+      ],
+      "active": true
+    },
+    {
+      "id": "sliding-puzzle",
+      "title": "SLIDING 15",
+      "genre": "Puzzle Geser",
+      "description": "Geser kotak angka 1 sampai 15 dengan langkah sesedikit mungkin!",
+      "url": "https://nufat.id/games/sliding-puzzle/",
+      "accent": "#F97316",
+      "tags": [
+        "Puzzle",
+        "Klasik"
+      ],
       "active": true
     }
   ]
