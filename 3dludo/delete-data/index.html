@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<title>Penghapusan Data &amp; Akun — 3D Ludo (id.nufat.ludo3d)</title>
+<meta name="description" content="Panduan resmi penghapusan data lokal dan akun server untuk game Android 3D Ludo (id.nufat.ludo3d).">
+<link rel="canonical" href="https://nufat.id/3dludo/delete-data/">
+<link rel="stylesheet" href="/apps/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/3dludo/privacy/">3D Ludo</a>
+    <nav aria-label="Menu">
+      <a href="/3dludo/privacy/">Privasi</a>
+      <a href="/3dludo/delete-data/">Hapus Data</a>
+      <a href="/apps/">Apps</a>
+    </nav>
+    <button type="button" class="lang" id="langBtn" aria-label="Switch language">EN</button>
+  </div>
+</header>
+<main class="prose">
+  <div data-lang="id">
+    <h1>Penghapusan Data &amp; Akun 3D Ludo</h1>
+    <p class="meta">Aplikasi: <strong>3D Ludo</strong> (<code>id.nufat.ludo3d</code>) &middot; Pengembang: <strong>nufat.id</strong></p>
+    <p>Anda memiliki kendali penuh atas data permainan Anda di 3D Ludo. Berikut cara menghapus data lokal maupun data akun yang tersimpan di server kami.</p>
+
+    <h2>1. Menghapus Data Lokal di Perangkat</h2>
+    <ol class="steps">
+      <li>Buka <strong>Pengaturan Android</strong> di perangkat Anda.</li>
+      <li>Pilih <strong>Aplikasi</strong> &rarr; <strong>3D Ludo</strong> &rarr; <strong>Penyimpanan</strong>.</li>
+      <li>Ketuk <strong>Hapus Data</strong> (atau copot pemasangan aplikasi).</li>
+    </ol>
+
+    <h2>2. Menghapus Akun &amp; Data Server</h2>
+    <p>Jika Anda menautkan akun Google atau memiliki data peringkat/progres di server <code>nufat.id</code>, Anda dapat mengajukan penghapusan permanen dengan mengirimkan email ke:</p>
+    <div class="note">
+      <strong>Email:</strong> <a href="mailto:nufateltijany@gmail.com?subject=Hapus%20Data%20Akun%203D%20Ludo">nufateltijany@gmail.com</a><br>
+      <strong>Subjek:</strong> <code>Hapus Data Akun 3D Ludo</code><br>
+      <strong>Sertakan:</strong> Nama tampilan / ID Pemain di profil game, atau alamat email Google yang ditautkan.
+    </div>
+    <p>Permintaan akan diproses paling lambat <strong>7 hari kerja</strong>. Setelah dihapus, seluruh data profil, saldo VP/RP, statistik pertandingan, dan riwayat akun di server akan dihapus secara permanen dan tidak dapat dipulihkan.</p>
+  </div>
+
+  <div data-lang="en" hidden>
+    <h1>3D Ludo Account &amp; Data Deletion</h1>
+    <p class="meta">App: <strong>3D Ludo</strong> (<code>id.nufat.ludo3d</code>) &middot; Developer: <strong>nufat.id</strong></p>
+    <p>You have full control over your 3D Ludo game data. Follow the steps below to delete local data on your device or request permanent deletion of server-stored account data.</p>
+
+    <h2>1. Delete Local Device Data</h2>
+    <ol class="steps">
+      <li>Open <strong>Android Settings</strong> on your device.</li>
+      <li>Go to <strong>Apps</strong> &rarr; <strong>3D Ludo</strong> &rarr; <strong>Storage</strong>.</li>
+      <li>Tap <strong>Clear Data</strong> (or uninstall the app).</li>
+    </ol>
+
+    <h2>2. Delete Server Account &amp; Progress</h2>
+    <p>If you linked a Google account or stored leaderboard/progress data on <code>nufat.id</code> servers, send a deletion request email to:</p>
+    <div class="note">
+      <strong>Email:</strong> <a href="mailto:nufateltijany@gmail.com?subject=Delete%203D%20Ludo%20Account%20Data">nufateltijany@gmail.com</a><br>
+      <strong>Subject:</strong> <code>Delete 3D Ludo Account Data</code><br>
+      <strong>Include:</strong> Your in-game display name / Player ID, or the linked Google account email.
+    </div>
+    <p>Requests are processed within <strong>7 business days</strong>. Once deleted, your profile, VP/RP balance, match stats, and server records are permanently removed and cannot be recovered.</p>
+  </div>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <a href="/3dludo/privacy/">Kebijakan Privasi</a>
+    <a href="/3dludo/delete-data/">Hapus Data</a>
+    <a href="/apps/">nufat.id Apps</a>
+    <span class="copy">&copy; 2026 nufat.id</span>
+  </div>
+</footer>
+<script>
+(function(){
+  var btn=document.getElementById('langBtn');
+  var blocks=document.querySelectorAll('[data-lang]');
+  function setLang(l){
+    blocks.forEach(function(el){el.hidden=(el.getAttribute('data-lang')!==l);});
+    document.documentElement.lang=l;
+    btn.textContent=(l==='id')?'EN':'ID';
+  }
+  var q=new URLSearchParams(location.search).get('lang');
+  var init=(q==='en'||(!q && navigator.language && navigator.language.toLowerCase().indexOf('id')!==0))?'en':'id';
+  setLang(init);
+  btn.addEventListener('click',function(){setLang(document.documentElement.lang==='id'?'en':'id');});
+})();
+</script>
+</body>
+</html>
