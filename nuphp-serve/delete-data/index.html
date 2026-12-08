@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<title>Penghapusan Data — NuPHP Serve (id.nufat.nuphpserve)</title>
+<meta name="description" content="Panduan penghapusan data lokal proyek dan pengaturan untuk aplikasi Android NuPHP Serve (id.nufat.nuphpserve).">
+<link rel="canonical" href="https://nufat.id/nuphp-serve/delete-data/">
+<link rel="stylesheet" href="/apps/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/nuphp-serve/">NuPHP Serve</a>
+    <nav aria-label="Menu">
+      <a href="/nuphp-serve/privacy/">Privasi</a>
+      <a href="/nuphp-serve/delete-data/">Hapus Data</a>
+      <a href="/apps/">Apps</a>
+    </nav>
+    <button type="button" class="lang" id="langBtn" aria-label="Switch language">EN</button>
+  </div>
+</header>
+<main class="prose">
+  <div data-lang="id">
+    <h1>Penghapusan Data NuPHP Serve</h1>
+    <p class="meta">Aplikasi: <strong>NuPHP Serve</strong> (<code>id.nufat.nuphpserve</code>) &middot; Pengembang: <strong>nufat.id</strong></p>
+    <p>NuPHP Serve tidak menggunakan akun dan <strong>tidak menyimpan data pengguna di server eksternal</strong>. Seluruh berkas proyek, database SQLite, dan pengaturan tersimpan secara lokal di perangkat Anda.</p>
+
+    <h2>1. Menghapus Proyek Tertentu di Dalam Aplikasi</h2>
+    <ol class="steps">
+      <li>Buka <strong>NuPHP Serve</strong> lalu pilih tab <strong>Projects</strong>.</li>
+      <li>Jika masih diperlukan, cadangkan proyek terlebih dahulu dengan tombol <strong>Export</strong> (ZIP).</li>
+      <li>Ketuk tombol <strong>Delete</strong> pada proyek yang ingin dihapus.</li>
+    </ol>
+
+    <h2>2. Menghapus Seluruh Data Aplikasi di Perangkat</h2>
+    <ol class="steps">
+      <li>Buka <strong>Pengaturan Android</strong> di perangkat Anda.</li>
+      <li>Pilih <strong>Aplikasi</strong> &rarr; <strong>NuPHP Serve</strong> &rarr; <strong>Penyimpanan</strong>.</li>
+      <li>Ketuk <strong>Hapus Data</strong> (atau copot pemasangan aplikasi).</li>
+    </ol>
+
+    <h2>3. Bantuan Pengembang</h2>
+    <p>Jika Anda memiliki pertanyaan terkait pengelolaan data atau privasi, silakan hubungi <a href="mailto:nufateltijany@gmail.com?subject=NuPHP%20Serve%20Data%20Inquiry">nufateltijany@gmail.com</a>.</p>
+  </div>
+
+  <div data-lang="en" hidden>
+    <h1>NuPHP Serve Data Deletion</h1>
+    <p class="meta">App: <strong>NuPHP Serve</strong> (<code>id.nufat.nuphpserve</code>) &middot; Developer: <strong>nufat.id</strong></p>
+    <p>NuPHP Serve does not use accounts and <strong>does not store any user data on external servers</strong>. All project files, SQLite databases, and preferences reside solely on your device.</p>
+
+    <h2>1. Delete Individual Projects Inside the App</h2>
+    <ol class="steps">
+      <li>Open <strong>NuPHP Serve</strong> and go to the <strong>Projects</strong> tab.</li>
+      <li>Optionally back up your project first using <strong>Export</strong> (ZIP).</li>
+      <li>Tap <strong>Delete</strong> on the project you want to remove.</li>
+    </ol>
+
+    <h2>2. Delete All Local App Data</h2>
+    <ol class="steps">
+      <li>Open <strong>Android Settings</strong> on your device.</li>
+      <li>Go to <strong>Apps</strong> &rarr; <strong>NuPHP Serve</strong> &rarr; <strong>Storage</strong>.</li>
+      <li>Tap <strong>Clear Data</strong> (or uninstall the app).</li>
+    </ol>
+
+    <h2>3. Developer Support</h2>
+    <p>For any privacy or data questions, email us at <a href="mailto:nufateltijany@gmail.com?subject=NuPHP%20Serve%20Data%20Inquiry">nufateltijany@gmail.com</a>.</p>
+  </div>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <a href="/nuphp-serve/">NuPHP Serve</a>
+    <a href="/nuphp-serve/privacy/">Kebijakan Privasi</a>
+    <a href="/nuphp-serve/delete-data/">Hapus Data</a>
+    <a href="/apps/">nufat.id Apps</a>
+    <span class="copy">&copy; 2026 nufat.id</span>
+  </div>
+</footer>
+<script>
+(function(){
+  var btn=document.getElementById('langBtn');
+  var blocks=document.querySelectorAll('[data-lang]');
+  function setLang(l){
+    blocks.forEach(function(el){el.hidden=(el.getAttribute('data-lang')!==l);});
+    document.documentElement.lang=l;
+    btn.textContent=(l==='id')?'EN':'ID';
+  }
+  var q=new URLSearchParams(location.search).get('lang');
+  var init=(q==='en'||(!q && navigator.language && navigator.language.toLowerCase().indexOf('id')!==0))?'en':'id';
+  setLang(init);
+  btn.addEventListener('click',function(){setLang(document.documentElement.lang==='id'?'en':'id');});
+})();
+</script>
+</body>
+</html>

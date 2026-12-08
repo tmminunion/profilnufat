@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<title>Kebijakan Privasi — NuPHP Serve (id.nufat.nuphpserve)</title>
+<meta name="description" content="Kebijakan privasi resmi aplikasi Android NuPHP Serve (id.nufat.nuphpserve) oleh nufat.id.">
+<link rel="canonical" href="https://nufat.id/nuphp-serve/privacy/">
+<link rel="stylesheet" href="/apps/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/nuphp-serve/">NuPHP Serve</a>
+    <nav aria-label="Menu">
+      <a href="/nuphp-serve/privacy/">Privasi</a>
+      <a href="/nuphp-serve/delete-data/">Hapus Data</a>
+      <a href="/apps/">Apps</a>
+    </nav>
+    <button type="button" class="lang" id="langBtn" aria-label="Switch language">EN</button>
+  </div>
+</header>
+<main class="prose" id="content">
+  <div data-lang="id">
+    <h1>Kebijakan Privasi NuPHP Serve</h1>
+    <p class="meta">Berlaku sejak 8 Desember 2026 &middot; Aplikasi: <strong>NuPHP Serve</strong> (<code>id.nufat.nuphpserve</code>)</p>
+    <p><strong>NuPHP Serve</strong> adalah aplikasi server pengembangan lokal (PHP 8.3, SQLite, dan WebSocket) untuk Android yang dikembangkan oleh <strong>nufat.id</strong>. Halaman ini menjelaskan bagaimana aplikasi memproses data, izin perangkat yang digunakan, serta kendali penuh Anda atas data proyek Anda.</p>
+
+    <h2>1. Tidak Ada Pengumpulan Data Pribadi</h2>
+    <p>NuPHP Serve dirancang berjalan <strong>100% secara lokal di perangkat Anda</strong>:</p>
+    <ul>
+      <li><strong>Tanpa Akun &amp; Tanpa Pelacakan:</strong> Aplikasi tidak mewajibkan pendaftaran akun, tidak mengumpulkan data pribadi, tidak memuat SDK analitik pihak ketiga, dan tidak menampilkan iklan.</li>
+      <li><strong>Penyimpanan Proyek Lokal:</strong> Seluruh kode sumber PHP, berkas proyek, database SQLite, log server, dan pengaturan aplikasi disimpan secara lokal di penyimpanan privat aplikasi pada perangkat Anda dan tidak pernah dikirim ke server <code>nufat.id</code>.</li>
+      <li><strong>Unduhan Opsional atas Permintaan Pengguna:</strong> Jika Anda secara eksplisit menggunakan fitur <em>1-Klik Installer WordPress</em>, aplikasi akan mengunduh paket resmi langsung dari <code>wordpress.org</code> (WordPress dan plugin resmi <code>sqlite-database-integration</code>) ke penyimpanan lokal perangkat Anda. Permintaan jaringan tersebut mengikuti kebijakan privasi pihak penyedia paket terkait.</li>
+      <li><strong>Impor &amp; Ekspor Berkas (Android SAF):</strong> Akses berkas ZIP untuk impor atau ekspor proyek dilakukan melalui <em>Storage Access Framework</em> (SAF) Android sehingga aplikasi hanya mengakses berkas atau folder yang Anda pilih secara langsung.</li>
+    </ul>
+
+    <h2>2. Izin Aplikasi &amp; Tujuannya</h2>
+    <ul>
+      <li><strong>Internet &amp; Status Jaringan/Wi-Fi (<code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code>, <code>ACCESS_WIFI_STATE</code>):</strong> Digunakan untuk menjalankan server HTTP dan WebSocket lokal (<code>localhost</code> / jaringan Wi-Fi lokal), menampilkan alamat IP lokal perangkat, serta mengunduh paket opsional (seperti installer WordPress) saat diminta pengguna.</li>
+      <li><strong>Foreground Service &amp; Wake Lock (<code>FOREGROUND_SERVICE</code>, <code>FOREGROUND_SERVICE_SPECIAL_USE</code>, <code>WAKE_LOCK</code>):</strong> Digunakan agar server pengembangan lokal PHP, SQLite, dan WebSocket yang Anda jalankan tetap aktif secara stabil di latar belakang selama dibutuhkan.</li>
+      <li><strong>Notifikasi (<code>POST_NOTIFICATIONS</code>):</strong> Menampilkan notifikasi persisten berisi status server aktif serta tombol kontrol cepat untuk menghentikan server kapan saja.</li>
+      <li><strong>Boot Completed (<code>RECEIVE_BOOT_COMPLETED</code>):</strong> Opsional, hanya digunakan untuk menyalakan kembali server lokal secara otomatis saat perangkat dinyalakan ulang apabila Anda mengaktifkan fitur tersebut di Pengaturan.</li>
+    </ul>
+
+    <h2>3. Berbagi Data dengan Pihak Ketiga</h2>
+    <p>Kami <strong>tidak</strong> mengumpulkan, menyewakan, menjual, atau membagikan data pribadi pengguna kepada pihak ketiga mana pun.</p>
+
+    <h2>4. Keamanan &amp; Penghapusan Data</h2>
+    <p>Karena seluruh proyek dan konfigurasi tersimpan secara lokal di perangkat Anda, Anda memegang kendali penuh untuk mencadangkan (Export ZIP) atau menghapusnya kapan saja. Anda dapat menghapus proyek satu per satu di dalam aplikasi, membersihkan data melalui <em>Pengaturan Android &rarr; Aplikasi &rarr; NuPHP Serve &rarr; Penyimpanan &rarr; Hapus Data</em>, atau mencopot pemasangan aplikasi. Panduan lengkap tersedia di halaman <a href="/nuphp-serve/delete-data/">Penghapusan Data NuPHP Serve</a>.</p>
+
+    <h2>5. Privasi Anak-Anak</h2>
+    <p>NuPHP Serve adalah alat pengembang perangkat lunak yang tidak ditujukan untuk anak-anak di bawah usia 13 tahun dan tidak mengumpulkan informasi pribadi dari pengguna mana pun, termasuk anak-anak.</p>
+
+    <h2>6. Perubahan Kebijakan</h2>
+    <p>Kebijakan ini dapat diperbarui sewaktu-waktu seiring pengembangan fitur baru. Setiap pembaruan akan dipublikasikan di halaman ini dengan tanggal berlaku terbaru.</p>
+
+    <h2>7. Kontak Pengembang</h2>
+    <p>Jika Anda memiliki pertanyaan terkait privasi atau dukungan aplikasi, hubungi kami melalui email: <a href="mailto:nufateltijany@gmail.com">nufateltijany@gmail.com</a></p>
+  </div>
+
+  <div data-lang="en" hidden>
+    <h1>NuPHP Serve Privacy Policy</h1>
+    <p class="meta">Effective December 8, 2026 &middot; App: <strong>NuPHP Serve</strong> (<code>id.nufat.nuphpserve</code>)</p>
+    <p><strong>NuPHP Serve</strong> is a local Android development server app (PHP 8.3, SQLite, and WebSocket) developed by <strong>nufat.id</strong>. This page explains how the app handles data, why each Android permission is requested, and how you stay in full control of your local projects.</p>
+
+    <h2>1. No Personal Data Collection</h2>
+    <p>NuPHP Serve is designed to run <strong>100% locally on your device</strong>:</p>
+    <ul>
+      <li><strong>No Accounts &amp; No Tracking:</strong> The app does not require user registration, does not collect personal information, does not include third-party analytics SDKs, and does not display ads.</li>
+      <li><strong>Local Project Storage:</strong> All PHP source code, project files, SQLite databases, server logs, and app preferences stay strictly inside the app's private storage on your device and are never uploaded to <code>nufat.id</code> servers.</li>
+      <li><strong>Optional User-Initiated Downloads:</strong> If you explicitly trigger the <em>1-Click WordPress Installer</em>, the app downloads official packages directly from <code>wordpress.org</code> (WordPress core and the official <code>sqlite-database-integration</code> plugin) to your device. Those direct requests are subject to the third-party host's privacy policy.</li>
+      <li><strong>Import &amp; Export Files (Android SAF):</strong> Importing or exporting project ZIP archives uses Android's <em>Storage Access Framework</em> (SAF), granting access only to the specific files or folders you choose.</li>
+    </ul>
+
+    <h2>2. App Permissions &amp; Purpose</h2>
+    <ul>
+      <li><strong>Internet &amp; Network/Wi-Fi State (<code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code>, <code>ACCESS_WIFI_STATE</code>):</strong> Required to bind and serve your local HTTP and WebSocket development server (<code>localhost</code> / local Wi-Fi), display your local IP address, and perform optional user-initiated package downloads (such as WordPress).</li>
+      <li><strong>Foreground Service &amp; Wake Lock (<code>FOREGROUND_SERVICE</code>, <code>FOREGROUND_SERVICE_SPECIAL_USE</code>, <code>WAKE_LOCK</code>):</strong> Keeps your user-initiated local PHP, SQLite, and WebSocket server running reliably while you test in a browser or editor.</li>
+      <li><strong>Notifications (<code>POST_NOTIFICATIONS</code>):</strong> Displays a persistent notification showing the running server status with a quick Stop control.</li>
+      <li><strong>Boot Completed (<code>RECEIVE_BOOT_COMPLETED</code>):</strong> Optional; only used to auto-start the local server after a device reboot if you explicitly enable that option in Settings.</li>
+    </ul>
+
+    <h2>3. Data Sharing</h2>
+    <p>We do <strong>not</strong> collect, sell, rent, or share personal user data with any third party.</p>
+
+    <h2>4. Data Retention &amp; Deletion</h2>
+    <p>Because all projects and settings are stored locally on your device, you can export (ZIP) or delete them at any time. Delete individual projects inside the app, clear all data via <em>Android Settings &rarr; Apps &rarr; NuPHP Serve &rarr; Storage &rarr; Clear Data</em>, or uninstall the app. See <a href="/nuphp-serve/delete-data/">NuPHP Serve Data Deletion</a> for step-by-step instructions.</p>
+
+    <h2>5. Children's Privacy</h2>
+    <p>NuPHP Serve is a software development utility not directed at children under 13 and does not collect personal information from any user.</p>
+
+    <h2>6. Changes to This Policy</h2>
+    <p>We may update this privacy policy as new features are introduced. Any revisions will be posted on this page with an updated effective date.</p>
+
+    <h2>7. Developer Contact</h2>
+    <p>For privacy questions or support, please contact us at <a href="mailto:nufateltijany@gmail.com">nufateltijany@gmail.com</a></p>
+  </div>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <a href="/nuphp-serve/">NuPHP Serve</a>
+    <a href="/nuphp-serve/privacy/">Kebijakan Privasi</a>
+    <a href="/nuphp-serve/delete-data/">Hapus Data</a>
+    <a href="/apps/">nufat.id Apps</a>
+    <span class="copy">&copy; 2026 nufat.id</span>
+  </div>
+</footer>
+<script>
+(function(){
+  var btn=document.getElementById('langBtn');
+  var blocks=document.querySelectorAll('[data-lang]');
+  function setLang(l){
+    blocks.forEach(function(el){el.hidden=(el.getAttribute('data-lang')!==l);});
+    document.documentElement.lang=l;
+    btn.textContent=(l==='id')?'EN':'ID';
+  }
+  var q=new URLSearchParams(location.search).get('lang');
+  var init=(q==='en'||(!q && navigator.language && navigator.language.toLowerCase().indexOf('id')!==0))?'en':'id';
+  setLang(init);
+  btn.addEventListener('click',function(){setLang(document.documentElement.lang==='id'?'en':'id');});
+})();
+</script>
+</body>
+</html>
