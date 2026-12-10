@@ -1,0 +1,41 @@
+{
+ "title": "Katalog Digital",
+ "pages": [
+  {
+   "title": "Sampul",
+   "html": "\n    <div class=\"cover\">\n      <small>EDISI 2026</small>\n      <h1>Katalog<br>Digital</h1>\n      <p>Halaman flipbook interaktif</p>\n      <div class=\"orb\"></div>\n    </div>"
+  },
+  {
+   "title": "Selamat Datang",
+   "html": "\n    <h2>Selamat Datang</h2>\n    <p>Ini adalah flipbook buatan sendiri yang meniru gaya Heyzine: halaman bisa dibalik dengan tarik, klik, atau tombol panah.</p>\n    <p>Ganti isi di <code>pages.js</code> dengan teks, gambar, atau HTML apa saja.</p>\n    <div class=\"chip\">Tarik halaman ➜</div>"
+  },
+  {
+   "title": "Daftar Isi",
+   "html": "\n    <h2>Daftar Isi</h2>\n    <ol class=\"toc\">\n      <li><span>Selamat Datang</span><b>2</b></li>\n      <li><span>Fitur</span><b>4</b></li>\n      <li><span>Galeri</span><b>5</b></li>\n      <li><span>Kutipan</span><b>6</b></li>\n      <li><span>Penutup</span><b>7</b></li>\n    </ol>"
+  },
+  {
+   "title": "Tentang",
+   "html": "\n    <h2>Tentang</h2>\n    <p>Setiap halaman adalah elemen HTML biasa, jadi bisa berisi tabel, daftar, video, atau gambar penuh.</p>\n    <p>Efek balik halaman memakai CSS 3D tanpa pustaka tambahan, sehingga ringan dan bisa jalan offline.</p>"
+  },
+  {
+   "title": "Fitur",
+   "html": "\n    <h2>Fitur</h2>\n    <ul class=\"feat\">\n      <li>📖 Tampilan dua halaman &amp; satu halaman otomatis</li>\n      <li>👆 Seret untuk membalik, ketuk sisi halaman</li>\n      <li>🔍 Zoom masuk / keluar</li>\n      <li>🖼️ Panel thumbnail</li>\n      <li>🔊 Suara balik halaman</li>\n      <li>⛶ Layar penuh &amp; bagikan tautan</li>\n    </ul>"
+  },
+  {
+   "title": "Galeri",
+   "html": "\n    <h2>Galeri</h2>\n    <div class=\"grid\">\n      <i style=\"background:linear-gradient(135deg,#ff9a76,#ff4e50)\"></i>\n      <i style=\"background:linear-gradient(135deg,#43cea2,#185a9d)\"></i>\n      <i style=\"background:linear-gradient(135deg,#f6d365,#fda085)\"></i>\n      <i style=\"background:linear-gradient(135deg,#a18cd1,#fbc2eb)\"></i>\n    </div>\n    <p>Ganti kotak warna dengan &lt;img&gt; milikmu.</p>"
+  },
+  {
+   "title": "Kutipan",
+   "html": "\n    <div class=\"quote\">\n      <span>“</span>\n      <p>Buku yang baik adalah pintu yang terbuka lebar.</p>\n      <small>— Pepatah</small>\n    </div>"
+  },
+  {
+   "title": "Penutup",
+   "html": "\n    <h2>Penutup</h2>\n    <p>Terima kasih sudah membaca. Tambahkan halaman sebanyak yang kamu mau, flipbook akan menyesuaikan.</p>\n    <div class=\"chip\">Selesai ✓</div>"
+  },
+  {
+   "title": "Sampul Belakang",
+   "html": "\n    <div class=\"cover back-cover\"><h1>Terima<br>Kasih</h1><div class=\"orb\"></div></div>"
+  }
+ ]
+}

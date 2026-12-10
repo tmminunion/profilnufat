@@ -43,6 +43,13 @@
   status = 301
   force = true
 
+# Flipbook dinamis: /book/:id -> halaman viewer (konten dari /book/data/:id.json)
+# Tanpa force: berkas nyata (page-flip.browser.js, data/*.json) tetap dilayani apa adanya
+[[redirects]]
+  from = "/book/*"
+  to = "/book/index.html"
+  status = 200
+
 # Portal lama (SPA): hanya untuk alamat yang tidak punya berkas sendiri
 [[redirects]]
   from = "/*"
