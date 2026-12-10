@@ -2,20 +2,21 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Flipbook</title>
 <style>
-:root{--pw:400px;--z:1}
+:root{--pw:400px;--z:1;--bar:64px;--barh:calc(var(--bar) + env(safe-area-inset-bottom,0px))}
+@media(max-width:759px){:root{--bar:76px}}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#222;
-  background:radial-gradient(ellipse at 50% 30%,#3a4663 0,#1b2233 70%);user-select:none;-webkit-user-select:none}
-#stage{position:absolute;inset:0 0 60px 0;display:flex;align-items:center;justify-content:center;overflow:hidden}
-#zoom{transform:scale(var(--z));transition:transform .3s;display:flex;align-items:center;justify-content:center}
+  background:radial-gradient(ellipse at 50% 30%,#3a4663 0,#1b2233 70%);user-select:none;-webkit-user-select:none;overscroll-behavior:none}
+#stage{position:absolute;inset:0 0 var(--barh) 0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+#zoom{transform:scale(var(--z));transition:transform .25s;display:flex;align-items:center;justify-content:center}
 #book{position:relative}
 .page{background:#fffdf7;font-size:calc(var(--pw)*.043);line-height:1.5;overflow:hidden}
 .page.hard{background:#1d3557}
 .inner{position:relative;width:100%;height:100%;padding:8% 9%;overflow:hidden}
-.inner.noPad{padding:0}.inner img{width:100%;height:100%;object-fit:cover;pointer-events:none}
+.inner.noPad{padding:0}.inner img{width:100%;height:100%;object-fit:cover;pointer-events:none;display:block}
 .inner::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(to right,rgba(0,0,0,.10),transparent 9%)}
 .page.right .inner::after{background:linear-gradient(to left,rgba(0,0,0,.10),transparent 9%)}
 .pn{position:absolute;bottom:3%;left:0;right:0;text-align:center;font-size:.7em;color:#999}
@@ -32,55 +33,101 @@ p{margin:.5em 0}code{background:#eef;padding:.1em .35em;border-radius:4px;font-s
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:.6em}.grid i{aspect-ratio:1;border-radius:10px}
 .quote{height:100%;display:flex;flex-direction:column;justify-content:center;text-align:center}
 .quote span{font-size:5em;line-height:.6;color:#e63946}.quote p{font-size:1.4em;font-style:italic}
-#bar{position:absolute;left:0;right:0;bottom:0;height:60px;display:flex;align-items:center;justify-content:center;gap:4px;
-  background:rgba(10,14,24,.75);backdrop-filter:blur(8px);z-index:20;padding:0 8px}
-#bar button{width:42px;height:42px;border:0;border-radius:10px;background:transparent;color:#fff;font-size:20px;cursor:pointer}
-#bar button:hover,#bar button.on{background:rgba(255,255,255,.18)}
+
+/* ---- toolbar bawah (tanpa blur supaya ringan di HP) ---- */
+#bar{position:absolute;left:0;right:0;bottom:0;height:var(--barh);padding:0 8px env(safe-area-inset-bottom,0px);
+  display:flex;align-items:center;justify-content:center;gap:6px;background:#0b101c;border-top:1px solid #ffffff1a;z-index:20}
+#bar button{flex:none;width:48px;height:48px;padding:0;border:0;border-radius:12px;background:transparent;color:#fff;
+  display:grid;place-items:center;cursor:pointer;touch-action:manipulation}
+#bar button svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+#bar button:hover,#bar button.on{background:#ffffff26}
+#bar button:active{background:#ffffff3d}
 #bar button:disabled{opacity:.3}
-#lbl{min-width:96px;text-align:center;color:#fff;font-size:14px;font-variant-numeric:tabular-nums}
-#thumbs{position:absolute;left:0;top:0;bottom:60px;width:170px;background:rgba(10,14,24,.88);backdrop-filter:blur(8px);z-index:15;
-  overflow:auto;padding:10px;transform:translateX(-100%);transition:transform .3s}
+#lbl{min-width:96px;text-align:center;color:#fff;font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}
+#more{display:contents}
+#more button span{display:none}
+#bMore{display:none}
+#bThumb{order:-2}#bFirst{order:-1}
+
+#thumbs{position:absolute;left:0;top:0;bottom:var(--barh);width:170px;background:#0b101cf5;z-index:15;
+  overflow:auto;padding:10px;transform:translateX(-100%);transition:transform .25s}
 #thumbs.open{transform:none}
-#thumbs button{display:block;width:100%;margin-bottom:10px;border:2px solid transparent;border-radius:8px;background:#fffdf7;color:#333;
-  padding:14px 6px;font-size:12px;cursor:pointer}
+#thumbs button{display:block;width:100%;margin-bottom:10px;border:2px solid transparent;border-radius:10px;background:#fffdf7;color:#333;
+  padding:16px 8px;font-size:14px;cursor:pointer;touch-action:manipulation}
 #thumbs button.cur{border-color:#ffd166}
-#toast{position:absolute;bottom:72px;left:50%;transform:translateX(-50%);background:#000b;color:#fff;padding:8px 14px;border-radius:8px;font-size:13px;opacity:0;transition:opacity .3s;z-index:30;pointer-events:none}
+#toast{position:absolute;bottom:calc(var(--barh) + 12px);left:50%;transform:translateX(-50%);background:#000b;color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;transition:opacity .3s;z-index:30;pointer-events:none}
 #toast.show{opacity:1}
-@media(max-width:480px){#bar button{width:36px}}
+
+@media(max-width:759px){
+  #bar{justify-content:space-between;gap:6px;padding-left:12px;padding-right:12px}
+  #bar button.big,#bMore{width:60px;height:60px;border-radius:16px;background:#ffffff1f}
+  #bar button.big svg,#bMore svg{width:32px;height:32px}
+  #bMore{display:grid}
+  #lbl{flex:1;min-width:0;font-size:19px}
+  #more{display:none;position:absolute;left:8px;right:8px;bottom:calc(var(--barh) + 8px);
+    grid-template-columns:repeat(4,1fr);gap:8px;padding:10px;border-radius:18px;background:#141b2d;border:1px solid #ffffff22}
+  #more.open{display:grid}
+  #more button{width:auto;height:74px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;background:#ffffff14;border-radius:14px}
+  #more button svg{width:28px;height:28px}
+  #more button span{display:block;font-size:12px}
+  #bThumb,#bFirst{order:0}
+  #thumbs{width:200px}
+}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="i-prev" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+  <symbol id="i-first" viewBox="0 0 24 24"><path d="M6 5v14M18 5l-7 7 7 7"/></symbol>
+  <symbol id="i-last" viewBox="0 0 24 24"><path d="M18 5v14M6 5l7 7-7 7"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1"/></symbol>
+  <symbol id="i-zin" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4M11 8v6M8 11h6"/></symbol>
+  <symbol id="i-zout" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4M8 11h6"/></symbol>
+  <symbol id="i-snd" viewBox="0 0 24 24"><path d="M4 9.5v5h4l5 4v-13l-5 4z"/><path d="M16.5 9a4 4 0 010 6M19 6.5a8 8 0 010 11"/></symbol>
+  <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9.5v5h4l5 4v-13l-5 4z"/><path d="M17 9.5l4 5M21 9.5l-4 5"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V4M8 8l4-4 4 4M5 12v7h14v-7"/></symbol>
+  <symbol id="i-fs" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.8" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.8" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.8" fill="currentColor" stroke="none"/></symbol>
+</defs></svg>
+
 <div id="thumbs"></div>
 <div id="stage"><div id="zoom"><div id="book"></div></div></div>
 <div id="bar">
-  <button id="bThumb" title="Thumbnail">▦</button>
-  <button id="bFirst" title="Awal">⏮</button>
-  <button id="bPrev" title="Sebelumnya">◀</button>
+  <button id="bMore" aria-label="Menu lain"><svg><use href="#i-more"/></svg></button>
+  <button id="bPrev" class="big" aria-label="Sebelumnya"><svg><use href="#i-prev"/></svg></button>
   <span id="lbl"></span>
-  <button id="bNext" title="Berikutnya">▶</button>
-  <button id="bLast" title="Akhir">⏭</button>
-  <button id="bZout" title="Zoom -">−</button>
-  <button id="bZin" title="Zoom +">＋</button>
-  <button id="bSnd" title="Suara" class="on">🔊</button>
-  <button id="bShare" title="Bagikan">⤴</button>
-  <button id="bFs" title="Layar penuh">⛶</button>
+  <button id="bNext" class="big" aria-label="Berikutnya"><svg><use href="#i-next"/></svg></button>
+  <div id="more">
+    <button id="bThumb" aria-label="Daftar halaman" title="Daftar halaman"><svg><use href="#i-grid"/></svg><span>Halaman</span></button>
+    <button id="bFirst" aria-label="Awal" title="Awal"><svg><use href="#i-first"/></svg><span>Awal</span></button>
+    <button id="bLast" aria-label="Akhir" title="Akhir"><svg><use href="#i-last"/></svg><span>Akhir</span></button>
+    <button id="bZout" aria-label="Perkecil" title="Perkecil"><svg><use href="#i-zout"/></svg><span>Kecil</span></button>
+    <button id="bZin" aria-label="Perbesar" title="Perbesar"><svg><use href="#i-zin"/></svg><span>Besar</span></button>
+    <button id="bSnd" class="on" aria-label="Suara" title="Suara"><svg><use href="#i-snd"/></svg><span>Suara</span></button>
+    <button id="bShare" aria-label="Bagikan" title="Bagikan"><svg><use href="#i-share"/></svg><span>Bagikan</span></button>
+    <button id="bFs" aria-label="Layar penuh" title="Layar penuh"><svg><use href="#i-fs"/></svg><span>Penuh</span></button>
+  </div>
 </div>
 <div id="toast"></div>
 <script src="/book/page-flip.browser.js"></script>
 <script>
 (()=>{
 const $=s=>document.querySelector(s);
-const book=$('#book'),lbl=$('#lbl'),thumbs=$('#thumbs');
+const book=$('#book'),lbl=$('#lbl'),thumbs=$('#thumbs'),more=$('#more');
 let RATIO=.72;
 let pages=[],N=0;
-let pf=null,single=null,zoom=1,sound=true,startPage=0;
+let pf=null,single=null,zoom=1,sound=true,startPage=0,lw=0,lh=0,WB=null;
 
 function whoosh(){
   if(!sound)return;
   try{const A=window.AC||(window.AC=new (window.AudioContext||window.webkitAudioContext)());
-    const len=A.sampleRate*.4,buf=A.createBuffer(1,len,A.sampleRate),d=buf.getChannelData(0);
-    for(let i=0;i<len;i++){const t=i/len;d[i]=(Math.random()*2-1)*Math.sin(Math.PI*t)*Math.pow(1-t,1.5);}
-    const s=A.createBufferSource();s.buffer=buf;const fl=A.createBiquadFilter();fl.type='bandpass';fl.frequency.value=1500;fl.Q.value=.5;
+    if(A.state==='suspended')A.resume();
+    if(!WB||WB.sampleRate!==A.sampleRate){
+      const len=A.sampleRate*.4;WB=A.createBuffer(1,len,A.sampleRate);const d=WB.getChannelData(0);
+      for(let i=0;i<len;i++){const t=i/len;d[i]=(Math.random()*2-1)*Math.sin(Math.PI*t)*Math.pow(1-t,1.5);}
+    }
+    const s=A.createBufferSource();s.buffer=WB;const fl=A.createBiquadFilter();fl.type='bandpass';fl.frequency.value=1500;fl.Q.value=.5;
     const g=A.createGain();g.gain.value=.22;s.connect(fl).connect(g).connect(A.destination);s.start();}catch(e){}
 }
 function makePages(){
@@ -89,13 +136,13 @@ function makePages(){
     const d=document.createElement('div');d.className='page';
     if(i===0||i===N-1)d.dataset.density='hard';
     const inner=document.createElement('div');inner.className='inner'+(p.img?' noPad':'');
-    inner.innerHTML=p.img?`<img src="${p.img}" alt="">`:p.html;
+    inner.innerHTML=p.img?`<img src="${p.img}" alt="" decoding="async" draggable="false">`:p.html;
     if(!p.img&&i>0&&i<N-1)inner.insertAdjacentHTML('beforeend',`<div class="pn">${i+1}</div>`);
     d.append(inner);book.append(d);
   });
 }
 function sizeBook(){
-  const vw=innerWidth,vh=innerHeight-60;
+  const vw=innerWidth,vh=innerHeight-$('#bar').offsetHeight;
   single=vw<760||vh>vw*1.05;
   const availH=vh*.92;
   let pw=Math.floor(Math.min((vw*.96)/(single?1:2),availH*RATIO));
@@ -106,10 +153,11 @@ function sizeBook(){
 }
 function init(){
   if(pf){try{startPage=pf.getCurrentPageIndex();pf.destroy();}catch(e){}}
+  lw=innerWidth;lh=innerHeight;
   makePages();
   const {pw,ph}=sizeBook();
   pf=new St.PageFlip(book,{width:pw,height:ph,size:'fixed',showCover:true,usePortrait:true,
-    maxShadowOpacity:.55,flippingTime:900,drawShadow:true,mobileScrollSupport:false,
+    maxShadowOpacity:.5,flippingTime:single?750:900,drawShadow:true,mobileScrollSupport:false,
     useMouseEvents:true,swipeDistance:20,clickEventForward:false,startPage:Math.min(startPage,N-1)});
   pf.loadFromHTML(book.querySelectorAll('.page'));
   pf.on('flip',update);
@@ -126,32 +174,46 @@ function update(){
   else t=`${i+1}–${i+2} / ${N}`;
   lbl.textContent=t;
   $('#bFirst').disabled=$('#bPrev').disabled=i===0;
-  $('#bNext').disabled=$('#bLast').disabled=i>=N-1||(!single&&i>=N-2&&i!==0&&false);
+  $('#bNext').disabled=$('#bLast').disabled=i>=N-1;
   [...thumbs.children].forEach((b,k)=>b.classList.toggle('cur',k===i||(!single&&k===i+1&&i>0&&i<N-1)));
   history.replaceState(null,'','#'+(i+1));
 }
 function buildThumbs(){
   thumbs.innerHTML='';
   pages.forEach((p,i)=>{const b=document.createElement('button');b.textContent=(i+1)+'. '+(p.title||'');
-    b.onclick=()=>{pf.flip(i);if(innerWidth<760)thumbs.classList.remove('open');};thumbs.append(b);});
+    b.onclick=()=>{pf.flip(i);if(innerWidth<760)thumbs.classList.remove('open');$('#bThumb').classList.remove('on');};thumbs.append(b);});
 }
 $('#bNext').onclick=()=>pf.flipNext();$('#bPrev').onclick=()=>pf.flipPrev();
 $('#bFirst').onclick=()=>pf.flip(0);$('#bLast').onclick=()=>pf.flip(N-1);
-$('#bThumb').onclick=e=>{thumbs.classList.toggle('open');e.currentTarget.classList.toggle('on')};
+$('#bThumb').onclick=e=>{thumbs.classList.toggle('open');e.currentTarget.classList.toggle('on',thumbs.classList.contains('open'))};
 const setZ=z=>{zoom=Math.max(.6,Math.min(2.5,z));document.documentElement.style.setProperty('--z',zoom)};
 $('#bZin').onclick=()=>setZ(zoom+.25);$('#bZout').onclick=()=>setZ(zoom-.25);
-$('#bSnd').onclick=e=>{sound=!sound;e.currentTarget.classList.toggle('on',sound);e.currentTarget.textContent=sound?'🔊':'🔇'};
+$('#bSnd').onclick=e=>{sound=!sound;const b=e.currentTarget;b.classList.toggle('on',sound);
+  b.querySelector('use').setAttribute('href',sound?'#i-snd':'#i-mute');};
 $('#bFs').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.();
 $('#bShare').onclick=async()=>{const u=location.href;
   try{if(navigator.share){await navigator.share({title:document.title,url:u});return}}catch(e){}
   try{await navigator.clipboard.writeText(u);toast('Tautan disalin')}catch(e){toast(u)}};
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),1800)}
+
+// menu "lainnya" (HP): tutup setelah memilih, kecuali zoom & suara
+$('#bMore').onclick=()=>more.classList.toggle('open');
+more.addEventListener('click',e=>{const b=e.target.closest('button');
+  if(b&&!['bZin','bZout','bSnd'].includes(b.id))more.classList.remove('open');});
+$('#stage').addEventListener('pointerdown',()=>more.classList.remove('open'));
+
 addEventListener('keydown',e=>{
   if(!pf)return;
   if(e.key==='ArrowRight'||e.key===' ')pf.flipNext();else if(e.key==='ArrowLeft')pf.flipPrev();
   else if(e.key==='Home')pf.flip(0);else if(e.key==='End')pf.flip(N-1);else if(e.key==='f')$('#bFs').click();
   else if(e.key==='+')setZ(zoom+.25);else if(e.key==='-')setZ(zoom-.25);});
-let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(N)init()},250);});
+
+// Bangun ulang hanya bila ukuran benar-benar berubah (bar alamat HP naik/turun tidak dihitung)
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{
+  if(!N)return;
+  if(Math.abs(innerWidth-lw)<4&&Math.abs(innerHeight-lh)<lh*.18)return;
+  init();},250);});
+
 function msg(t,html){book.style.width='auto';book.style.height='auto';
   book.innerHTML='<div style="color:#fff;text-align:center;padding:24px;max-width:520px">'+(html||('<h2 style="color:#fff">'+t+'</h2>'))+'</div>';
   $('#bar').style.display='none';}
