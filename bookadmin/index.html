@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Admin Buku</title>
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#e9edf5;
+  background:radial-gradient(ellipse at 50% 0,#2b3552 0,#141a2a 70%)}
+main{max-width:720px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:1.5rem;margin:.2em 0 .8em}
+h2{font-size:1.05rem;margin:0 0 .8em;color:#ffd166}
+.card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:16px;margin-bottom:16px}
+label{display:block;font-size:.85rem;color:#aab4c8;margin:.7em 0 .3em}
+input[type=text],input[type=password],input[type=file]{width:100%;padding:.7em .8em;border-radius:10px;border:1px solid #3b4666;background:#0f1422;color:#fff;font-size:1rem}
+button{padding:.7em 1.1em;border:0;border-radius:10px;background:#ffd166;color:#1b2233;font-weight:700;font-size:.95rem;cursor:pointer}
+button.sec{background:#2c3654;color:#fff;font-weight:600}
+button.dan{background:#7a2230;color:#fff;font-weight:600}
+button:disabled{opacity:.5;cursor:default}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.bar{height:10px;border-radius:99px;background:#0f1422;overflow:hidden;margin-top:12px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffd166,#ef476f);transition:width .2s}
+.msg{margin-top:10px;font-size:.92rem;min-height:1.2em}
+.err{color:#ff8a8a}.ok{color:#7ee0a1}
+.book{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.book:last-child{border:0}
+.book b{display:block;word-break:break-word}
+.book small{color:#9aa6bf}
+.top{display:flex;justify-content:space-between;align-items:center}
+a{color:#ffd166}
+.link{background:#0f1422;border-radius:10px;padding:.7em .8em;word-break:break-all;margin-top:10px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <section id="gate">
+    <h1>Admin Buku</h1>
+    <div class="card">
+      <label for="pin">PIN</label>
+      <input id="pin" type="password" inputmode="numeric" autocomplete="off" placeholder="Masukkan PIN">
+      <div class="row"><button id="login">Masuk</button></div>
+      <div class="msg" id="gmsg"></div>
+    </div>
+  </section>
+
+  <section id="app" hidden>
+    <div class="top"><h1>Admin Buku</h1><button class="sec" id="logout">Keluar</button></div>
+
+    <div class="card">
+      <h2>Unggah PDF jadi flipbook</h2>
+      <label for="file">Berkas PDF (maks. 300 halaman)</label>
+      <input id="file" type="file" accept="application/pdf,.pdf">
+      <label for="title">Judul</label>
+      <input id="title" type="text" maxlength="120" placeholder="Otomatis dari nama berkas">
+      <div class="row"><button id="up">Unggah &amp; buat buku</button></div>
+      <div class="bar"><i id="barfill"></i></div>
+      <div class="msg" id="umsg"></div>
+      <div id="result" hidden>
+        <div class="link" id="rlink"></div>
+        <div class="row"><button id="rcopy">Salin tautan</button><button class="sec" id="ropen">Buka buku</button></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="top"><h2 style="margin:0">Buku yang diunggah</h2><button class="sec" id="refresh">Muat ulang</button></div>
+      <div id="list" style="margin-top:8px"></div>
+    </div>
+  </section>
+</main>
+
+<script type="module">
+import * as pdfjs from '/bookadmin/pdfjs/pdf.min.mjs';
+pdfjs.GlobalWorkerOptions.workerSrc = '/bookadmin/pdfjs/pdf.worker.min.mjs';
+
+const $ = (s) => document.querySelector(s);
+let PIN = '';
+try { PIN = sessionStorage.getItem('bookpin') || ''; } catch (e) {}
+
+async function api(op, body) {
+  const headers = { 'x-admin-pin': PIN };
+  let payload;
+  if (body instanceof Blob) payload = body;
+  else if (body !== undefined) { headers['content-type'] = 'application/json'; payload = JSON.stringify(body); }
+  const r = await fetch('/book/api/admin/' + op, { method: 'POST', headers, body: payload });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) { const e = new Error(j.error || 'HTTP ' + r.status); e.status = r.status; throw e; }
+  return j;
+}
+const setMsg = (el, t, cls) => { el.textContent = t; el.className = 'msg ' + (cls || ''); };
+
+// ---------- masuk ----------
+async function enter() {
+  $('#gate').hidden = true; $('#app').hidden = false;
+  await loadList();
+}
+async function login() {
+  PIN = $('#pin').value.trim();
+  if (!PIN) return;
+  setMsg($('#gmsg'), 'Memeriksa…');
+  try {
+    await api('verify');
+    try { sessionStorage.setItem('bookpin', PIN); } catch (e) {}
+    setMsg($('#gmsg'), '');
+    $('#pin').value = '';
+    enter();
+  } catch (e) { setMsg($('#gmsg'), e.message, 'err'); }
+}
+$('#login').onclick = login;
+$('#pin').addEventListener('keydown', (e) => { if (e.key === 'Enter') login(); });
+$('#logout').onclick = () => { try { sessionStorage.removeItem('bookpin'); } catch (e) {} PIN = ''; location.reload(); };
+if (PIN) api('verify').then(enter).catch(() => { PIN = ''; try { sessionStorage.removeItem('bookpin'); } catch (e) {} });
+
+// ---------- daftar ----------
+const bookUrl = (id) => location.origin + '/book/' + id;
+async function copy(t) { try { await navigator.clipboard.writeText(t); return true; } catch (e) { prompt('Salin tautan:', t); return false; } }
+async function loadList() {
+  const box = $('#list');
+  try {
+    const { books } = await api('list');
+    box.textContent = '';
+    if (!books.length) { box.textContent = 'Belum ada buku.'; return; }
+    for (const b of books) {
+      const row = document.createElement('div'); row.className = 'book';
+      const info = document.createElement('div');
+      const t = document.createElement('b'); t.textContent = b.title;
+      const s = document.createElement('small');
+      s.textContent = `${b.id} · ${b.pages} hlm · ${b.status === 'ready' ? 'siap' : 'belum selesai'} · ${new Date(b.created).toLocaleString('id-ID')}`;
+      info.append(t, s);
+      const acts = document.createElement('div'); acts.className = 'row'; acts.style.marginTop = 0;
+      if (b.status === 'ready') {
+        const o = document.createElement('button'); o.className = 'sec'; o.textContent = 'Buka';
+        o.onclick = () => window.open(bookUrl(b.id), '_blank');
+        const c = document.createElement('button'); c.className = 'sec'; c.textContent = 'Salin';
+        c.onclick = async () => { await copy(bookUrl(b.id)); c.textContent = 'Tersalin'; setTimeout(() => (c.textContent = 'Salin'), 1500); };
+        acts.append(o, c);
+      }
+      const d = document.createElement('button'); d.className = 'dan'; d.textContent = 'Hapus';
+      d.onclick = async () => {
+        if (!confirm(`Hapus "${b.title}"? Tautannya tidak akan bisa dibuka lagi.`)) return;
+        d.disabled = true;
+        try { await api('delete/' + b.id); loadList(); } catch (e) { alert(e.message); d.disabled = false; }
+      };
+      acts.append(d);
+      row.append(info, acts); box.append(row);
+    }
+  } catch (e) { box.textContent = e.message; }
+}
+$('#refresh').onclick = loadList;
+
+// ---------- unggah ----------
+const MAX_PAGES = 300, TARGET_W = 1100, MAX_H = 2600;
+const setBar = (p) => ($('#barfill').style.width = Math.round(p * 100) + '%');
+
+async function toJpeg(canvas) {
+  for (const q of [0.82, 0.7, 0.55, 0.4]) {
+    const blob = await new Promise((r) => canvas.toBlob(r, 'image/jpeg', q));
+    if (blob && blob.size < 4.8 * 1024 * 1024) return blob;
+  }
+  throw new Error('Halaman terlalu besar untuk diunggah');
+}
+async function putPage(id, n, blob) {
+  let last;
+  for (let i = 0; i < 3; i++) {
+    try { return await api(`page/${id}/${n}`, blob); }
+    catch (e) { last = e; if (e.status === 401 || e.status === 429) throw e; await new Promise((r) => setTimeout(r, 800 * (i + 1))); }
+  }
+  throw last;
+}
+
+async function doUpload() {
+  const file = $('#file').files[0];
+  const um = $('#umsg');
+  if (!file) return setMsg(um, 'Pilih berkas PDF dulu.', 'err');
+  if (file.size > 80 * 1024 * 1024) return setMsg(um, 'Berkas lebih dari 80 MB.', 'err');
+  const title = $('#title').value.trim() || file.name.replace(/\.pdf$/i, '');
+  $('#up').disabled = true; $('#result').hidden = true; setBar(0);
+  let id = null;
+  try {
+    setMsg(um, 'Membaca PDF…');
+    const doc = await pdfjs.getDocument({ data: new Uint8Array(await file.arrayBuffer()) }).promise;
+    const N = doc.numPages;
+    if (N > MAX_PAGES) throw new Error(`PDF punya ${N} halaman, maksimal ${MAX_PAGES}.`);
+    const v1 = (await doc.getPage(1)).getViewport({ scale: 1 });
+    let W = TARGET_W, H = Math.round(W * v1.height / v1.width);
+    if (H > MAX_H) { H = MAX_H; W = Math.round(H * v1.width / v1.height); }
+    ({ id } = await api('create', { title, pages: N, ratio: v1.width / v1.height }));
+
+    const canvas = document.createElement('canvas'); canvas.width = W; canvas.height = H;
+    const ctx = canvas.getContext('2d');
+    for (let n = 1; n <= N; n++) {
+      setMsg(um, `Memproses halaman ${n} dari ${N}…`);
+      const page = await doc.getPage(n);
+      const vp = page.getViewport({ scale: 1 });
+      const s = Math.min(W / vp.width, H / vp.height);
+      const vps = page.getViewport({ scale: s });
+      ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H);
+      await page.render({
+        canvasContext: ctx, viewport: vps,
+        transform: [1, 0, 0, 1, (W - vps.width) / 2, (H - vps.height) / 2],
+      }).promise;
+      page.cleanup();
+      await putPage(id, n, await toJpeg(canvas));
+      setBar(n / N);
+    }
+    setMsg(um, 'Menyelesaikan…');
+    await api('finish/' + id);
+    setBar(1);
+    setMsg(um, `Selesai: ${N} halaman.`, 'ok');
+    const url = bookUrl(id);
+    $('#rlink').textContent = url;
+    $('#result').hidden = false;
+    $('#rcopy').onclick = async () => { await copy(url); $('#rcopy').textContent = 'Tersalin'; setTimeout(() => ($('#rcopy').textContent = 'Salin tautan'), 1500); };
+    $('#ropen').onclick = () => window.open(url, '_blank');
+    $('#file').value = ''; $('#title').value = '';
+    loadList();
+  } catch (e) {
+    setMsg(um, 'Gagal: ' + e.message, 'err');
+    if (id) { try { await api('delete/' + id); } catch (_) {} }
+    setBar(0);
+  } finally { $('#up').disabled = false; }
+}
+$('#up').onclick = doUpload;
+</script>
+</body>
+</html>

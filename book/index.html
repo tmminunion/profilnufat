@@ -167,14 +167,14 @@ async function boot(){
         `<p><a style="color:#ffd166;font-size:1.1em" href="/book/${esc(b.id)}">${esc(b.title)}</a></p>`).join(''));
       return;
     }
-    const r=await fetch('/book/data/'+id+'.json',{cache:'no-cache'});
-    if(!r.ok)throw 0;
-    const d=await r.json();
+    let d=null;
+    try{const r=await fetch('/book/data/'+id+'.json',{cache:'no-cache'});if(r.ok)d=await r.json();}catch(e){}
+    if(!d){const r=await fetch('/book/api/'+id,{cache:'no-cache'});if(!r.ok)throw 0;d=await r.json();}
     if(!d.pages||!d.pages.length)throw 0;
     pages=d.pages.slice();
     if(pages.length%2)pages.splice(pages.length-1,0,{title:'—',html:''});
     N=pages.length;
-    if(d.ratio>.4&&d.ratio<1.2)RATIO=d.ratio;
+    if(d.ratio>=.3&&d.ratio<=2.5)RATIO=d.ratio;
     if(d.title)document.title=d.title;
     const h=parseInt(location.hash.slice(1));if(h>1&&h<=N)startPage=h-1;
     init();

@@ -43,6 +43,12 @@
   status = 301
   force = true
 
+# API flipbook (baca + admin upload) -> Netlify Function. Harus di atas /book/*
+[[redirects]]
+  from = "/book/api/*"
+  to = "/.netlify/functions/book-api/:splat"
+  status = 200
+
 # Flipbook dinamis: /book/:id -> halaman viewer (konten dari /book/data/:id.json)
 # Tanpa force: berkas nyata (page-flip.browser.js, data/*.json) tetap dilayani apa adanya
 [[redirects]]
@@ -61,3 +67,8 @@
   [headers.values]
     Access-Control-Allow-Origin = "*"
     Cache-Control = "public, max-age=60"
+
+[[headers]]
+  for = "/bookadmin/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
