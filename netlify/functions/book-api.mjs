@@ -8,7 +8,9 @@ import { createHash, timingSafeEqual, randomInt } from 'node:crypto';
 
 const MAX_PAGES = 300;
 const MAX_IMG = 5 * 1024 * 1024; // batas body function Netlify ±6 MB
-const ID_RE = /^[a-z0-9]{10}$/;
+// ID buku = slug di URL: huruf kecil, angka, tanda hubung; 3–40 karakter (id acak 10 huruf juga cocok)
+const ID_RE = /^[a-z0-9][a-z0-9-]{1,38}[a-z0-9]$/;
+const RESERVED = new Set(['api', 'data', 'admin', 'index', 'book', 'bookadmin', 'new']);
 const ALPHABET = 'abcdefghijklmnopqrstuvwxyz0123456789';
 
 const json = (o, status = 200, headers = {}) =>
@@ -47,6 +49,14 @@ async function checkPin(req, { store, pin, ip }) {
 }
 
 // ---- util ------------------------------------------------------------------
+// Buku statis di /book/data/index.json dilayani lebih dulu oleh viewer, jadi slugnya tidak boleh dipakai ulang
+async function isStaticBook(req, slug) {
+  try {
+    const r = await fetch(new URL('/book/data/index.json', req.url), { signal: AbortSignal.timeout(3000) });
+    const list = await r.json();
+    return Array.isArray(list) && list.some((b) => b && b.id === slug);
+  } catch { return false; }
+}
 const getMeta = (store, id) => store.get('meta/' + id, { type: 'json' });
 async function pageKeys(store, id) {
   const { blobs } = await store.list({ prefix: `page/${id}/` });
@@ -95,8 +105,19 @@ export async function handle(req, deps) {
       let ratio = Number(body.ratio);
       if (!(ratio >= 0.3 && ratio <= 2.5)) ratio = 0.707;
       const title = String(body.title || '').trim().slice(0, 120) || 'Tanpa judul';
-      let id = newId();
-      while (await getMeta(store, id)) id = newId();
+      let id;
+      const slug = String(body.slug || '').trim().toLowerCase();
+      if (slug) {
+        if (!ID_RE.test(slug) || slug.includes('--')) {
+          return json({ error: 'Alamat: huruf kecil, angka, dan tanda hubung (3–40 karakter, tidak diawali/diakhiri tanda hubung).' }, 400);
+        }
+        if (RESERVED.has(slug) || (await isStaticBook(req, slug))) return json({ error: 'Alamat itu tidak tersedia.' }, 409);
+        if (await getMeta(store, slug)) return json({ error: 'Alamat itu sudah dipakai buku lain.' }, 409);
+        id = slug;
+      } else {
+        id = newId();
+        while (await getMeta(store, id)) id = newId();
+      }
       await store.setJSON('meta/' + id, { id, title, ratio, pages, status: 'uploading', created: Date.now() });
       return json({ id });
     }

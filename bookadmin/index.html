@@ -56,6 +56,9 @@ a{color:#ffd166}
       <input id="file" type="file" accept="application/pdf,.pdf">
       <label for="title">Judul</label>
       <input id="title" type="text" maxlength="120" placeholder="Otomatis dari nama berkas">
+      <label for="slug">Alamat tautan</label>
+      <input id="slug" type="text" maxlength="40" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="otomatis dari judul, mis. ubnetwork">
+      <div class="msg" id="slugprev"></div>
       <div class="row"><button id="up">Unggah &amp; buat buku</button></div>
       <div class="bar"><i id="barfill"></i></div>
       <div class="msg" id="umsg"></div>
@@ -89,6 +92,15 @@ async function api(op, body) {
   const j = await r.json().catch(() => ({}));
   if (!r.ok) { const e = new Error(j.error || 'HTTP ' + r.status); e.status = r.status; throw e; }
   return j;
+}
+const slugify = (t) => String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+  .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40).replace(/-+$/, '');
+let slugTouched = false;
+const slugNow = () => slugify($('#slug').value) || slugify($('#title').value) ||
+  slugify((($('#file').files[0] || {}).name || '').replace(/\.pdf$/i, ''));
+function slugPreview() {
+  const s = slugNow();
+  $('#slugprev').textContent = location.host + '/book/' + (s.length >= 3 ? s : '(kode acak)');
 }
 const setMsg = (el, t, cls) => { el.textContent = t; el.className = 'msg ' + (cls || ''); };
 
@@ -187,7 +199,8 @@ async function doUpload() {
     const v1 = (await doc.getPage(1)).getViewport({ scale: 1 });
     let W = TARGET_W, H = Math.round(W * v1.height / v1.width);
     if (H > MAX_H) { H = MAX_H; W = Math.round(H * v1.width / v1.height); }
-    ({ id } = await api('create', { title, pages: N, ratio: v1.width / v1.height }));
+    const sl = slugNow();
+    ({ id } = await api('create', { title, pages: N, ratio: v1.width / v1.height, slug: sl.length >= 3 ? sl : '' }));
 
     const canvas = document.createElement('canvas'); canvas.width = W; canvas.height = H;
     const ctx = canvas.getContext('2d');
@@ -215,7 +228,7 @@ async function doUpload() {
     $('#result').hidden = false;
     $('#rcopy').onclick = async () => { await copy(url); $('#rcopy').textContent = 'Tersalin'; setTimeout(() => ($('#rcopy').textContent = 'Salin tautan'), 1500); };
     $('#ropen').onclick = () => window.open(url, '_blank');
-    $('#file').value = ''; $('#title').value = '';
+    $('#file').value = ''; $('#title').value = ''; $('#slug').value = ''; slugTouched = false; slugPreview();
     loadList();
   } catch (e) {
     setMsg(um, 'Gagal: ' + e.message, 'err');
@@ -224,6 +237,10 @@ async function doUpload() {
   } finally { $('#up').disabled = false; }
 }
 $('#up').onclick = doUpload;
+$('#title').addEventListener('input', () => { if (!slugTouched) $('#slug').value = slugify($('#title').value); slugPreview(); });
+$('#slug').addEventListener('input', () => { slugTouched = true; slugPreview(); });
+$('#file').addEventListener('change', slugPreview);
+slugPreview();
 </script>
 </body>
 </html>
