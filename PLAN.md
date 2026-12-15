@@ -7,6 +7,7 @@
   - `3dludo/privacy/index.html`: Kebijakan privasi bilingual (ID/EN).
   - `3dludo/delete-data/index.html`: Panduan penghapusan data & akun (ID/EN).
   - `apps/style.css`: Stylesheet bersama untuk halaman aplikasi `nufat.id`.
+  - `book/index.html`: Flipbook interaktif `nufat.id/book/<id>` (`StPageFlip` mode 2 halaman + custom 3D paper-turn engine 60fps maju & mundur dengan real-time finger drag, dynamic fold shadow/highlight, pre-decode tetangga, dan audio gesekan kertas WebAudio).
 
 ## Keputusan Desain Branding 3D Ludo
 - Logo `3dludo/logo.png` berukuran **512×512 px** format PNG teroptimasi (~256 KB, jauh di bawah batas 1 MB Google Cloud OAuth).
