@@ -21,21 +21,30 @@ html,body{margin:0;height:100%;overflow:hidden;font-family:system-ui,-apple-syst
 .inner::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(to right,rgba(0,0,0,.10),transparent 9%)}
 .page.\--left .inner::after{background:linear-gradient(to left,rgba(0,0,0,.10),transparent 9%)}
 .pn{position:absolute;bottom:3%;left:0;right:0;text-align:center;font-size:.7em;color:#999}
-/* ---- 3D Paper-Turn Overlay (maju & mundur realistis 60fps) ---- */
-.paper-stage{position:absolute;inset:0;z-index:40;perspective:2200px;perspective-origin:50% 50%;pointer-events:none;overflow:visible}
-.paper-under{position:absolute;inset:0;overflow:hidden;background:#fffdf7}
-.paper-under-shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(to right,rgba(0,0,0,.42),rgba(0,0,0,.16) 45%,rgba(0,0,0,.04));opacity:0;will-change:opacity}
-.paper-sheet{position:absolute;inset:0;transform-origin:left center;transform-style:preserve-3d;will-change:transform}
-.paper-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;background:#fffdf7}
-.paper-face.front{box-shadow:8px 0 26px rgba(0,0,0,.32)}
-.paper-face.back{transform:rotateY(180deg);background:linear-gradient(to left,#f4efe3 0%,#fbf8f0 22%,#f7f2e6 88%,#e8e1d2 100%);
-  box-shadow:-8px 0 26px rgba(0,0,0,.28)}
-.paper-face.back::after{content:"";position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(to left,rgba(0,0,0,.18),transparent 18%,rgba(255,255,255,.16) 52%,transparent 82%,rgba(0,0,0,.10))}
-.paper-light{position:absolute;inset:0;pointer-events:none;opacity:0;will-change:opacity;
-  background:linear-gradient(to right,rgba(0,0,0,.18) 0%,rgba(255,255,255,.22) 28%,rgba(255,255,255,.04) 55%,rgba(0,0,0,.22) 100%)}
-.paper-spine{position:absolute;left:0;top:0;bottom:0;width:28px;pointer-events:none;opacity:0;will-change:opacity;
-  background:linear-gradient(to right,rgba(0,0,0,.35),transparent)}
+/* ---- True Paper-Curl / Roll Overlay (maju & mundur ngegulung realistis 60fps) ---- */
+.curl-stage{position:absolute;inset:0;z-index:40;pointer-events:none;overflow:visible}
+.curl-under{position:absolute;inset:0;overflow:hidden;background:#fffdf7}
+.curl-front{position:absolute;inset:0;overflow:hidden;background:#fffdf7;will-change:clip-path}
+.curl-back{position:absolute;inset:0;overflow:hidden;background:#faf5e8;transform-origin:0 0;will-change:transform,clip-path}
+.curl-back-inner{position:absolute;inset:0;opacity:.22;filter:saturate(.65) contrast(.9)}
+.curl-back-paper{position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(to left,rgba(255,253,247,.72),rgba(246,240,226,.78))}
+.curl-fx{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none;transform-origin:0 0;will-change:transform,opacity}
+/* Bayangan jatuh ke halaman bawah (kanan garis lipatan) */
+.curl-shadow-under{position:absolute;left:0;top:-600px;width:96px;height:2400px;pointer-events:none;
+  background:linear-gradient(to right,rgba(0,0,0,.46) 0%,rgba(0,0,0,.20) 24%,rgba(0,0,0,.06) 56%,transparent 100%)}
+/* Silinder roll highlight + bayangan jatuh ke halaman kiri (kiri garis lipatan) */
+.curl-roll-strip{position:absolute;right:0;top:-600px;width:110px;height:2400px;pointer-events:none;
+  background:linear-gradient(to left,
+    rgba(0,0,0,.38) 0%,
+    rgba(0,0,0,.10) 10%,
+    rgba(255,255,255,.72) 28%,
+    rgba(255,252,244,.32) 48%,
+    rgba(0,0,0,.06) 72%,
+    rgba(0,0,0,.18) 84%,
+    transparent 100%)}
+.curl-shadow-left{position:absolute;right:0;top:-600px;width:140px;height:2400px;pointer-events:none;
+  background:linear-gradient(to left,rgba(0,0,0,.28) 0%,rgba(0,0,0,.11) 34%,transparent 100%)}
 h1{font-size:2.6em;line-height:1.05;margin:.2em 0}
 h2{font-size:1.6em;margin:0 0 .6em;color:#1d3557}
 p{margin:.5em 0}code{background:#eef;padding:.1em .35em;border-radius:4px;font-size:.9em}
@@ -248,57 +257,131 @@ function buildThumbs(){
       if(innerWidth<760)thumbs.classList.remove('open');$('#bThumb').classList.remove('on');update();};thumbs.append(b);});
 }
 
-// ---- Animasi kertas 3D mulus (maju & mundur, mengikuti jari 1:1):
-// Maju (dir=-1, geser kiri): halaman sekarang (i) terlipat 0deg -> -176deg membuka halaman berikut (j) di bawahnya.
-// Mundur (dir=1, geser kanan): halaman sebelumnya (j) terlipat masuk -176deg -> 0deg menutup halaman sekarang (i).
-function createPaperTurn(underIdx,sheetIdx,dir){
-  const el=document.createElement('div');el.className='paper-stage';
-  const under=document.createElement('div');under.className='page paper-under';
+// ---- True Paper-Curl / Roll Engine (maju & mundur ngegulung seperti roll kertas fisik, 60fps):
+// Maju (dir=-1, geser kiri): halaman sekarang (i) menggulung dari kanan -> kiri (t: 0 -> 1) menyingkap halaman j di bawahnya.
+// Mundur (dir=1, geser kanan): halaman sebelumnya (j) membuka gulungan dari kiri -> kanan (t: 1 -> 0) menutup halaman i.
+function clipRectHalfPlane(w,h,nx,ny,d,keepGreater){
+  const pts=[[0,0],[w,0],[w,h],[0,h]];
+  const out=[];
+  const inside=p=>keepGreater?(p[0]*nx+p[1]*ny>=d):(p[0]*nx+p[1]*ny<=d);
+  for(let k=0;k<4;k++){
+    const a=pts[k],b=pts[(k+1)%4];
+    const ia=inside(a),ib=inside(b);
+    if(ia)out.push(a);
+    if(ia!==ib){
+      const va=a[0]*nx+a[1]*ny-d,vb=b[0]*nx+b[1]*ny-d;
+      const denom=va-vb;
+      const s=Math.abs(denom)>1e-6?va/denom:0;
+      out.push([a[0]+s*(b[0]-a[0]),a[1]+s*(b[1]-a[1])]);
+    }
+  }
+  return out;
+}
+function polyStr(pts){
+  if(pts.length<3)return 'polygon(0 0,0 0,0 0)';
+  return 'polygon('+pts.map(p=>`${p[0].toFixed(1)}px ${p[1].toFixed(1)}px`).join(',')+')';
+}
+function createPaperTurn(underIdx,sheetIdx,dir,tiltRad){
+  const w=book.clientWidth,h=book.clientHeight;
+  const el=document.createElement('div');el.className='curl-stage';
+
+  // Layer 1: halaman di bawah + bayangan jatuh dari gulungan
+  const under=document.createElement('div');under.className='page curl-under';
   const uInner=buildInner(pages[underIdx],underIdx);
   uInner.querySelectorAll('img').forEach(im=>{im.decoding='sync';});
-  const underShade=document.createElement('div');underShade.className='paper-under-shade';
-  under.append(uInner,underShade);
+  const fxUnder=document.createElement('div');fxUnder.className='curl-fx';
+  const shUnder=document.createElement('div');shUnder.className='curl-shadow-under';
+  fxUnder.append(shUnder);
+  under.append(uInner,fxUnder);
 
-  const sheet=document.createElement('div');sheet.className='paper-sheet';
-  const front=document.createElement('div');front.className='page paper-face front';
+  // Layer 2: halaman di atas (bagian yang belum tergulung, di-clip tepat di garis lipatan)
+  const front=document.createElement('div');front.className='page curl-front';
   const fInner=buildInner(pages[sheetIdx],sheetIdx);
   fInner.querySelectorAll('img').forEach(im=>{im.decoding='sync';});
-  const light=document.createElement('div');light.className='paper-light';
-  front.append(fInner,light);
+  const fxLeft=document.createElement('div');fxLeft.className='curl-fx';
+  const shLeft=document.createElement('div');shLeft.className='curl-shadow-left';
+  fxLeft.append(shLeft);
+  front.append(fInner,fxLeft);
 
-  const back=document.createElement('div');back.className='page paper-face back';
-  const spine=document.createElement('div');spine.className='paper-spine';
+  // Layer 3: sisi belakang kertas yang MENGGULUNG (refleksi cermin eksak + silinder roll shading)
+  const back=document.createElement('div');back.className='page curl-back';
+  const bWrap=document.createElement('div');bWrap.className='curl-back-inner';
+  const bInner=buildInner(pages[sheetIdx],sheetIdx);
+  bInner.querySelectorAll('img').forEach(im=>{im.decoding='sync';});
+  bWrap.append(bInner);
+  const bPaper=document.createElement('div');bPaper.className='curl-back-paper';
+  const fxRoll=document.createElement('div');fxRoll.className='curl-fx';
+  const rollStrip=document.createElement('div');rollStrip.className='curl-roll-strip';
+  fxRoll.append(rollStrip);
+  back.append(bWrap,bPaper,fxRoll);
 
-  sheet.append(front,back);
-  el.append(under,spine,sheet);
+  el.append(under,front,back);
   book.append(el);
-  return {el,sheet,underShade,light,spine,dir,p:0};
+  return {el,w,h,front,back,fxUnder,shUnder,fxLeft,shLeft,fxRoll,rollStrip,dir,tilt:tiltRad||0,p:0};
 }
 function renderPaper(ov,p){
   const clamped=Math.max(0,Math.min(1,p));
   ov.p=clamped;
-  // dir === -1 (maju): angle 0 -> -176deg; dir === 1 (mundur): angle -176deg -> 0
-  const open=ov.dir===-1?clamped:(1-clamped);
-  const angle=-open*176;
-  const arc=Math.sin(open*Math.PI);
-  // sedikit scaleY/lift di puncak lipatan agar terasa lentur seperti kertas fisik
-  const lift=arc*6;
-  ov.sheet.style.transform=`translate3d(0,0,${lift.toFixed(2)}px) rotateY(${angle.toFixed(2)}deg)`;
-  ov.underShade.style.opacity=(Math.max(0,1-open)*.85).toFixed(3);
-  ov.light.style.opacity=(arc*.95).toFixed(3);
-  ov.spine.style.opacity=(arc*.9).toFixed(3);
+  // t = 0: halaman atas rata menutup; t = 1: halaman atas tergulung habis membuka halaman bawah
+  const t=ov.dir===-1?clamped:(1-clamped);
+  const w=ov.w,h=ov.h;
+
+  // Kemiringan lipatan mengecil mulus saat mendekati t=0 dan t=1 agar ujung kertas rata menutup
+  const env=Math.sin(t*Math.PI);
+  const theta=ov.tilt*Math.pow(env,.65);
+  const nx=Math.cos(theta),ny=Math.sin(theta);
+
+  // Hitung rentang proyeksi d pada normal (nx,ny) sehingga t=0 benar2 di sudut kanan & t=1 di sudut kiri
+  const c0=0,c1=w*nx,c2=h*ny,c3=w*nx+h*ny;
+  const dMin=Math.min(c0,c1,c2,c3),dMax=Math.max(c0,c1,c2,c3);
+  const d=dMax-t*(dMax-dMin);
+
+  // Clip halaman depan (kiri garis lipatan) & flap belakang (kanan garis lipatan)
+  const frontPts=clipRectHalfPlane(w,h,nx,ny,d,false);
+  const flapPts=clipRectHalfPlane(w,h,nx,ny,d,true);
+  ov.front.style.clipPath=polyStr(frontPts);
+  ov.back.style.clipPath=polyStr(flapPts);
+
+  // Refleksi cermin eksak terhadap garis nx*x + ny*y = d
+  const a=1-2*nx*nx,b=-2*nx*ny,c=-2*nx*ny,dm=1-2*ny*ny,e=2*d*nx,f=2*d*ny;
+  ov.back.style.transform=`matrix(${a.toFixed(5)},${b.toFixed(5)},${c.toFixed(5)},${dm.toFixed(5)},${e.toFixed(2)},${f.toFixed(2)})`;
+
+  // Posisi titik pangkal garis lipatan (d*nx, d*ny) + rotasi theta untuk bayangan & silinder roll
+  const ox=d*nx,oy=d*ny;
+  const deg=theta*180/Math.PI;
+  const lineTf=`translate3d(${ox.toFixed(1)}px,${oy.toFixed(1)}px,0) rotate(${deg.toFixed(2)}deg)`;
+
+  // Lebar silinder roll & bayangan adaptif terhadap seberapa banyak kertas yang tergulung
+  const rollW=Math.max(24,Math.min(125,w*(.10+.22*env)));
+  const shUnderW=Math.max(20,Math.min(115,w*(.08+.20*env)));
+  const shLeftW=Math.max(26,Math.min(145,w*(.10+.24*env)));
+
+  // Bayangan di bawah gulungan (pada halaman bawah)
+  ov.fxUnder.style.transform=lineTf;
+  ov.shUnder.style.width=shUnderW.toFixed(1)+'px';
+  ov.fxUnder.style.opacity=(Math.min(1,env*1.6)*(1-t*.25)).toFixed(3);
+
+  // Bayangan jatuh ke halaman kiri (di atas front)
+  ov.fxLeft.style.transform=lineTf;
+  ov.shLeft.style.width=shLeftW.toFixed(1)+'px';
+  ov.fxLeft.style.opacity=(Math.min(1,env*1.4)).toFixed(3);
+
+  // Silinder highlight & lengkungan roll di sisi belakang kertas (dalam koordinat pre-refleksi, jadi di sisi kanan garis lipatan!)
+  ov.fxRoll.style.transform=`translate3d(${ox.toFixed(1)}px,${oy.toFixed(1)}px,0) rotate(${(deg+180).toFixed(2)}deg)`;
+  ov.rollStrip.style.width=rollW.toFixed(1)+'px';
+  ov.fxRoll.style.opacity=(Math.min(1,env*1.8)).toFixed(3);
 }
 function animatePaper(ov,fromP,toP,dur,done){
   if(animRaf){cancelAnimationFrame(animRaf);animRaf=0;}
   const start=performance.now();
   const span=toP-fromP;
-  const d=Math.max(120,dur);
+  const d=Math.max(130,dur);
   const step=now=>{
-    const t=Math.min(1,(now-start)/d);
-    // ease-out quintic lembut seperti kertas yang melambat & mendarat halus
-    const ease=1-Math.pow(1-t,3.4);
+    const u=Math.min(1,(now-start)/d);
+    // ease-out lembut dengan sedikit akselerasi halus seperti gulungan kertas
+    const ease=1-Math.pow(1-u,3.1);
     renderPaper(ov,fromP+span*ease);
-    if(t<1){
+    if(u<1){
       animRaf=requestAnimationFrame(step);
     }else{
       animRaf=0;
@@ -312,22 +395,23 @@ function finishPaper(ov,targetIdx){
     pf.turnToPage(targetIdx);
     update();
   }
-  // tunggu 1 frame setelah turnToPage selesai cat agar nol kedip saat overlay dilepas
   requestAnimationFrame(()=>{
     ov.el.remove();
     sliding=false;
   });
 }
-function slideTo(dir){
+function slideTo(dir,tiltRad){
   if(!pf||sliding)return;
   const i=curIdx(),j=i-dir;
   if(j<0||j>=N)return;
   sliding=true;
   whoosh(dir,1);
-  const ov=dir===-1?createPaperTurn(j,i,-1):createPaperTurn(i,j,1);
+  // klik tombol/tap: sedikit miring natural (~8 deg) seperti menarik sudut bawah kertas
+  const tilt=tiltRad!==undefined?tiltRad:(dir===-1?0.14:-0.14);
+  const ov=dir===-1?createPaperTurn(j,i,-1,tilt):createPaperTurn(i,j,1,tilt);
   renderPaper(ov,0);
   requestAnimationFrame(()=>{
-    animatePaper(ov,0,1,420,()=>finishPaper(ov,j));
+    animatePaper(ov,0,1,460,()=>finishPaper(ov,j));
   });
 }
 function goPrev(){if(!pf||sliding)return;single?slideTo(1):pf.flipPrev();}
@@ -344,15 +428,17 @@ stage.addEventListener('pointerdown',e=>{
     return;
   }
   if(!(single||isTouch)||!pf||sliding||(e.pointerType==='mouse'&&e.button!==0))return;
+  const r=book.getBoundingClientRect();
+  // posisi Y relatif (-1 atas .. 0 tengah .. +1 bawah) untuk menentukan kemiringan roll kertas
+  const relY=Math.max(-1,Math.min(1,((e.clientY-r.top)/Math.max(1,r.height))*2-1));
   G={x:e.clientX,y:e.clientY,t:performance.now(),lastX:e.clientX,lastT:performance.now(),vx:0,
-    id:e.pointerId,mode:null,dx:0,dir:0,ov:null,i:0,j:0,w:book.clientWidth};
+    relY,id:e.pointerId,mode:null,dx:0,dir:0,ov:null,i:0,j:0,w:book.clientWidth};
 });
 stage.addEventListener('pointermove',e=>{
   if(!G||e.pointerId!==G.id)return;
   const now=performance.now();
   const dx=(e.clientX-G.x)/zoom,dy=(e.clientY-G.y)/zoom;
   const dtStep=Math.max(1,now-G.lastT);
-  // exponential moving average kecepatan jari (px/ms)
   const instV=((e.clientX-G.lastX)/zoom)/dtStep;
   G.vx=G.vx*.6+instV*.4;
   G.lastX=e.clientX;G.lastT=now;G.dx=dx;
@@ -365,13 +451,19 @@ stage.addEventListener('pointermove',e=>{
     try{stage.setPointerCapture(e.pointerId)}catch(_){}
     if(single){
       G.mode='drag';
-      G.ov=dir===-1?createPaperTurn(j,i,-1):createPaperTurn(i,j,1);
+      // sudut roll mengikuti tinggi jari (tarik pojok bawah -> pojok bawah terangkat, tengah -> roll lurus)
+      const tilt=G.relY*0.24*(dir===-1?1:-1);
+      G.ov=dir===-1?createPaperTurn(j,i,-1,tilt):createPaperTurn(i,j,1,tilt);
       renderPaper(G.ov,0);
     }else{
       G.mode='swipe2';
     }
   }
   if(G.mode==='drag'&&G.ov){
+    // update kemiringan dinamis sedikit mengikuti gerakan vertikal jari selama menggesek
+    const r=book.getBoundingClientRect();
+    const curRelY=Math.max(-1,Math.min(1,((e.clientY-r.top)/Math.max(1,r.height))*2-1));
+    G.ov.tilt=curRelY*0.24*(G.dir===-1?1:-1);
     const raw=(G.dx*G.dir)/Math.max(1,G.w);
     renderPaper(G.ov,raw);
   }
@@ -391,10 +483,10 @@ function endG(e,cancel){
     if(commit){
       whoosh(g.dir,Math.min(1.25,.85+v*.5));
       const rem=Math.max(.05,1-pNow);
-      const dur=Math.max(160,Math.min(380,Math.round(rem*420/(1+Math.max(0,v)*.8))));
+      const dur=Math.max(170,Math.min(420,Math.round(rem*460/(1+Math.max(0,v)*.75))));
       animatePaper(g.ov,pNow,1,dur,()=>finishPaper(g.ov,g.j));
     }else{
-      const dur=Math.max(140,Math.min(300,Math.round(pNow*340+90)));
+      const dur=Math.max(140,Math.min(320,Math.round(pNow*360+90)));
       animatePaper(g.ov,pNow,0,dur,()=>finishPaper(g.ov,null));
     }
     return;
