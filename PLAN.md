@@ -1,0 +1,13 @@
+# PLAN — profilnufat (nufat.id)
+
+## Arsitektur
+- **Hosting**: Netlify (auto-deploy dari branch `main` repo `github.com/tmminunion/profilnufat`).
+- **Halaman App**:
+  - `3dludo/index.html`: Landing page resmi **3D Ludo** (`id.nufat.ludo3d`) + logo resmi `3dludo/logo.png`.
+  - `3dludo/privacy/index.html`: Kebijakan privasi bilingual (ID/EN).
+  - `3dludo/delete-data/index.html`: Panduan penghapusan data & akun (ID/EN).
+  - `apps/style.css`: Stylesheet bersama untuk halaman aplikasi `nufat.id`.
+
+## Keputusan Desain Branding 3D Ludo
+- Logo `3dludo/logo.png` berukuran **512×512 px** format PNG teroptimasi (~256 KB, jauh di bawah batas 1 MB Google Cloud OAuth).
+- Desain minimalis 3D dadu putih-emas + 4 ubin warna Ludo + tipografi **3D LUDO** di latar navy-indigo agar unik, bersih, dan konsisten antara halaman web `https://nufat.id/3dludo/` dan Google Cloud OAuth Branding.
