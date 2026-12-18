@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<title>Penghapusan Data — Kilara (id.nufat.kilara)</title>
+<meta name="description" content="Panduan resmi penghapusan data lokal progres permainan untuk game Android Kilara (id.nufat.kilara) oleh nufat.id.">
+<link rel="canonical" href="https://nufat.id/kilara/delete-data/">
+<link rel="icon" type="image/png" href="/kilara/logo.png">
+<link rel="stylesheet" href="/apps/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/kilara/">
+      <img src="/kilara/logo.png" alt="Logo Kilara" width="32" height="32" style="border-radius:8px;display:block">
+      Kilara
+    </a>
+    <nav aria-label="Menu">
+      <a href="/kilara/privacy/">Privasi</a>
+      <a href="/kilara/delete-data/">Hapus Data</a>
+      <a href="/apps/">Apps</a>
+    </nav>
+    <button type="button" class="lang" id="langBtn" aria-label="Switch language">EN</button>
+  </div>
+</header>
+<main class="prose">
+  <div data-lang="id">
+    <h1>Penghapusan Data Kilara</h1>
+    <p class="meta">Aplikasi: <strong>Kilara</strong> (<code>id.nufat.kilara</code>) &middot; Pengembang: <strong>nufat.id</strong></p>
+    <p>Kilara berjalan <strong>100% offline</strong>, tidak menggunakan akun/login, dan <strong>tidak menyimpan data pemain di server eksternal</strong>. Seluruh progres level, bintang, skor tertinggi, koin, booster, kostum aura Kila, serta pengaturan audio hanya tersimpan secara lokal di perangkat Anda.</p>
+
+    <h2>1. Menghapus Seluruh Data Permainan di Perangkat</h2>
+    <ol class="steps">
+      <li>Buka <strong>Pengaturan Android</strong> di perangkat Anda.</li>
+      <li>Pilih <strong>Aplikasi</strong> &rarr; <strong>Kilara</strong> &rarr; <strong>Penyimpanan</strong>.</li>
+      <li>Ketuk <strong>Hapus Data</strong> (atau copot pemasangan aplikasi Kilara).</li>
+    </ol>
+    <div class="note">
+      <strong>Catatan:</strong> Setelah data dihapus atau aplikasi dicopot, progres level, bintang, skor tertinggi, koin dalam game, stok booster, dan kostum Kila akan tereset secara permanen karena tidak ada salinan di server.
+    </div>
+
+    <h2>2. Data di Server</h2>
+    <p>Kilara tidak menyimpan akun maupun data pemain di server <code>nufat.id</code> atau server pihak ketiga mana pun, sehingga tidak diperlukan pengajuan penghapusan data server.</p>
+
+    <h2>3. Bantuan Pengembang</h2>
+    <p>Jika Anda memiliki pertanyaan terkait pengelolaan data atau privasi Kilara, silakan hubungi kami melalui email: <a href="mailto:nufateltijany@gmail.com?subject=Kilara%20Data%20Inquiry">nufateltijany@gmail.com</a>.</p>
+  </div>
+
+  <div data-lang="en" hidden>
+    <h1>Kilara Data Deletion</h1>
+    <p class="meta">App: <strong>Kilara</strong> (<code>id.nufat.kilara</code>) &middot; Developer: <strong>nufat.id</strong></p>
+    <p>Kilara runs <strong>100% offline</strong>, requires no account or sign-in, and <strong>does not store any player data on external servers</strong>. All level progress, stars, high scores, in-game coins, boosters, Kila aura skins, and audio settings are saved solely on your device.</p>
+
+    <h2>1. Delete All Local Game Data</h2>
+    <ol class="steps">
+      <li>Open <strong>Android Settings</strong> on your device.</li>
+      <li>Go to <strong>Apps</strong> &rarr; <strong>Kilara</strong> &rarr; <strong>Storage</strong>.</li>
+      <li>Tap <strong>Clear Data</strong> (or uninstall Kilara from your device).</li>
+    </ol>
+    <div class="note">
+      <strong>Note:</strong> Once cleared or uninstalled, your level progress, star ratings, high scores, in-game coins, boosters, and Kila skins are permanently reset because no server copy exists.
+    </div>
+
+    <h2>2. Server-Stored Data</h2>
+    <p>Kilara does not collect or store accounts or gameplay records on <code>nufat.id</code> servers or any third-party servers, so no remote account deletion request is needed.</p>
+
+    <h2>3. Developer Support</h2>
+    <p>If you have any questions about Kilara data handling or privacy, contact us at: <a href="mailto:nufateltijany@gmail.com?subject=Kilara%20Data%20Inquiry">nufateltijany@gmail.com</a>.</p>
+  </div>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <a href="/kilara/">Kilara</a>
+    <a href="/kilara/privacy/">Kebijakan Privasi</a>
+    <a href="/kilara/delete-data/">Hapus Data</a>
+    <a href="/apps/">nufat.id Apps</a>
+    <span class="copy">&copy; 2026 nufat.id</span>
+  </div>
+</footer>
+<script>
+(function(){
+  var btn=document.getElementById('langBtn');
+  var blocks=document.querySelectorAll('[data-lang]');
+  function setLang(l){
+    blocks.forEach(function(el){el.hidden=(el.getAttribute('data-lang')!==l);});
+    document.documentElement.lang=l;
+    btn.textContent=(l==='id')?'EN':'ID';
+  }
+  var q=new URLSearchParams(location.search).get('lang');
+  var init=(q==='en'||(!q && navigator.language && navigator.language.toLowerCase().indexOf('id')!==0))?'en':'id';
+  setLang(init);
+  btn.addEventListener('click',function(){setLang(document.documentElement.lang==='id'?'en':'id');});
+})();
+</script>
+</body>
+</html>

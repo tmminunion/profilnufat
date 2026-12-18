@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#3451eb">
+<title>Kilara — Game Puzzle Kristal 3D &amp; Planet Melengkung untuk Android</title>
+<meta name="description" content="Kilara (id.nufat.kilara): Game puzzle Match-3 kristal kaca 3D orisinal untuk Android dengan peta planet melengkung, maskot wayang kertas Kila, kombo Nova/Pulse/Comet/Prism, 100% offline tanpa iklan.">
+<link rel="canonical" href="https://nufat.id/kilara/">
+<link rel="icon" type="image/png" href="/kilara/logo.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nufat.id/kilara/">
+<meta property="og:title" content="Kilara — Crystal Glass Match-3 Puzzle for Android">
+<meta property="og:description" content="Explore the curved Planet Kilara across 6 vibrant biomes, trigger Nova/Pulse/Comet/Prism crystal combos, and enjoy endless offline Match-3 levels with zero ads.">
+<meta property="og:image" content="https://nufat.id/kilara/logo.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/apps/style.css">
+<style>
+  .kilara-hero{
+    background-image:
+      radial-gradient(circle at 16% 18%,rgba(56,189,248,.18),transparent 48%),
+      radial-gradient(circle at 84% 24%,rgba(236,72,153,.14),transparent 46%),
+      linear-gradient(var(--grid) 1px,transparent 1px),
+      linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  }
+  .kilara-showcase{
+    position:relative;
+    border-radius:24px;
+    padding:1.6rem 1.4rem 1.35rem;
+    border:1px solid color-mix(in srgb,var(--accent) 26%,var(--line));
+    background:
+      radial-gradient(circle at 50% 18%,rgba(125,211,252,.36),transparent 62%),
+      radial-gradient(circle at 85% 88%,rgba(244,114,182,.26),transparent 54%),
+      linear-gradient(160deg,color-mix(in srgb,var(--surface) 88%,#dff6ff),color-mix(in srgb,var(--surface) 86%,#f5e8ff));
+    box-shadow:var(--shadow);
+    text-align:center;
+    overflow:hidden;
+  }
+  @media (prefers-color-scheme:dark){
+    .kilara-showcase{
+      background:
+        radial-gradient(circle at 50% 18%,rgba(56,189,248,.22),transparent 62%),
+        radial-gradient(circle at 85% 88%,rgba(236,72,153,.20),transparent 54%),
+        linear-gradient(160deg,#11203a,#1b1736);
+    }
+  }
+  .kilara-title-art{
+    width:min(240px,78%);
+    height:auto;
+    display:block;
+    margin:0 auto .35rem;
+    filter:drop-shadow(0 8px 16px rgba(14,26,46,.18));
+  }
+  .kilara-standee{
+    width:min(198px,58%);
+    height:auto;
+    display:block;
+    margin:0 auto .65rem;
+    filter:drop-shadow(0 14px 20px rgba(14,26,46,.22));
+    animation:kilaFloat 4.2s ease-in-out infinite;
+  }
+  @keyframes kilaFloat{
+    0%,100%{transform:translateY(0)}
+    50%{transform:translateY(-7px)}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .kilara-standee{animation:none}
+  }
+  .biome-row{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:.4rem;
+    margin-top:.35rem;
+  }
+  .biome-pill{
+    font-size:.75rem;
+    font-weight:750;
+    padding:.22rem .62rem;
+    border-radius:999px;
+    background:color-mix(in srgb,var(--surface) 84%,transparent);
+    border:1px solid var(--line);
+    color:var(--fg);
+  }
+  .combo-grid{
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:1rem;
+    margin-top:1.4rem;
+  }
+  @media (max-width:58rem){
+    .combo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  @media (max-width:34rem){
+    .combo-grid{grid-template-columns:1fr}
+  }
+  .combo-badge{
+    display:inline-flex;
+    align-items:center;
+    width:fit-content;
+    font-size:.75rem;
+    font-weight:800;
+    letter-spacing:.03em;
+    text-transform:uppercase;
+    padding:.2rem .58rem;
+    border-radius:8px;
+    background:var(--accent-soft);
+    color:var(--accent);
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/kilara/">
+      <img src="/kilara/logo.png" alt="Logo Kilara" width="32" height="32" style="border-radius:8px;display:block">
+      Kilara
+    </a>
+    <nav aria-label="Menu">
+      <a href="/apps/">Apps</a>
+      <a href="/kilara/privacy/" id="navPrivacy">Privasi</a>
+      <a href="/kilara/delete-data/" id="navDelete">Hapus Data</a>
+    </nav>
+    <button type="button" class="lang" id="langBtn" aria-label="Switch language">EN</button>
+  </div>
+</header>
+
+<main>
+  <!-- INDONESIAN -->
+  <div data-lang="id">
+    <section class="hero kilara-hero">
+      <div class="wrap">
+        <div>
+          <div style="display:flex;align-items:center;gap:1rem;margin-bottom:1.15rem;flex-wrap:wrap">
+            <img src="/kilara/logo.png" alt="Ikon Resmi Kilara" width="84" height="84" style="border-radius:18px;display:block;border:1px solid var(--line);box-shadow:var(--shadow)">
+            <div>
+              <span class="eyebrow" style="margin-bottom:.35rem">Crystal Match-3 Puzzle &middot; id.nufat.kilara</span>
+              <div style="font-size:.9rem;color:var(--muted);font-weight:600">Game Resmi Android oleh <strong>nufat.id</strong></div>
+            </div>
+          </div>
+          <h1>Jelajahi Planet Kristal <mark>Bersama Kila!</mark></h1>
+          <p class="lead">Kilara adalah game puzzle Match-3 kristal kaca 3D berformat potret 9:16 dengan peta planet melengkung bergaya wayang kertas, kombo ledakan berkilau, 22 bentuk papan unik, dan level tak terbatas yang bisa dimainkan sepenuhnya secara offline.</p>
+          <div class="chips">
+            <span class="chip ok">100% Offline &middot; Tanpa Iklan</span>
+            <span class="chip">Peta Planet Melengkung</span>
+            <span class="chip">Level Tak Terbatas</span>
+            <span class="chip">Ramah Semua Umur</span>
+          </div>
+          <div class="btns">
+            <a class="btn p" href="https://play.google.com/store/apps/details?id=id.nufat.kilara" target="_blank" rel="noopener">Google Play Store</a>
+            <a class="btn s" href="/kilara/privacy/">Kebijakan Privasi</a>
+          </div>
+        </div>
+
+        <aside class="kilara-showcase" aria-label="Tampilan Kilara dan Maskot Kila">
+          <img class="kilara-title-art" src="/kilara/title.png" alt="Tipografi Logo Kilara" width="320" height="153">
+          <img class="kilara-standee" src="/kilara/kila.png" alt="Maskot Wayang Kertas Kila" width="326" height="520">
+          <div class="biome-row" aria-label="6 Bioma Planet Kilara">
+            <span class="biome-pill">Taman Kuarsa</span>
+            <span class="biome-pill">Kota Kristal</span>
+            <span class="biome-pill">Teluk Safir</span>
+            <span class="biome-pill">Lembah Topaz</span>
+            <span class="biome-pill">Ngarai Rubi</span>
+            <span class="biome-pill">Puncak Aurora</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="wrap">
+        <h2>Fitur Utama Kilara</h2>
+        <p class="sub">Dirancang ringan dan mulus 60 FPS di Android dengan visual kaca kristal cerah, audio marimba-celesta yang menenangkan, dan progres seru tanpa batas.</p>
+        <ol class="flow">
+          <li><b>Peta Planet Melengkung</b><span>Telusuri 6 bioma berulang tanpa batas dengan prop wayang kertas pop-up yang berdiri saat digulir bersama maskot Kila.</span></li>
+          <li><b>22 Bentuk Papan &amp; 5 Tantangan</b><span>Taklukkan Kunci Kristal, Es Berlapis, Lendir Gula, Bom Hitung Mundur, Relik Mahkota, hingga Kristal Bunglon yang berubah warna.</span></li>
+          <li><b>Booster, Peti Harian &amp; Kostum</b><span>Kumpulkan koin dari gameplay &amp; Peti Harta Harian 7 hari untuk membuka 6 booster taktis dan 4 kostum aura Kila tanpa pembelian uang asli.</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="wrap">
+        <h2>4 Kombo Spesial &amp; Kila Overdrive</h2>
+        <p class="sub">Padukan kristal dalam berbagai pola untuk menciptakan ledakan berantai dan aktifkan Kila Overdrive saat Win Streak menyala.</p>
+        <div class="combo-grid">
+          <article class="card">
+            <span class="combo-badge">Match 4</span>
+            <h3>Nova Cross</h3>
+            <p>Menembakkan sinar laser kristal sepanjang baris dan kolom penuh dalam satu langkah.</p>
+          </article>
+          <article class="card">
+            <span class="combo-badge">Bentuk L / T</span>
+            <h3>Pulse Wave</h3>
+            <p>Memicu gelombang kejut area 3&times;3 yang memecahkan blok es, kunci, dan rintangan di sekitarnya.</p>
+          </article>
+          <article class="card">
+            <span class="combo-badge">Kotak 2&times;2</span>
+            <h3>Comet Strike</h3>
+            <p>Meluncurkan komet pintar yang otomatis terbang memburu target misi atau rintangan tersulit.</p>
+          </article>
+          <article class="card">
+            <span class="combo-badge">Match 5</span>
+            <h3>Prism Burst</h3>
+            <p>Menyapu bersih seluruh kristal satu warna di papan sekaligus memicu pesta kombo beruntun.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="wrap">
+        <h2>Privasi &amp; Keamanan Data</h2>
+        <p class="sub">Selaras dengan standar Google Play Data Safety — aman, transparan, dan nyaman dimainkan kapan saja.</p>
+        <div class="safety-grid">
+          <div class="safety-item">
+            <b>100% Offline &amp; Tanpa Akun</b>
+            <span>Main kapan saja tanpa koneksi internet dan tanpa pendaftaran akun. Progres tersimpan lokal di perangkat Anda.</span>
+          </div>
+          <div class="safety-item">
+            <b>Tanpa Iklan &amp; Tanpa Pelacak</b>
+            <span>Tidak memuat SDK iklan pihak ketiga, tidak melacak aktivitas pengguna, dan tidak mengumpulkan data pribadi.</span>
+          </div>
+          <div class="safety-item">
+            <b>Kendali Data Penuh</b>
+            <span>Baca <a href="/kilara/privacy/">Kebijakan Privasi</a> atau lihat cara membersihkan data lokal di <a href="/kilara/delete-data/">Penghapusan Data</a>.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ENGLISH -->
+  <div data-lang="en" hidden>
+    <section class="hero kilara-hero">
+      <div class="wrap">
+        <div>
+          <div style="display:flex;align-items:center;gap:1rem;margin-bottom:1.15rem;flex-wrap:wrap">
+            <img src="/kilara/logo.png" alt="Kilara Official App Icon" width="84" height="84" style="border-radius:18px;display:block;border:1px solid var(--line);box-shadow:var(--shadow)">
+            <div>
+              <span class="eyebrow" style="margin-bottom:.35rem">Crystal Match-3 Puzzle &middot; id.nufat.kilara</span>
+              <div style="font-size:.9rem;color:var(--muted);font-weight:600">Official Android Game by <strong>nufat.id</strong></div>
+            </div>
+          </div>
+          <h1>Explore the Crystal Planet <mark>With Kila!</mark></h1>
+          <p class="lead">Kilara is an original 9:16 portrait 3D crystal-glass Match-3 puzzle game featuring a curved paper-craft planet map, dazzling special combos, 22 arena layouts, and endless levels playable 100% offline.</p>
+          <div class="chips">
+            <span class="chip ok">100% Offline &middot; Ad-Free</span>
+            <span class="chip">Curved Planet Map</span>
+            <span class="chip">Endless Levels</span>
+            <span class="chip">Family-Friendly</span>
+          </div>
+          <div class="btns">
+            <a class="btn p" href="https://play.google.com/store/apps/details?id=id.nufat.kilara" target="_blank" rel="noopener">Google Play Store</a>
+            <a class="btn s" href="/kilara/privacy/?lang=en">Privacy Policy</a>
+          </div>
+        </div>
+
+        <aside class="kilara-showcase" aria-label="Kilara Title and Mascot Kila">
+          <img class="kilara-title-art" src="/kilara/title.png" alt="Kilara Crystal Logo" width="320" height="153">
+          <img class="kilara-standee" src="/kilara/kila.png" alt="Paper Standee Mascot Kila" width="326" height="520">
+          <div class="biome-row" aria-label="6 Biomes of Planet Kilara">
+            <span class="biome-pill">Quartz Garden</span>
+            <span class="biome-pill">Crystal City</span>
+            <span class="biome-pill">Sapphire Bay</span>
+            <span class="biome-pill">Topaz Valley</span>
+            <span class="biome-pill">Ruby Canyon</span>
+            <span class="biome-pill">Aurora Peak</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="wrap">
+        <h2>Key Features</h2>
+        <p class="sub">Crafted for crisp 60 FPS Android gameplay with luminous crystal-glass visuals, cozy procedural marimba-celesta audio, and endless progression.</p>
+        <ol class="flow">
+          <li><b>Curved Planet Horizon</b><span>Journey across 6 looping paper-craft biomes with pop-up standee landmarks alongside Kila.</span></li>
+          <li><b>22 Board Shapes &amp; 5 Challenges</b><span>Master Crystal Locks, Double Ice, Spreading Slime, Countdown Bombs, Relic Crowns, and color-shifting Chameleon Gems.</span></li>
+          <li><b>Boosters, Daily Chest &amp; Skins</b><span>Earn in-game coins through levels and 7-day Daily Chest streaks to unlock 6 tactical boosters and 4 Kila aura skins—no real-money IAP required.</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="wrap">
+        <h2>4 Special Combos &amp; Kila Overdrive</h2>
+        <p class="sub">Match crystals into tactical patterns to unleash chain reactions and charge Kila Overdrive with Win Streaks.</p>
+        <div class="combo-grid">
+          <article class="card">
+            <span class="combo-badge">Match 4</span>
+            <h3>Nova Cross</h3>
+            <p>Fires radiant full-board crystal laser beams across an entire row and column.</p>
+          </article>
+          <article class="card">
+            <span class="combo-badge">L / T Shape</span>
+            <h3>Pulse Wave</h3>
+            <p>Unleashes a 3&times;3 shockwave blast that shatters ice layers, locks, and blockers nearby.</p>
+          </article>
+          <article class="card">
+            <span class="combo-badge">2&times;2 Square</span>
+            <h3>Comet Strike</h3>
+            <p>Launches a smart crystal comet that seeks out mission targets or tricky obstacles automatically.</p>
+          </article>
+          <article class="card">
+            <span class="combo-badge">Match 5</span>
+            <h3>Prism Burst</h3>
+            <p>Clears every crystal of one color on the board and sparks massive cascade combos.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="wrap">
+        <h2>Privacy &amp; Data Safety</h2>
+        <p class="sub">Built with Google Play Data Safety standards in mind—private, transparent, and safe for everyone.</p>
+        <div class="safety-grid">
+          <div class="safety-item">
+            <b>100% Offline &amp; No Account</b>
+            <span>Play anytime with no internet connection and no sign-in required. Progress stays locally on your device.</span>
+          </div>
+          <div class="safety-item">
+            <b>No Ads &amp; No Trackers</b>
+            <span>Zero third-party ad SDKs, zero behavioral tracking, and zero personal data collection.</span>
+          </div>
+          <div class="safety-item">
+            <b>Full User Control</b>
+            <span>Review our <a href="/kilara/privacy/?lang=en">Privacy Policy</a> or see how to clear local data in <a href="/kilara/delete-data/?lang=en">Data Deletion</a>.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <a href="/apps/">nufat.id Apps</a>
+    <a href="/kilara/privacy/" id="footPrivacy">Kebijakan Privasi</a>
+    <a href="/kilara/delete-data/" id="footDelete">Hapus Data</a>
+    <a href="mailto:nufateltijany@gmail.com" id="footSupport">Bantuan</a>
+    <span class="copy">&copy; 2026 nufat.id</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var btn=document.getElementById('langBtn');
+  var blocks=document.querySelectorAll('[data-lang]');
+  var navP=document.getElementById('navPrivacy');
+  var navD=document.getElementById('navDelete');
+  var footP=document.getElementById('footPrivacy');
+  var footD=document.getElementById('footDelete');
+  var footS=document.getElementById('footSupport');
+  function setLang(l){
+    blocks.forEach(function(el){el.hidden=(el.getAttribute('data-lang')!==l);});
+    document.documentElement.lang=l;
+    btn.textContent=(l==='id')?'EN':'ID';
+    if(l==='en'){
+      navP.textContent='Privacy';
+      navD.textContent='Delete Data';
+      footP.textContent='Privacy Policy';
+      footD.textContent='Delete Data';
+      footS.textContent='Support';
+    }else{
+      navP.textContent='Privasi';
+      navD.textContent='Hapus Data';
+      footP.textContent='Kebijakan Privasi';
+      footD.textContent='Hapus Data';
+      footS.textContent='Bantuan';
+    }
+  }
+  var q=new URLSearchParams(location.search).get('lang');
+  var init=(q==='en'||(!q && navigator.language && navigator.language.toLowerCase().indexOf('id')!==0))?'en':'id';
+  setLang(init);
+  btn.addEventListener('click',function(){setLang(document.documentElement.lang==='id'?'en':'id');});
+})();
+</script>
+</body>
+</html>
