@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#9a4b12">
+<title>Gasing Nusantara — Game Duel Gasing Pangkah &amp; Adu Uri 3D Android</title>
+<meta name="description" content="Gasing Nusantara (id.nufat.gasingnusantara): Game duel gasing tradisional 3D orisinal dengan 11 gasing khas daerah, 5 gelanggang Nusantara, adu lempar bareng, sistem Serang-Tangkis-Jurus, 100% offline tanpa iklan.">
+<link rel="canonical" href="https://nufat.id/gangsing/">
+<link rel="icon" type="image/png" href="/gangsing/logo.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nufat.id/gangsing/">
+<meta property="og:title" content="Gasing Nusantara — 3D Indonesian Traditional Spinning Top Duel">
+<meta property="og:description" content="Battle across 5 handcrafted Indonesian arenas with 11 original 3D spinning tops, tactical Strike-Parry-Skill combat, and realistic bowl physics. 100% offline &amp; ad-free.">
+<meta property="og:image" content="https://nufat.id/gangsing/showcase.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/apps/style.css">
+<style>
+  :root{
+    --accent:#b45309;
+    --accent-soft:rgba(180,83,9,.12);
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --accent:#f59e0b;
+      --accent-soft:rgba(245,158,11,.16);
+    }
+  }
+  .gasing-hero{
+    background-image:
+      radial-gradient(circle at 14% 20%,rgba(245,158,11,.18),transparent 48%),
+      radial-gradient(circle at 86% 24%,rgba(180,83,9,.16),transparent 46%),
+      linear-gradient(var(--grid) 1px,transparent 1px),
+      linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  }
+  .gasing-showcase{
+    position:relative;
+    border-radius:24px;
+    padding:1.15rem 1.15rem 1.2rem;
+    border:1px solid color-mix(in srgb,var(--accent) 32%,var(--line));
+    background:
+      radial-gradient(circle at 50% 18%,rgba(251,191,36,.24),transparent 62%),
+      linear-gradient(160deg,#2b1509,#180c06);
+    box-shadow:var(--shadow);
+    text-align:center;
+    overflow:hidden;
+  }
+  .gasing-art{
+    width:100%;
+    height:auto;
+    display:block;
+    border-radius:16px;
+    border:1px solid rgba(251,191,36,.24);
+    box-shadow:0 12px 26px rgba(0,0,0,.38);
+  }
+  .arena-row{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:.4rem;
+    margin-top:.85rem;
+  }
+  .arena-pill{
+    font-size:.75rem;
+    font-weight:750;
+    padding:.22rem .64rem;
+    border-radius:999px;
+    background:rgba(251,191,36,.14);
+    border:1px solid rgba(251,191,36,.32);
+    color:#fef3c7;
+  }
+  .feature-grid{
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:1rem;
+    margin-top:1.4rem;
+  }
+  @media (max-width:58rem){
+    .feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  @media (max-width:34rem){
+    .feature-grid{grid-template-columns:1fr}
+  }
+  .tag-badge{
+    display:inline-flex;
+    align-items:center;
+    width:fit-content;
+    font-size:.74rem;
+    font-weight:800;
+    letter-spacing:.03em;
+    text-transform:uppercase;
+    padding:.2rem .58rem;
+    border-radius:8px;
+    background:var(--accent-soft);
+    color:var(--accent);
+  }
+  .roster-grid{
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:.85rem;
+    margin-top:1.25rem;
+  }
+  @media (max-width:54rem){
+    .roster-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  @media (max-width:32rem){
+    .roster-grid{grid-template-columns:1fr}
+  }
+  .roster-card{
+    padding:.95rem 1.05rem;
+    border-radius:16px;
+    border:1px solid var(--line);
+    background:var(--surface);
+  }
+  .roster-card h3{
+    margin:.25rem 0 .25rem;
+    font-size:1rem;
+  }
+  .roster-card p{
+    margin:0;
+    font-size:.86rem;
+    color:var(--muted);
+    line-height:1.45;
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/gangsing/">
+      <img src="/gangsing/logo.png" alt="Logo Gasing Nusantara" width="32" height="32" style="border-radius:8px;display:block">
+      Gasing Nusantara
+    </a>
+    <nav aria-label="Menu">
+      <a href="/apps/">Apps</a>
+      <a href="/gangsing/privacy/" id="navPrivacy">Privasi</a>
+      <a href="/gangsing/delete-data/" id="navDelete">Hapus Data</a>
+    </nav>
+    <button type="button" class="lang" id="langBtn" aria-label="Switch language">EN</button>
+  </div>
+</header>
+
+<main>
+  <!-- INDONESIAN -->
+  <div data-lang="id">
+    <section class="hero gasing-hero">
+      <div class="wrap">
+        <div>
+          <div style="display:flex;align-items:center;gap:1rem;margin-bottom:1.15rem;flex-wrap:wrap">
+            <img src="/gangsing/logo.png" alt="Ikon Resmi Gasing Nusantara" width="84" height="84" style="border-radius:18px;display:block;border:1px solid var(--line);box-shadow:var(--shadow)">
+            <div>
+              <span class="eyebrow" style="margin-bottom:.35rem">Duel Gasing 3D &middot; id.nufat.gasingnusantara</span>
+              <div style="font-size:.9rem;color:var(--muted);font-weight:600">Game Resmi Android oleh <strong>nufat.id</strong></div>
+            </div>
+          </div>
+          <h1>Adu Pangkah &amp; Uri <mark>Gasing Nusantara 3D!</mark></h1>
+          <p class="lead">Hidupkan kembali permainan tradisional legendaris Nusantara di gelanggang mangkok kerucut 3D! Pilih 11 gasing khas daerah, racik Paku &amp; Tali di Bengkel, lempar bersamaan di Zona Emas, dan menangkan duel multi-benturan dengan teknik Serang, Tangkis Sempurna, serta 6 Gaya Jurus.</p>
+          <div class="chips">
+            <span class="chip ok">100% Offline &middot; Tanpa Iklan</span>
+            <span class="chip">11 Gasing 3D Gratis</span>
+            <span class="chip">5 Gelanggang Nusantara</span>
+            <span class="chip">Fisika Multi-Clash</span>
+          </div>
+          <div class="btns">
+            <a class="btn p" href="https://play.google.com/store/apps/details?id=id.nufat.gasingnusantara" target="_blank" rel="noopener">Google Play Store</a>
+            <a class="btn s" href="/gangsing/privacy/">Kebijakan Privasi</a>
+          </div>
+        </div>
+
+        <aside class="gasing-showcase" aria-label="Tampilan Gelanggang dan Gasing 3D Nusantara">
+          <img class="gasing-art" src="/gangsing/showcase.png" alt="Duel Gasing Pusaka Surya Majapahit, Panggal Sunda, dan Begasing Sasak di Gelanggang Mangkok 3D" width="960" height="640">
+          <div class="arena-row" aria-label="5 Gelanggang Daerah Nusantara">
+            <span class="arena-pill">Pendopo Jawa</span>
+            <span class="arena-pill">Pangkah Riau</span>
+            <span class="arena-pill">Dermaga Natuna</span>
+            <span class="arena-pill">Begasing Sasak</span>
+            <span class="arena-pill">Surya Majapahit</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="wrap">
+        <h2>Alur Permainan Gasing Nusantara</h2>
+        <p class="sub">Dirancang dengan fisika gasing realistis di gelanggang mangkok cekung — adu ketahanan putaran (Adu Uri) dan hantaman taktis (Adu Pangkah) di mana gasing yang berhenti lebih dulu dinyatakan kalah.</p>
+        <ol class="flow">
+          <li><b>Pilih Gasing &amp; Racik di Bengkel</b><span>Semua 11 gasing tradisional, 3 jenis Paku (Besi Tumpul, Baja Runcing, Kuningan Tempa), dan 3 jenis Tali (Rami, Nilon Anyam, Rotan Halus) terbuka gratis sejak awal.</span></li>
+          <li><b>Adu Lempar Bareng (Zona Emas)</b><span>Bidik arah lemparan dan lepas tombol Lecut tepat di Zona Emas dalam 4,5 detik untuk meraih putaran puncak (RPM maksimal) tanpa penalti telat.</span></li>
+          <li><b>Duel Taktis Serang, Tangkis &amp; Jurus</b><span>Kendalikan manuver gasing dengan joystick, hantam lawan lewat tombol Serang, lakukan Tangkis Sempurna saat lawan bersiap menyerang, dan lepaskan Jurus pamungkas saat bar penuh!</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="wrap">
+        <h2>Sistem Duel &amp; 5 Gelanggang Asri</h2>
+        <p class="sub">Setiap gelanggang dihiasi lentera pendopo berpijar, payung tedung khas daerah, bangku tali, rumpun bambu, serta atmosfer langit dari pagi hingga senja Trowulan.</p>
+        <div class="feature-grid">
+          <article class="card">
+            <span class="tag-badge">Fisika 3D</span>
+            <h3>Mangkok Kerucut</h3>
+            <p>Kontur gelanggang cekung menarik kedua gasing ke pusat untuk benturan beruntun yang seru dan realistis.</p>
+          </article>
+          <article class="card">
+            <span class="tag-badge">6 Gaya Jurus</span>
+            <h3>Jurus Khas Gasing</h3>
+            <p>Dari <em>Pangkah Kilat</em>, <em>Cakar Maung</em>, <em>Letusan Merapi</em>, <em>Badai Cakram</em>, hingga <em>Surya Majapahit</em>.</p>
+          </article>
+          <article class="card">
+            <span class="tag-badge">Parry</span>
+            <h3>Tangkis Sempurna</h3>
+            <p>Tekan Bertahan tepat saat tanda bahaya lawan menyala untuk memantulkan serangan dan membalikkan keadaan.</p>
+          </article>
+          <article class="card">
+            <span class="tag-badge">5 Jawara</span>
+            <h3>Turnamen Daerah</h3>
+            <p>Tantang Kang Bagas (Jawa), Bang Iskandar (Riau), Datuk Sulaiman (Natuna), Lalu Wirata (Lombok), hingga Ki Ageng Surya.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="wrap">
+        <h2>Koleksi 11 Gasing Khas Nusantara</h2>
+        <p class="sub">Seluruh model 3D dipahat orisinal terinspirasi kekayaan permainan tradisional dari berbagai penjuru Indonesia.</p>
+        <div class="roster-grid">
+          <article class="roster-card">
+            <span class="tag-badge">Jawa &amp; Sunda</span>
+            <h3>Panggal Nangka, Bambu Betawi &amp; Maung</h3>
+            <p>Gasing panggal klasik seimbang, bambu lincah ber-RPM cepat, hingga Maung Pajajaran pemangkah berat.</p>
+          </article>
+          <article class="roster-card">
+            <span class="tag-badge">Keraton &amp; Pesisir</span>
+            <h3>Keraton Jogja, Baja Cirebon &amp; Bara Merapi</h3>
+            <p>Stabilitas tinggi bergaya bangsawan, simpai baja anti-guncang, dan faset oktagonal lereng Merapi.</p>
+          </article>
+          <article class="roster-card">
+            <span class="tag-badge">Nusantara &amp; Pusaka</span>
+            <h3>Zamrud, Jantung Riau, Piring, Sasak &amp; Pusaka</h3>
+            <p>Raja Adu Uri Priangan &amp; Natuna, pemangkah Merbau Melayu, Benteng Ulin Lombok, dan Pusaka Surya Majapahit.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="wrap">
+        <h2>Privasi &amp; Keamanan Data</h2>
+        <p class="sub">Selaras dengan standar Google Play Data Safety — aman, transparan, dan ramah untuk seluruh keluarga.</p>
+        <div class="safety-grid">
+          <div class="safety-item">
+            <b>100% Offline &amp; Tanpa Akun</b>
+            <span>Main kapan saja tanpa koneksi internet dan tanpa pendaftaran akun. Seluruh rekor tersimpan lokal di perangkat Anda.</span>
+          </div>
+          <div class="safety-item">
+            <b>Tanpa Iklan &amp; Tanpa Pelacak</b>
+            <span>Tidak memuat SDK iklan pihak ketiga, tidak melacak aktivitas pengguna, dan tidak mengumpulkan data pribadi.</span>
+          </div>
+          <div class="safety-item">
+            <b>Kendali Data Penuh</b>
+            <span>Baca <a href="/gangsing/privacy/">Kebijakan Privasi</a> atau panduan pembersihan data lokal di <a href="/gangsing/delete-data/">Penghapusan Data</a>.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ENGLISH -->
+  <div data-lang="en" hidden>
+    <section class="hero gasing-hero">
+      <div class="wrap">
+        <div>
+          <div style="display:flex;align-items:center;gap:1rem;margin-bottom:1.15rem;flex-wrap:wrap">
+            <img src="/gangsing/logo.png" alt="Gasing Nusantara Official App Icon" width="84" height="84" style="border-radius:18px;display:block;border:1px solid var(--line);box-shadow:var(--shadow)">
+            <div>
+              <span class="eyebrow" style="margin-bottom:.35rem">3D Spinning Top Duel &middot; id.nufat.gasingnusantara</span>
+              <div style="font-size:.9rem;color:var(--muted);font-weight:600">Official Android Game by <strong>nufat.id</strong></div>
+            </div>
+          </div>
+          <h1>Classic Indonesian <mark>3D Spinning Top Duels!</mark></h1>
+          <p class="lead">Experience traditional Nusantara spinning top battles (Adu Pangkah &amp; Adu Uri) inside a concave 3D arena! Choose from 11 handcrafted regional tops, tune spikes and cords in the Workshop, nail the simultaneous Golden Zone launch, and outspin rivals with Strike, Perfect Parry, and 6 Signature Skills.</p>
+          <div class="chips">
+            <span class="chip ok">100% Offline &middot; Ad-Free</span>
+            <span class="chip">11 Free 3D Tops</span>
+            <span class="chip">5 Nusantara Arenas</span>
+            <span class="chip">Multi-Clash Physics</span>
+          </div>
+          <div class="btns">
+            <a class="btn p" href="https://play.google.com/store/apps/details?id=id.nufat.gasingnusantara" target="_blank" rel="noopener">Google Play Store</a>
+            <a class="btn s" href="/gangsing/privacy/?lang=en">Privacy Policy</a>
+          </div>
+        </div>
+
+        <aside class="gasing-showcase" aria-label="Gasing Nusantara 3D Arena and Spinning Tops">
+          <img class="gasing-art" src="/gangsing/showcase.png" alt="Surya Majapahit, Panggal Sunda, and Begasing Sasak 3D spinning tops clashing in a concave arena" width="960" height="640">
+          <div class="arena-row" aria-label="5 Indonesian Arenas">
+            <span class="arena-pill">Java Pendopo</span>
+            <span class="arena-pill">Riau Arena</span>
+            <span class="arena-pill">Natuna Pier</span>
+            <span class="arena-pill">Sasak Square</span>
+            <span class="arena-pill">Majapahit Court</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="wrap">
+        <h2>How Gasing Nusantara Plays</h2>
+        <p class="sub">Built with realistic concave-bowl spinning physics—combine tactical impacts (Adu Pangkah) with spin endurance (Adu Uri) where the last top spinning wins.</p>
+        <ol class="flow">
+          <li><b>Customize at the Workshop</b><span>All 11 regional spinning tops, 3 Spike tips (Blunt Iron, Sharp Steel, Forged Brass), and 3 Launch Cords (Hemp, Braided Nylon, Smooth Rattan) are unlocked free from day one.</span></li>
+          <li><b>Simultaneous Golden Launch</b><span>Aim your trajectory and release the Whip gauge inside the Golden Zone within 4.5 seconds to achieve peak RPM without a late-launch penalty.</span></li>
+          <li><b>Strike, Perfect Parry &amp; Signature Skills</b><span>Steer with the joystick, smash rivals with Strike, time your Guard for a Perfect Parry when opponents telegraph an attack, and unleash your ultimate Skill!</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="wrap">
+        <h2>Combat System &amp; 5 Scenic Arenas</h2>
+        <p class="sub">Each arena showcases glowing wooden lanterns, traditional parasols, rope benches, bamboo groves, and atmospheric lighting from morning Java to golden Majapahit dusk.</p>
+        <div class="feature-grid">
+          <article class="card">
+            <span class="tag-badge">3D Physics</span>
+            <h3>Concave Arena</h3>
+            <p>A tapered clay bowl pulls both tops inward for repeated, high-energy clashes until one loses spin.</p>
+          </article>
+          <article class="card">
+            <span class="tag-badge">6 Skill Styles</span>
+            <h3>Signature Moves</h3>
+            <p>Unleash unique arts including <em>Pangkah Kilat</em>, <em>Cakar Maung</em>, <em>Letusan Merapi</em>, and <em>Surya Majapahit</em>.</p>
+          </article>
+          <article class="card">
+            <span class="tag-badge">Parry</span>
+            <h3>Perfect Deflect</h3>
+            <p>Guard right as your opponent telegraphs a strike to deflect the blow and turn momentum instantly.</p>
+          </article>
+          <article class="card">
+            <span class="tag-badge">5 Champions</span>
+            <h3>Regional Stages</h3>
+            <p>Challenge 5 regional masters from Beginner to Grandmaster across Java, Riau, Natuna, Lombok, and Trowulan.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="wrap">
+        <h2>11 Original Nusantara Spinning Tops</h2>
+        <p class="sub">Every 3D model is originally crafted and inspired by Indonesia's rich heritage of traditional wooden tops.</p>
+        <div class="roster-grid">
+          <article class="roster-card">
+            <span class="tag-badge">Java &amp; Sunda</span>
+            <h3>Panggal Nangka, Betawi Bamboo &amp; Maung</h3>
+            <p>Balanced jackfruit-wood classic, nimble high-RPM bamboo, and ferocious heavy-hitting Pajajaran striker.</p>
+          </article>
+          <article class="roster-card">
+            <span class="tag-badge">Royal &amp; Coastal</span>
+            <h3>Keraton Jogja, Cirebon Steel &amp; Merapi</h3>
+            <p>Graceful high-stability royal top, iron-rimmed coastal tank, and octagonal volcanic striker.</p>
+          </article>
+          <article class="roster-card">
+            <span class="tag-badge">Archipelago &amp; Relic</span>
+            <h3>Emerald, Riau Heart, Disc, Sasak &amp; Surya</h3>
+            <p>Endurance champions from Priangan &amp; Natuna, heavy Malay Merbau, Lombok Ironwood, and Legendary Surya Majapahit.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="wrap">
+        <h2>Privacy &amp; Data Safety</h2>
+        <p class="sub">Aligned with Google Play Data Safety standards—private, transparent, and safe for all ages.</p>
+        <div class="safety-grid">
+          <div class="safety-item">
+            <b>100% Offline &amp; No Account</b>
+            <span>Play anytime with zero internet connection and no sign-in required. All stats remain locally on your device.</span>
+          </div>
+          <div class="safety-item">
+            <b>No Ads &amp; No Trackers</b>
+            <span>Zero third-party ad SDKs, zero behavioral tracking, and zero personal data collection.</span>
+          </div>
+          <div class="safety-item">
+            <b>Full User Control</b>
+            <span>Review our <a href="/gangsing/privacy/?lang=en">Privacy Policy</a> or learn how to reset local data in <a href="/gangsing/delete-data/?lang=en">Data Deletion</a>.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <a href="/apps/">nufat.id Apps</a>
+    <a href="/gangsing/privacy/" id="footPrivacy">Kebijakan Privasi</a>
+    <a href="/gangsing/delete-data/" id="footDelete">Hapus Data</a>
+    <a href="mailto:nufateltijany@gmail.com" id="footSupport">Bantuan</a>
+    <span class="copy">&copy; 2026 nufat.id</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var btn=document.getElementById('langBtn');
+  var blocks=document.querySelectorAll('[data-lang]');
+  var navP=document.getElementById('navPrivacy');
+  var navD=document.getElementById('navDelete');
+  var footP=document.getElementById('footPrivacy');
+  var footD=document.getElementById('footDelete');
+  var footS=document.getElementById('footSupport');
+  function setLang(l){
+    blocks.forEach(function(el){el.hidden=(el.getAttribute('data-lang')!==l);});
+    document.documentElement.lang=l;
+    btn.textContent=(l==='id')?'EN':'ID';
+    if(l==='en'){
+      navP.textContent='Privacy';
+      navD.textContent='Delete Data';
+      footP.textContent='Privacy Policy';
+      footD.textContent='Delete Data';
+      footS.textContent='Support';
+    }else{
+      navP.textContent='Privasi';
+      navD.textContent='Hapus Data';
+      footP.textContent='Kebijakan Privasi';
+      footD.textContent='Hapus Data';
+      footS.textContent='Bantuan';
+    }
+  }
+  var q=new URLSearchParams(location.search).get('lang');
+  var init=(q==='en'||(!q && navigator.language && navigator.language.toLowerCase().indexOf('id')!==0))?'en':'id';
+  setLang(init);
+  btn.addEventListener('click',function(){setLang(document.documentElement.lang==='id'?'en':'id');});
+})();
+</script>
+</body>
+</html>

@@ -9,6 +9,9 @@
   - `kilara/index.html`: Landing page resmi bilingual (ID/EN) **Kilara** (`id.nufat.kilara`) + ikon resmi `kilara/logo.png` (512×512), tipografi kristal `kilara/title.png`, dan maskot Wayang Kertas `kilara/kila.png`.
   - `kilara/privacy/index.html`: Kebijakan privasi bilingual (ID/EN) untuk Google Play Store (100% offline, tanpa iklan, tanpa pelacak, ramah semua umur).
   - `kilara/delete-data/index.html`: Panduan penghapusan data lokal bilingual (ID/EN) untuk Google Play Data Safety.
+  - `gangsing/index.html`: Landing page resmi bilingual (ID/EN) **Gasing Nusantara** (`id.nufat.gasingnusantara`) + ikon resmi `gangsing/logo.png` (512×512 full-bleed Surya Majapahit) & ilustrasi gelanggang 3D Sculta `gangsing/showcase.png` (960×640).
+  - `gangsing/privacy/index.html`: Kebijakan privasi bilingual (ID/EN) untuk Google Play Store (100% offline, tanpa iklan, tanpa pelacak, ramah semua umur).
+  - `gangsing/delete-data/index.html`: Panduan penghapusan data lokal bilingual (ID/EN) untuk Google Play Data Safety.
   - `apps/style.css`: Stylesheet bersama untuk halaman aplikasi `nufat.id`.
   - `book/index.html`: Flipbook interaktif `nufat.id/book/<id>` (`StPageFlip` mode 2 halaman + custom **True Paper-Curl / Roll engine** 60fps maju & mundur dengan exact half-plane `clip-path`, refleksi cermin sisi belakang kertas, silinder roll highlight, bayangan jatuh 2 sisi, pre-decode tetangga, dan audio gesekan kertas WebAudio).
 
